@@ -3,385 +3,320 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dima Livak — CS & AI Student | Portfolio</title>
-<meta name="description" content="Dima Livak — Computer Science & AI student at the University of Kent. Hands-on AI automation experience, open to remote part-time work.">
-<meta name="theme-color" content="#060a14">
+<title>Dima Livak — Computer Science & AI Student · AI Engineer</title>
+<meta name="description" content="Dima Livak — BSc Computer Science & AI student at the University of Kent building production AI agents: voice receptionists, email assistants and document Q&A. Open to remote, part-time roles.">
+<meta name="theme-color" content="#f6f5f1">
+<meta property="og:title" content="Dima Livak — Computer Science & AI">
+<meta property="og:description" content="AI agents for voice, email and documents. Open to remote, part-time roles.">
+<meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<script>
-  // Reveal animations only run once script.js loads; otherwise the page stays fully visible.
-  document.documentElement.classList.add("js");
-  setTimeout(function () { if (!window.__ready) document.documentElement.classList.remove("js"); }, 3000);
-</script>
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="aurora" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-<header class="nav" id="nav">
-  <div class="nav-inner">
-    <a href="#top" class="logo">Dima Livak</a>
-    <nav class="nav-links" id="nav-links" aria-label="Primary">
+<header class="site-header" id="header">
+  <div class="wrap header-row">
+    <a href="#top" class="brand"><span class="mono-mark" aria-hidden="true">DL</span>Dima Livak</a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#journey">Journey</a>
-      <a href="#process">Process</a>
+      <a href="#approach">Approach</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a href="Dima_Livak_CV.pdf" class="btn btn-sm nav-cv" target="_blank" rel="noopener">Download CV</a>
-    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    <a class="btn btn-dark btn-sm header-cv" href="Dima_Livak_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+    <button class="menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
   </div>
 </header>
 
-<main>
-  <!-- HERO: bento grid -->
-  <section class="hero" id="top">
-    <div class="bento">
-      <div class="tile t-intro">
-        <p class="status"><i class="dot"></i>Open to remote, part-time work</p>
-        <h1>Dima Livak</h1>
-        <p class="role">I build <span>AI that answers calls and replies to emails</span> — so businesses never miss a client.</p>
-        <div class="cta">
-          <a class="btn" href="jack/">📞 Talk to my AI receptionist</a>
-          <a class="btn ghost" href="#projects">See my work ↓</a>
+<main id="main">
+
+  <!-- ============ INTRO ============ -->
+  <section class="intro wrap" id="top">
+    <div class="intro-text">
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Available for remote, part-time roles</p>
+      <h1>I build AI agents that handle real conversations — on the phone, in the inbox and across documents.</h1>
+      <p class="lede">I'm Dima, a Computer Science &amp; AI student at the University of Kent. Before university I helped a UK estate agency put AI call-answering and email automation into daily use. Now I design and ship complete AI products, from the model prompts to the code that keeps them safe.</p>
+      <div class="actions">
+        <a class="btn btn-dark" href="#work">View selected work</a>
+        <a class="btn btn-line" href="Dima_Livak_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+        <a class="text-link" href="jack/">Try my live AI receptionist →</a>
+      </div>
+    </div>
+
+    <aside class="profile" aria-label="At a glance">
+      <!-- To add a photo: save it as assets/me.jpg and replace the span below with
+           <img class="avatar" src="assets/me.jpg" alt="Dima Livak" width="72" height="72"> -->
+      <div class="profile-head">
+        <span class="avatar avatar-initials" aria-hidden="true">DL</span>
+        <div><b>Dima Livak</b><span>CS &amp; AI · University of Kent</span></div>
+      </div>
+      <dl class="facts">
+        <div><dt>Based in</dt><dd>Canterbury, UK <span class="muted" id="local-time"></span></dd></div>
+        <div><dt>Studying</dt><dd>BSc Computer Science &amp; AI<br><span class="muted">Year 2 · with Year in Industry</span></dd></div>
+        <div><dt>Experience</dt><dd>AI Automation Assistant, Apex27<br><span class="muted">01/2024 – 07/2025 · remote</span></dd></div>
+        <div><dt>Built</dt><dd>10 projects, 4 full AI products</dd></div>
+        <div><dt>Languages</dt><dd>Ukrainian, English, Russian, Polish</dd></div>
+      </dl>
+      <a class="profile-mail" href="#contact">Get in touch →</a>
+    </aside>
+  </section>
+
+  <section class="stack-strip" aria-label="Main tools">
+    <div class="wrap stack-row">
+      <span class="strip-label">Works with</span>
+      <ul>
+        <li>Python</li><li>FastAPI</li><li>Claude API</li><li>JavaScript</li><li>Node.js</li><li>SQLite</li><li>Pydantic</li><li>REST APIs</li><li>Git</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section class="section wrap" id="work">
+    <header class="section-head">
+      <span class="section-no">01</span>
+      <div>
+        <h2>Selected work</h2>
+        <p>Four AI products I designed and built end to end. Each one has a working demo or source you can check.</p>
+      </div>
+    </header>
+
+    <article class="case">
+      <a class="case-media" href="jack/" aria-label="Open the live AI receptionist demo">
+        <video muted loop playsinline preload="none" data-poster="assets/video/receptionist.webp" data-src="assets/video/receptionist.mp4"></video>
+        <span class="media-note">Demo recording</span>
+      </a>
+      <div class="case-body">
+        <p class="case-kicker">Voice AI · Live demo</p>
+        <h3>AI Receptionist — Jack</h3>
+        <p>A phone receptionist that answers like a real person. It checks the diary, books, moves and cancels appointments, takes messages and answers questions in English, Ukrainian and Polish.</p>
+        <dl class="case-meta">
+          <div><dt>How it works</dt><dd>Vapi handles live speech; Claude is the brain; bookings go straight into Google Calendar. Booking rules are enforced in code, so callers can't talk it out of them.</dd></div>
+          <div><dt>Stack</dt><dd>Vapi · Claude Haiku · Tool calling · Google Calendar</dd></div>
+        </dl>
+        <div class="talk-jack">
+          <button class="btn btn-dark tj-btn" id="talk-jack" type="button" aria-pressed="false"><span class="tj-dot" aria-hidden="true"></span><span class="tj-label">Talk to Jack</span></button>
+          <p class="tj-note">Jack is the receptionist for Fade &amp; Co., a demo barber shop. Ask about prices or book a cut. Uses your microphone; calls end after 3 minutes.</p>
+          <p class="tj-status" id="talk-jack-status" role="status" aria-live="polite"></p>
         </div>
+        <div class="case-links"><a href="jack/">Open full demo ↗</a><a href="https://github.com/plompee/ai-receptionist" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
       </div>
+    </article>
 
-      <div class="tile t-feed feed" aria-label="Example: an AI receptionist handling calls">
-        <div class="feed-head"><b>AI receptionist</b><span class="live"><i></i>Live</span></div>
-        <ol class="calls" id="calls"></ol>
-        <div class="feed-foot"><span>Calls handled today</span><b id="handled">12</b></div>
-        <a class="feed-try" href="jack/">Call Jack yourself – live demo →</a>
+    <article class="case">
+      <a class="case-media" href="https://github.com/plompee/ai-inbox" target="_blank" rel="noopener" aria-label="AI Inbox Assistant on GitHub">
+        <video muted loop playsinline preload="none" data-poster="assets/video/inbox.webp" data-src="assets/video/inbox.mp4"></video>
+        <span class="media-note">Demo recording · AI answers scripted for video</span>
+      </a>
+      <div class="case-body">
+        <p class="case-kicker">Email automation</p>
+        <h3>AI Inbox Assistant</h3>
+        <p>The email half of an AI front desk. It sorts every message — bookings, complaints, invoices, spam — extracts names, dates and amounts, and drafts a reply in the sender's language for a person to approve.</p>
+        <dl class="case-meta">
+          <div><dt>Built for safety</dt><dd>Flags anything that needs a human, including phishing that tries to give the AI instructions.</dd></div>
+          <div><dt>Stack</dt><dd>Python · FastAPI · SQLite · Pydantic structured outputs</dd></div>
+        </dl>
+        <div class="case-links"><a href="https://github.com/plompee/ai-inbox" target="_blank" rel="noopener">Source on GitHub ↗</a><a href="https://github.com/plompee/ai-inbox#run-it" target="_blank" rel="noopener">Run it yourself ↗</a></div>
       </div>
+    </article>
 
-      <div class="tile t-mini t-clock">
-        <span class="t-label">Based in</span>
-        <span class="t-big" id="clock">--:--</span>
-        <small>Canterbury, UK · <span id="clock-note">usually replies within a day</span></small>
+    <article class="case">
+      <a class="case-media" href="https://github.com/plompee/ask-the-handbook" target="_blank" rel="noopener" aria-label="Ask the Handbook on GitHub">
+        <video muted loop playsinline preload="none" data-poster="assets/video/handbook.webp" data-src="assets/video/handbook.mp4"></video>
+        <span class="media-note">Demo recording · search is real, answer wording scripted</span>
+      </a>
+      <div class="case-body">
+        <p class="case-kicker">Retrieval · Document Q&amp;A</p>
+        <h3>Ask the Handbook</h3>
+        <p>Ask questions about your own handbooks, policies or manuals in plain language. Every claim in the answer links to the exact quoted passage, with document and page — and if the answer isn't in your files, it says so.</p>
+        <dl class="case-meta">
+          <div><dt>Under the hood</dt><dd>Hand-written BM25 retrieval and PDF parsing, no vector database needed.</dd></div>
+          <div><dt>Stack</dt><dd>Python · RAG · BM25 · Citations</dd></div>
+        </dl>
+        <div class="case-links"><a href="https://github.com/plompee/ask-the-handbook" target="_blank" rel="noopener">Source on GitHub ↗</a><a href="https://github.com/plompee/ask-the-handbook#run-it" target="_blank" rel="noopener">Run it yourself ↗</a></div>
       </div>
-      <div class="tile t-mini">
-        <span class="t-label">Studying</span>
-        <b class="t-mid">BSc Computer Science &amp; AI</b>
-        <small>University of Kent · Year 2 · Year in Industry</small>
-      </div>
-      <div class="tile t-mini">
-        <span class="t-label">Built</span>
-        <span class="t-big">10</span>
-        <small>projects, including 4 full AI products</small>
-      </div>
-      <div class="tile t-mini">
-        <span class="t-label">Speaks</span>
-        <ul class="langs"><li>Ukrainian</li><li>English</li><li>Russian</li><li>Polish</li></ul>
-      </div>
+    </article>
 
-      <div class="tile t-stack" aria-label="Tools I use">
-        <div class="marquee">
-          <div class="marquee-track">
-            <span>Python</span><span>JavaScript</span><span>Node.js</span><span>FastAPI</span><span>Claude API</span><span>SQLite</span><span>REST APIs</span><span>HTML &amp; CSS</span><span>Git &amp; GitHub</span><span>Pydantic</span><span>Canvas &amp; WebGL</span>
-            <span aria-hidden="true">Python</span><span aria-hidden="true">JavaScript</span><span aria-hidden="true">Node.js</span><span aria-hidden="true">FastAPI</span><span aria-hidden="true">Claude API</span><span aria-hidden="true">SQLite</span><span aria-hidden="true">REST APIs</span><span aria-hidden="true">HTML &amp; CSS</span><span aria-hidden="true">Git &amp; GitHub</span><span aria-hidden="true">Pydantic</span><span aria-hidden="true">Canvas &amp; WebGL</span>
-          </div>
+    <article class="case">
+      <a class="case-media" href="#contact" aria-label="Ask for a JobScout AI demo">
+        <video muted loop playsinline preload="none" data-poster="assets/video/jobscout.webp" data-src="assets/video/jobscout.mp4"></video>
+        <span class="media-note">Real recording · live AI answers</span>
+      </a>
+      <div class="case-body">
+        <p class="case-kicker">AI agent · Automation</p>
+        <h3>JobScout AI</h3>
+        <p>An agent that runs a whole job search: it scans six job boards, scores every role against a CV, filters out scams and expired ads, writes a tailored letter for each company and prepares likely interview questions.</p>
+        <dl class="case-meta">
+          <div><dt>Guardrails</dt><dd>Sends applications through Gmail within strict limits — a daily cap, and never the same company twice.</dd></div>
+          <div><dt>Stack</dt><dd>Python · FastAPI · Free LLMs with fallback · Gmail API</dd></div>
+        </dl>
+        <div class="case-links"><a href="#contact">Ask me for a demo →</a></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ LAB ============ -->
+  <section class="section section-tint" id="lab" aria-labelledby="lab-title">
+    <div class="wrap">
+      <header class="section-head">
+        <span class="section-no">02</span>
+        <div>
+          <h2 id="lab-title">More projects</h2>
+          <p>Smaller builds you can open and try in your browser.</p>
         </div>
+      </header>
+      <div class="grid">
+        <article class="tile">
+          <a class="tile-media" href="projects/call-triage.html"><video muted loop playsinline preload="none" data-poster="assets/video/triage.webp" data-src="assets/video/triage.mp4"></video></a>
+          <div class="tile-body"><p class="tile-tag">AI</p><h3>AI call triage</h3><p>The call-routing system from Apex27, recreated: transcribe, score intent, route — in real time.</p>
+            <div class="tile-links"><a href="projects/call-triage.html">Live demo</a><a href="https://github.com/plompee/plompee.github.io/blob/main/projects/call-triage.html" target="_blank" rel="noopener">Source</a></div></div>
+        </article>
+        <article class="tile">
+          <a class="tile-media" href="projects/neural-net.html"><video muted loop playsinline preload="none" data-poster="assets/video/neuralnet.webp" data-src="assets/video/neuralnet.mp4"></video></a>
+          <div class="tile-body"><p class="tile-tag">Machine learning</p><h3>Neural net playground</h3><p>Place points and watch a backpropagation network learn the boundary live — written without ML libraries.</p>
+            <div class="tile-links"><a href="projects/neural-net.html">Live demo</a><a href="https://github.com/plompee/plompee.github.io/blob/main/projects/neural-net.html" target="_blank" rel="noopener">Source</a></div></div>
+        </article>
+        <article class="tile">
+          <a class="tile-media" href="projects/pathfinding.html"><video muted loop playsinline preload="none" data-poster="assets/video/pathfinding.webp" data-src="assets/video/pathfinding.mp4"></video></a>
+          <div class="tile-body"><p class="tile-tag">Algorithms</p><h3>Pathfinding race</h3><p>BFS, Dijkstra, A* and greedy search race on one map — the fastest search isn't always the cheapest route.</p>
+            <div class="tile-links"><a href="projects/pathfinding.html">Live demo</a><a href="https://github.com/plompee/plompee.github.io/blob/main/projects/pathfinding.html" target="_blank" rel="noopener">Source</a></div></div>
+        </article>
+        <article class="tile">
+          <a class="tile-media" href="projects/estate-agency/index.html"><video muted loop playsinline preload="none" data-poster="assets/video/estate.webp" data-src="assets/video/estate.mp4"></video></a>
+          <div class="tile-body"><p class="tile-tag">Web</p><h3>Estate agency website</h3><p>Search, filters, property pages and valuations on a real Apex27 Portal API data snapshot.</p>
+            <div class="tile-links"><a href="projects/estate-agency/index.html">Live demo</a><a href="https://github.com/plompee/plompee.github.io/tree/main/projects/estate-agency" target="_blank" rel="noopener">Source</a></div></div>
+        </article>
+        <article class="tile">
+          <a class="tile-media" href="projects/murmuration.html"><video muted loop playsinline preload="none" data-poster="assets/video/murmuration.webp" data-src="assets/video/murmuration.mp4"></video></a>
+          <div class="tile-body"><p class="tile-tag">Simulation</p><h3>Murmuration</h3><p>Thousands of starlings following three simple rules — swarm intelligence you can chase with your cursor.</p>
+            <div class="tile-links"><a href="projects/murmuration.html">Live demo</a><a href="https://github.com/plompee/plompee.github.io/blob/main/projects/murmuration.html" target="_blank" rel="noopener">Source</a></div></div>
+        </article>
+        <article class="tile tile-text">
+          <div class="tile-body"><p class="tile-tag">Team project · University of Kent</p><h3>Bus timetable app</h3><p>I built the backend and data side, connecting live bus timetable data to the app.</p>
+            <p class="tile-foot">Backend · Data integration · Teamwork</p></div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- SKILLS: a scroll-driven film. Each scene pins while you scroll through it and plays forward/backward with the scrollbar. -->
-  <section class="film" id="skills" aria-label="Skills">
-    <div class="film-intro">
-      <div class="sec-head"><span>01</span><h2>Skills, <em>shown</em> — not listed</h2></div>
-      <p>Scroll to play. Each scene is something I actually do.</p>
-    </div>
-
-    <div class="scene" data-scene="call">
-      <div class="pin">
-        <div class="scene-text">
-          <span class="chapter">Scene 1 · AI automation</span>
-          <h3>Calls that <em>answer themselves</em></h3>
-          <p>At Apex27 I helped set up an AI receptionist: it transcribes the caller, scores their intent and routes the call — booking a meeting, taking a message or blocking spam.</p>
-          <ul class="tags"><li>AI call triage</li><li>Intent scoring</li><li>Workflow design</li></ul>
-        </div>
-        <div class="stage call">
-          <div class="ring"><i class="ring-dot"></i><b>Incoming call</b><span>+44 7700 900 412</span></div>
-          <p class="transcript"><span class="typed" data-text="Hi, it's Priya from Marsh &amp; Co — could I book a meeting with the principal about the Grays portfolio? Thursday morning would be ideal."></span><i class="caret"></i></p>
-          <div class="scores">
-            <div><span>Meeting</span><i style="--to:.86"></i><em data-to="86">0%</em></div>
-            <div><span>Message</span><i style="--to:.10"></i><em data-to="10">0%</em></div>
-            <div><span>Spam</span><i style="--to:.04"></i><em data-to="4">0%</em></div>
-          </div>
-          <div class="result">✓ Meeting booked · Thu 10:00 with the principal</div>
-        </div>
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section wrap" id="experience">
+    <header class="section-head">
+      <span class="section-no">03</span>
+      <div>
+        <h2>Experience &amp; education</h2>
+        <p>Work first, then study.</p>
       </div>
-    </div>
+    </header>
 
-    <div class="scene" data-scene="email">
-      <div class="pin">
-        <div class="scene-text">
-          <span class="chapter">Scene 2 · AI automation</span>
-          <h3>Emails replied <em>before you read them</em></h3>
-          <p>Client enquiries arrive, the AI drafts a reply in the agency's tone with the right details, and the team only steps in when it matters.</p>
-          <ul class="tags"><li>AI email workflows</li><li>Prompt design</li><li>REST APIs</li></ul>
-        </div>
-        <div class="stage mail">
-          <div class="mail-in"><b>Sarah Thompson</b><span>Viewing request — 14 Fenton Road</span><p>Hi, is the house on Fenton Road still available? Could I view it this weekend?</p></div>
-          <div class="mail-out"><span class="mail-label">AI draft · reply</span><p><span class="typed" data-text="Hi Sarah — great news, 14 Fenton Road is still available. I can offer Saturday at 11:00 or Sunday at 14:00 for a viewing. Just reply with the slot that suits you and I'll confirm. Kind regards, Hartley &amp; Grove"></span><i class="caret"></i></p></div>
-          <div class="result">✓ Sent in 4 seconds</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="scene" data-scene="ml">
-      <div class="pin">
-        <div class="scene-text">
-          <span class="chapter">Scene 3 · Python &amp; machine learning</span>
-          <h3>Models trained from <em>first principles</em></h3>
-          <p>I write the maths myself — forward pass, loss, backpropagation — so I understand what a model is actually doing, not just which library to call.</p>
-          <ul class="tags"><li>Python</li><li>Backpropagation</li><li>Data handling</li></ul>
-        </div>
-        <div class="stage ml">
-          <pre class="code"><code><span class="ln"><b>for</b> epoch <b>in</b> range(200):</span><span class="ln">    out  = forward(X, W)</span><span class="ln">    loss = bce(out, y)</span><span class="ln">    grad = backward(out, y, W)</span><span class="ln">    W   -= lr * grad</span><span class="ln">    log(epoch, loss, accuracy(out, y))</span></code></pre>
-          <div class="chart">
-            <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path class="loss" pathLength="1" d="M0 8 C 30 12, 45 60, 70 76 S 130 100, 170 106 S 250 112, 300 113"/></svg>
-            <div class="metrics"><span>loss <b data-from="0.693" data-to="0.041">0.693</b></span><span>accuracy <b data-from="52" data-to="97" data-pct>52%</b></span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="scene" data-scene="web">
-      <div class="pin">
-        <div class="scene-text">
-          <span class="chapter">Scene 4 · Web development</span>
-          <h3>From wireframe to <em>working site</em></h3>
-          <p>HTML, CSS and JavaScript, built by hand — like this portfolio and the full estate agency site running on real API data.</p>
-          <ul class="tags"><li>HTML &amp; CSS</li><li>JavaScript</li><li>Git &amp; GitHub</li></ul>
-        </div>
-        <div class="stage web">
-          <div class="win">
-            <div class="win-bar"><i></i><i></i><i></i><span class="url">plompee.github.io/projects/estate-agency</span></div>
-            <div class="site">
-              <div class="b b-nav"><span class="b-logo"><em>H&amp;G</em>Hartley &amp; Grove</span><span class="b-links"><i>Buy</i><i>Rent</i><i>Sell</i><i>Valuation</i></span><span class="b-btn">Contact</span></div>
-              <div class="b b-hero">
-                <small>Homes across Essex · est. 1987</small>
-                <b>Find a place you'll love to live</b>
-                <div class="b-search"><span>📍 Grays, Essex</span><span>£ Any price</span><span>🛏 2+ beds</span><em>Search</em></div>
-              </div>
-              <div class="b b-title"><b>Featured homes</b><span>78 properties</span></div>
-              <div class="b-grid">
-                <div class="b b-card"><div class="b-photo p1"><em>New</em></div><b>£425,000</b><span>3 bed semi · Grays</span><small>3 bd · 2 ba · garden</small></div>
-                <div class="b b-card"><div class="b-photo p2"><em>To let</em></div><b>£1,250 pcm</b><span>2 bed flat · Chafford Hundred</span><small>2 bd · 1 ba · parking</small></div>
-                <div class="b b-card"><div class="b-photo p3"></div><b>£695,000</b><span>4 bed detached · Orsett</span><small>4 bd · 3 ba · double garage</small></div>
-              </div>
-              <div class="b b-foot"><span>✓ Deployed to GitHub Pages</span><span>Responsive · no frameworks · real API data</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="scene" data-scene="lang">
-      <div class="pin">
-        <div class="scene-text">
-          <span class="chapter">Scene 5 · Communication</span>
-          <h3>Four languages, <em>three years</em> front-of-house</h3>
-          <p>Fast-paced customer service at Five Guys taught me to stay calm and clear under pressure — in whichever language the customer speaks.</p>
-          <ul class="tags"><li>Teamwork</li><li>Customer service</li><li>Remote work</li></ul>
-        </div>
-        <div class="stage lang">
-          <div class="words"><span>Привіт</span><span>Hello</span><span>Привет</span><span>Cześć</span></div>
-          <div class="lang-list"><span>Ukrainian · native</span><span>English · fluent</span><span>Russian · fluent</span><span>Polish · conversational</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS: three featured products, then a filterable grid -->
-  <section class="sec" id="projects">
-    <div class="sec-head" data-r><span>02</span><h2>Selected <em>work</em></h2></div>
-
-    <div class="features">
-      <article class="feature" data-r>
-        <a class="feature-media pvid" href="jack/" aria-label="Open the live AI receptionist demo"><video muted loop playsinline preload="none" data-poster="assets/video/receptionist.webp" data-src="assets/video/receptionist.mp4"></video><span class="demo-label">Demo recording · try it live below</span><span class="play">Talk to Jack live ↗</span></a>
-        <div class="feature-body">
-          <span class="feature-n">01</span>
-          <p class="meta">Voice AI · Vapi · Claude · Google Calendar</p>
-          <h3>AI Receptionist — Jack</h3>
-          <p>A voice receptionist that answers like a real person: it checks the diary, books, moves and cancels appointments, takes messages and handles questions in English, Ukrainian and Polish. Live speech and voice run on Vapi with Claude as the brain; bookings go straight into Google Calendar, and the booking rules are enforced in code, so callers can't talk it out of them.</p>
-          <ul class="tags"><li>Vapi</li><li>Claude Haiku</li><li>Tool calling</li><li>Google Calendar</li></ul>
-          <div class="talk-jack">
-            <button class="btn tj-btn" id="talk-jack" type="button" aria-pressed="false"><span class="tj-dot" aria-hidden="true"></span><span class="tj-label">Talk to Jack</span></button>
-            <p class="tj-note"><strong>Try it live:</strong> Jack is the AI receptionist for Fade &amp; Co., a demo barber shop. Ask about prices or book a cut. Uses your microphone, calls end after 3 minutes.</p>
-            <p class="tj-status" id="talk-jack-status" role="status" aria-live="polite"></p>
-          </div>
-          <div class="links"><a class="btn btn-sm" href="jack/">Open the live demo ↗</a><a class="btn btn-sm ghost" href="https://github.com/plompee/ai-receptionist" target="_blank" rel="noopener">View on GitHub</a></div>
-        </div>
-      </article>
-      <article class="feature" data-r>
-        <a class="feature-media pvid" href="https://github.com/plompee/ai-inbox" target="_blank" rel="noopener" aria-label="AI Inbox Assistant on GitHub"><video muted loop playsinline preload="none" data-poster="assets/video/inbox.webp" data-src="assets/video/inbox.mp4"></video><span class="demo-label">Demo recording · AI answers scripted for this video</span><span class="play">View on GitHub ↗</span></a>
-        <div class="feature-body">
-          <span class="feature-n">02</span>
-          <p class="meta">Python · FastAPI · Structured outputs</p>
-          <h3>AI Inbox Assistant</h3>
-          <p>The email half of an AI front desk. It sorts every email — bookings, complaints, invoices, spam — pulls out names, dates and amounts, flags what needs a person (including phishing that tries to give it orders) and drafts a reply in the sender's language for a human to approve.</p>
-          <ul class="tags"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Pydantic</li></ul>
-          <div class="links"><a class="btn btn-sm" href="https://github.com/plompee/ai-inbox" target="_blank" rel="noopener">View on GitHub</a><a class="btn btn-sm ghost" href="https://github.com/plompee/ai-inbox#run-it" target="_blank" rel="noopener">Run it yourself</a></div>
-        </div>
-      </article>
-      <article class="feature" data-r>
-        <a class="feature-media pvid" href="https://github.com/plompee/ask-the-handbook" target="_blank" rel="noopener" aria-label="Ask the Handbook on GitHub"><video muted loop playsinline preload="none" data-poster="assets/video/handbook.webp" data-src="assets/video/handbook.mp4"></video><span class="demo-label">Demo recording · search is real, AI answer wording scripted</span><span class="play">View on GitHub ↗</span></a>
-        <div class="feature-body">
-          <span class="feature-n">03</span>
-          <p class="meta">RAG · Python · Citations</p>
-          <h3>Ask the Handbook</h3>
-          <p>Chat with your own documents. Upload handbooks, policies or manuals and ask in plain language: every claim in the answer links to the exact quoted passage, with document and page. If it isn't in your files, it says so. Retrieval is a hand-written BM25 search.</p>
-          <ul class="tags"><li>Retrieval-augmented generation</li><li>BM25</li><li>PDF parsing</li></ul>
-          <div class="links"><a class="btn btn-sm" href="https://github.com/plompee/ask-the-handbook" target="_blank" rel="noopener">View on GitHub</a><a class="btn btn-sm ghost" href="https://github.com/plompee/ask-the-handbook#run-it" target="_blank" rel="noopener">Run it yourself</a></div>
-        </div>
-      </article>
-      <article class="feature" data-r>
-        <a class="feature-media pvid" href="#contact" aria-label="Ask for a JobScout AI demo"><video muted loop playsinline preload="none" data-poster="assets/video/jobscout.webp" data-src="assets/video/jobscout.mp4"></video><span class="demo-label">Real recording · live AI answers</span><span class="play">Ask for a demo →</span></a>
-        <div class="feature-body">
-          <span class="feature-n">04</span>
-          <p class="meta">AI agent · Python · FastAPI · Free LLMs</p>
-          <h3>JobScout AI</h3>
-          <p>An AI agent that runs a whole job search. It scans six job boards, scores every role against a CV and personal taste, filters out scams and expired ads, writes a tailored letter for each company, prepares likely interview questions and the skills to learn — then sends applications through Gmail on autopilot, inside strict limits (daily cap, never the same company twice). The same engine can find leads and write personalised outreach for a business.</p>
-          <ul class="tags"><li>Python</li><li>FastAPI</li><li>Free LLMs with fallback</li><li>Gmail API</li><li>Automation</li></ul>
-          <div class="links"><a class="btn btn-sm" href="#contact">Ask me for a demo</a></div>
-        </div>
-      </article>
-    </div>
-
-    <div class="more-head" data-r>
-      <h3>More projects <small>— try them live in your browser</small></h3>
-      <div class="filters" id="filters" role="group" aria-label="Filter projects">
-        <button type="button" class="on" data-f="all">All</button><button type="button" data-f="ai">AI</button><button type="button" data-f="web">Web</button><button type="button" data-f="algo">Algorithms</button><button type="button" data-f="creative">Creative</button>
-      </div>
-    </div>
-    <div class="mini-grid" id="mini-grid">
-      <article class="card mini" data-cat="algo creative">
-        <a class="pvis pvid" href="projects/pathfinding.html" aria-label="Open Pathfinding race"><video muted loop playsinline preload="none" data-poster="assets/video/pathfinding.webp" data-src="assets/video/pathfinding.mp4"></video><span class="play">Live demo ↗</span></a>
-        <div class="card-body"><h3>Pathfinding race</h3><p>BFS, Dijkstra, A* and greedy race on one map — the fastest search isn't always the cheapest route.</p>
-          <div class="links"><a class="btn btn-sm" href="projects/pathfinding.html">Live demo</a><a class="btn btn-sm ghost" href="https://github.com/plompee/plompee.github.io/blob/main/projects/pathfinding.html" target="_blank" rel="noopener">Source</a></div></div>
-      </article>
-      <article class="card mini" data-cat="ai web">
-        <a class="pvis pvid" href="projects/call-triage.html" aria-label="Open AI call triage"><video muted loop playsinline preload="none" data-poster="assets/video/triage.webp" data-src="assets/video/triage.mp4"></video><span class="play">Live demo ↗</span></a>
-        <div class="card-body"><h3>AI call triage</h3><p>The call-routing system from Apex27, recreated: transcribe, score intent, route — in real time.</p>
-          <div class="links"><a class="btn btn-sm" href="projects/call-triage.html">Live demo</a><a class="btn btn-sm ghost" href="https://github.com/plompee/plompee.github.io/blob/main/projects/call-triage.html" target="_blank" rel="noopener">Source</a></div></div>
-      </article>
-      <article class="card mini" data-cat="ai algo">
-        <a class="pvis pvid" href="projects/neural-net.html" aria-label="Open Neural net playground"><video muted loop playsinline preload="none" data-poster="assets/video/neuralnet.webp" data-src="assets/video/neuralnet.mp4"></video><span class="play">Live demo ↗</span></a>
-        <div class="card-body"><h3>Neural net playground</h3><p>Place points and watch a backprop network learn the boundary live — no ML libraries.</p>
-          <div class="links"><a class="btn btn-sm" href="projects/neural-net.html">Live demo</a><a class="btn btn-sm ghost" href="https://github.com/plompee/plompee.github.io/blob/main/projects/neural-net.html" target="_blank" rel="noopener">Source</a></div></div>
-      </article>
-      <article class="card mini" data-cat="web">
-        <a class="pvis pvid" href="projects/estate-agency/index.html" aria-label="Open Estate agency website"><video muted loop playsinline preload="none" data-poster="assets/video/estate.webp" data-src="assets/video/estate.mp4"></video><span class="play">Live demo ↗</span></a>
-        <div class="card-body"><h3>Estate agency website</h3><p>Search, filters, property pages and valuations on a real Apex27 Portal API data snapshot.</p>
-          <div class="links"><a class="btn btn-sm" href="projects/estate-agency/index.html">Live demo</a><a class="btn btn-sm ghost" href="https://github.com/plompee/plompee.github.io/tree/main/projects/estate-agency" target="_blank" rel="noopener">Source</a></div></div>
-      </article>
-      <article class="card mini" data-cat="creative algo">
-        <a class="pvis pvid" href="projects/murmuration.html" aria-label="Open Murmuration"><video muted loop playsinline preload="none" data-poster="assets/video/murmuration.webp" data-src="assets/video/murmuration.mp4"></video><span class="play">Live demo ↗</span></a>
-        <div class="card-body"><h3>Murmuration</h3><p>Thousands of starlings following three simple rules — swarm intelligence you can chase with your cursor.</p>
-          <div class="links"><a class="btn btn-sm" href="projects/murmuration.html">Live demo</a><a class="btn btn-sm ghost" href="https://github.com/plompee/plompee.github.io/blob/main/projects/murmuration.html" target="_blank" rel="noopener">Source</a></div></div>
-      </article>
-      <article class="card mini" data-cat="web" style="--c1:#8b7bff;--c2:#5eead4">
-        <div class="pvis">
-          <svg class="route" viewBox="0 0 300 200" aria-hidden="true">
-            <path id="rt" d="M20 160 C 80 160, 70 50, 140 60 S 220 160, 280 40"/>
-            <circle r="7"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#rt"/></animateMotion></circle>
-          </svg>
-        </div>
-        <div class="card-body"><h3>Bus timetable app</h3><p>University of Kent team project: I built the backend / data side, connecting live bus timetable data to the app.</p>
-          <ul class="tags"><li>Team project</li><li>Backend</li></ul></div>
-      </article>
-    </div>
-  </section>
-
-  <!-- JOURNEY: work and education on one timeline -->
-  <section class="sec" id="journey">
-    <div class="sec-head" data-r><span>03</span><h2>My <em>journey</em></h2></div>
-    <div class="timeline" id="timeline">
-      <div class="tl-line" aria-hidden="true"><i id="tl-fill"></i></div>
-      <article class="tl-item" data-r>
-        <span class="tl-dot" aria-hidden="true"></span>
-        <div class="tl-card"><div class="tl-top"><span class="tl-date">09/2025 – now</span><span class="tl-kind study">Education</span></div>
-          <h3>BSc Computer Science &amp; AI</h3><p class="tl-org">University of Kent · Canterbury</p>
-          <p>Year 1 complete, progressing to Year 2 in September 2026, with an integrated Year in Industry placement.</p></div>
-      </article>
-      <article class="tl-item" data-r>
-        <span class="tl-dot" aria-hidden="true"></span>
-        <div class="tl-card"><div class="tl-top"><span class="tl-date">01/2024 – 07/2025</span><span class="tl-kind work">Work</span></div>
-          <h3>AI Automation Assistant</h3><p class="tl-org">Apex27 · Real estate agency · Remote</p>
-          <p>Helped implement AI that drafts and sends replies to client enquiries, and an AI call-answering system that triages calls — booking meetings or forwarding notifications. Tuned the workflows to real business needs.</p></div>
-      </article>
-      <article class="tl-item" data-r>
-        <span class="tl-dot" aria-hidden="true"></span>
-        <div class="tl-card"><div class="tl-top"><span class="tl-date">09/2023 – 06/2026</span><span class="tl-kind work">Work</span></div>
-          <h3>Crew Member</h3><p class="tl-org">Five Guys · Part-time</p>
-          <p>Fast, courteous service in a high-volume restaurant: accurate orders, cash and card handling, and switching between grill, till and prep at peak times.</p></div>
-      </article>
-      <article class="tl-item" data-r>
-        <span class="tl-dot" aria-hidden="true"></span>
-        <div class="tl-card"><div class="tl-top"><span class="tl-date">09/2023 – 06/2025</span><span class="tl-kind study">Education</span></div>
-          <h3>T Level — Digital Production, Design &amp; Development</h3><p class="tl-org">South Essex College</p>
-          <p>Two-year T Level (equivalent to 3 A Levels) in software development, digital design, databases and project management. Achieved a Merit.</p></div>
-      </article>
-      <article class="tl-item" data-r>
-        <span class="tl-dot" aria-hidden="true"></span>
-        <div class="tl-card"><div class="tl-top"><span class="tl-date">09/2022 – 06/2023</span><span class="tl-kind study">Education</span></div>
-          <h3>English Language</h3><p class="tl-org">South Essex College · Thurrock Campus, Grays</p>
-          <p>One-year English course after moving to the UK.</p></div>
-      </article>
-      <article class="tl-item" data-r>
-        <span class="tl-dot" aria-hidden="true"></span>
-        <div class="tl-card"><div class="tl-top"><span class="tl-date">02/2022 – 06/2022</span><span class="tl-kind work">Volunteer</span></div>
-          <h3>Medical Supply Logistics</h3><p class="tl-org">Ukrainian Armed Forces</p>
+    <h3 class="list-title">Work</h3>
+    <ol class="cv-list">
+      <li>
+        <span class="cv-date">01/2024 – 07/2025</span>
+        <div><h4>AI Automation Assistant</h4><p class="cv-org">Apex27 · Real estate agency · Remote</p>
+          <p>Helped implement AI that drafts and sends replies to client enquiries, and an AI call-answering system that triages calls — booking meetings or forwarding notifications. Tuned both workflows to how the business actually ran.</p></div>
+      </li>
+      <li>
+        <span class="cv-date">09/2023 – 06/2026</span>
+        <div><h4>Crew Member</h4><p class="cv-org">Five Guys · Part-time</p>
+          <p>Fast, accurate service in a high-volume restaurant: orders, cash and card handling, and switching between grill, till and prep at peak times — often in more than one language.</p></div>
+      </li>
+      <li>
+        <span class="cv-date">02/2022 – 06/2022</span>
+        <div><h4>Medical Supply Logistics (Volunteer)</h4><p class="cv-org">Ukrainian Armed Forces</p>
           <p>Organised and dispensed essential medications for frontline supply, keeping accurate stock records.</p></div>
-      </article>
-      <article class="tl-item" data-r>
-        <span class="tl-dot" aria-hidden="true"></span>
-        <div class="tl-card"><div class="tl-top"><span class="tl-date">2016 – 2023</span><span class="tl-kind study">Education</span></div>
-          <h3>General Secondary Education</h3><p class="tl-org">Kytskiy Lyceum, Ukraine</p>
+      </li>
+    </ol>
+
+    <h3 class="list-title">Education</h3>
+    <ol class="cv-list">
+      <li>
+        <span class="cv-date">09/2025 – now</span>
+        <div><h4>BSc Computer Science &amp; Artificial Intelligence</h4><p class="cv-org">University of Kent · Canterbury</p>
+          <p>Year 1 complete, progressing to Year 2 in September 2026, with an integrated Year in Industry placement.</p></div>
+      </li>
+      <li>
+        <span class="cv-date">09/2023 – 06/2025</span>
+        <div><h4>T Level — Digital Production, Design &amp; Development</h4><p class="cv-org">South Essex College · Merit</p>
+          <p>Two-year qualification equivalent to three A Levels, covering software development, digital design, databases and project management.</p></div>
+      </li>
+      <li>
+        <span class="cv-date">09/2022 – 06/2023</span>
+        <div><h4>English Language</h4><p class="cv-org">South Essex College · Thurrock Campus</p>
+          <p>One-year English course after moving to the UK.</p></div>
+      </li>
+      <li>
+        <span class="cv-date">2016 – 2023</span>
+        <div><h4>General Secondary Education</h4><p class="cv-org">Kytskiy Lyceum, Ukraine</p>
           <p>Grades 10–11 out of 12 across subjects (Mathematics: 11) — the top band on Ukraine's national scale.</p></div>
-      </article>
-    </div>
+      </li>
+    </ol>
   </section>
 
-  <!-- PROCESS -->
-  <section class="sec" id="process">
-    <div class="sec-head" data-r><span>04</span><h2>How I <em>work</em></h2></div>
-    <div class="steps">
-      <div class="card step" data-r><span class="step-n">01</span><span class="step-icon" aria-hidden="true">🎧</span><h3>Listen</h3><p>Start from the real problem — the calls that go unanswered, the emails that pile up — and agree what "done" looks like.</p></div>
-      <div class="card step" data-r><span class="step-n">02</span><span class="step-icon" aria-hidden="true">⚡</span><h3>Prototype fast</h3><p>A working version with real data in days, so the team can try it instead of imagining it.</p></div>
-      <div class="card step" data-r><span class="step-n">03</span><span class="step-icon" aria-hidden="true">🛡️</span><h3>Make it safe</h3><p>Business rules in code, tests, and a person in the loop wherever a mistake would cost money or trust.</p></div>
-      <div class="card step" data-r><span class="step-n">04</span><span class="step-icon" aria-hidden="true">📈</span><h3>Ship &amp; improve</h3><p>Put it in front of real users, watch what actually happens, and tune it until it earns its place.</p></div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="sec contact" id="contact">
-    <div class="contact-card contact-big" data-r>
-      <span class="sec-label">05 · Contact</span>
-      <h2>Have a role, a project or an idea?<br><em>Let's build it.</em></h2>
-      <p>Open to remote, part-time roles — ideally IT or AI — alongside my studies. I usually reply within a day.</p>
-      <div class="contact-actions">
-        <button class="btn copy" id="copy-email" type="button" data-email="dimalivakd@gmail.com"><span>dimalivakd@gmail.com</span><span class="copy-tag" id="copy-tag">Copy</span></button>
-        <a class="btn ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dimalivakd@gmail.com" target="_blank" rel="noopener">Write an email ↗</a>
-        <a class="btn ghost" href="tel:07493798613">07493 798613</a>
+  <!-- ============ SKILLS ============ -->
+  <section class="section section-tint" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <header class="section-head">
+        <span class="section-no">04</span>
+        <div>
+          <h2 id="skills-title">Skills</h2>
+          <p>What I use, grouped by what it's for.</p>
+        </div>
+      </header>
+      <div class="skills">
+        <div class="skill-group"><h3>AI &amp; LLMs</h3><ul><li>Claude API &amp; tool calling</li><li>Prompt and workflow design</li><li>Structured outputs (Pydantic)</li><li>Retrieval &amp; citations (RAG, BM25)</li><li>Voice agents (Vapi)</li></ul></div>
+        <div class="skill-group"><h3>Backend</h3><ul><li>Python</li><li>FastAPI</li><li>Node.js</li><li>SQLite</li><li>REST APIs &amp; integrations</li></ul></div>
+        <div class="skill-group"><h3>Machine learning</h3><ul><li>Neural networks from scratch</li><li>Backpropagation &amp; gradient descent</li><li>Search algorithms (A*, Dijkstra)</li><li>Data handling</li></ul></div>
+        <div class="skill-group"><h3>Frontend &amp; tools</h3><ul><li>HTML, CSS, JavaScript</li><li>Canvas &amp; WebGL</li><li>Git &amp; GitHub</li><li>Gmail &amp; Google Calendar APIs</li></ul></div>
+        <div class="skill-group"><h3>Languages</h3><ul><li>Ukrainian — native</li><li>English — fluent</li><li>Russian — fluent</li><li>Polish — conversational</li></ul></div>
+        <div class="skill-group"><h3>Working style</h3><ul><li>Remote collaboration</li><li>Customer-facing communication</li><li>Calm under pressure</li><li>Teamwork</li></ul></div>
       </div>
-      <div class="contact-links">
-        <a href="https://www.linkedin.com/in/dmytro-livak-307b40287" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="https://github.com/plompee" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="Dima_Livak_CV.pdf" target="_blank" rel="noopener">CV (PDF) ↗</a>
+    </div>
+  </section>
+
+  <!-- ============ APPROACH ============ -->
+  <section class="section wrap" id="approach">
+    <header class="section-head">
+      <span class="section-no">05</span>
+      <div>
+        <h2>How I work</h2>
+        <p>The same four steps on every project.</p>
+      </div>
+    </header>
+    <ol class="steps">
+      <li><span>01</span><h3>Listen</h3><p>Start from the real problem — the calls that go unanswered, the emails that pile up — and agree what "done" looks like.</p></li>
+      <li><span>02</span><h3>Prototype fast</h3><p>A working version with real data in days, so the team can try it instead of imagining it.</p></li>
+      <li><span>03</span><h3>Make it safe</h3><p>Business rules in code, tests, and a person in the loop wherever a mistake would cost money or trust.</p></li>
+      <li><span>04</span><h3>Ship &amp; improve</h3><p>Put it in front of real users, watch what actually happens, and tune it until it earns its place.</p></li>
+    </ol>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow eyebrow-light">Contact</p>
+        <h2>Have a role or a project in mind?</h2>
+        <p>I'm open to remote, part-time roles in IT or AI alongside my studies, and to year-in-industry placements. I usually reply within a day.</p>
+      </div>
+      <div class="contact-card">
+        <button class="contact-row copy" id="copy-email" type="button" data-email="dimalivakd@gmail.com"><span class="cr-label">Email</span><span class="cr-value">dimalivakd@gmail.com</span><span class="cr-action" id="copy-tag">Copy</span></button>
+        <a class="contact-row" href="tel:+447493798613"><span class="cr-label">Phone</span><span class="cr-value">07493 798613</span><span class="cr-action">Call</span></a>
+        <a class="contact-row" href="https://www.linkedin.com/in/dmytro-livak-307b40287" target="_blank" rel="noopener"><span class="cr-label">LinkedIn</span><span class="cr-value">dmytro-livak</span><span class="cr-action">↗</span></a>
+        <a class="contact-row" href="https://github.com/plompee" target="_blank" rel="noopener"><span class="cr-label">GitHub</span><span class="cr-value">plompee</span><span class="cr-action">↗</span></a>
+        <a class="contact-row" href="Dima_Livak_CV.pdf" target="_blank" rel="noopener"><span class="cr-label">CV</span><span class="cr-value">Dima_Livak_CV.pdf</span><span class="cr-action">↗</span></a>
       </div>
     </div>
   </section>
 </main>
 
-<a class="jack-fab" href="jack/" aria-label="Talk to Jack, my AI receptionist - live demo"><span class="jf-dot" aria-hidden="true"></span>Talk to my AI receptionist</a>
-
 <footer class="footer">
-  <p class="wordmark" aria-hidden="true">Dima Livak</p>
-  <div class="footer-row"><span>© 2026 Dima Livak · Canterbury, UK</span><a href="#top">Back to top ↑</a></div>
+  <div class="wrap footer-row">
+    <span>© 2026 Dima Livak · Canterbury, UK</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
 </footer>
 
 <script type="module" src="script.js"></script>
