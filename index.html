@@ -2,265 +2,125 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dima Livak — AI Engineer · Computer Science & AI</title>
-<meta name="description" content="Dima Livak — Computer Science & AI student at the University of Kent building production AI agents: voice receptionists, email assistants and document Q&A. Looking for a 2027/28 industrial placement or online AI and software work.">
-<meta name="theme-color" content="#0a0a0a">
-<meta property="og:title" content="Dima Livak — AI Engineer">
-<meta property="og:description" content="AI agents for voice, email and documents. Looking for a 2027/28 placement or online AI and software work.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dima Livak, AI engineer</title>
+<meta name="description" content="Dima Livak is a Computer Science and AI student at the University of Kent who builds working AI agents for voice, email and documents. Looking for a 2027/28 placement or online AI and software work.">
+<meta name="theme-color" content="#1b57c9">
+<meta property="og:title" content="Dima Livak, AI engineer">
+<meta property="og:description" content="Working AI agents for voice, email and documents. Looking for a 2027/28 placement or online AI and software work.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://plompee.github.io/">
+<meta property="og:image" content="https://plompee.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://plompee.github.io/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Dima Livak">
+<link rel="preload" href="assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-  document.documentElement.classList.add("js");
-  // Safety net: never let the intro block the page if the script fails.
-  setTimeout(function () { document.documentElement.classList.add("loaded"); }, 4000);
+  try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
 </script>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="site.css?v=10">
 </head>
 <body>
+<a class="skip" href="#projects">Skip to projects</a>
 
-<!-- Intro loader -->
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="loader-name"><span>Dima</span><span>Livak</span></div>
-  <div class="loader-count"><span id="loader-num">0</span>%</div>
-  <div class="loader-bar"><i id="loader-bar"></i></div>
-</div>
-
-<!-- Custom cursor (desktop only) -->
-<div class="cursor" id="cursor" aria-hidden="true"><div class="cursor-ring" id="cursor-ring"><span id="cursor-label"></span></div><div class="cursor-dot" id="cursor-dot"></div></div>
-<div class="grain" aria-hidden="true"></div>
-
-<header class="header" id="header">
-  <a href="#top" class="brand" data-magnetic><span class="brand-mark">DL</span><span class="brand-name">Dima Livak</span></a>
-  <nav class="nav" id="nav" aria-label="Primary">
-    <a href="#work" data-magnetic><span data-n="01">Work</span></a>
-    <a href="#about" data-magnetic><span data-n="02">About</span></a>
-    <a href="#experience" data-magnetic><span data-n="03">Journey</span></a>
-    <a href="#contact" data-magnetic><span data-n="04">Contact</span></a>
+<header class="bar">
+  <a class="bar-name" href="#top">Dima Livak</a>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#match">Job match</a>
+    <a href="#contact">Contact</a>
   </nav>
-  <a class="pill pill-acc header-cv" href="Dima_Livak_CV.pdf" target="_blank" rel="noopener" data-magnetic>CV ↓</a>
-  <button class="menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  <div class="bar-end">
+    <button type="button" id="open-search" class="bar-search" aria-label="Search this site"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><kbd id="search-key">⌘K</kbd></button>
+    <button type="button" id="theme" aria-label="Switch between day and night"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14Z" class="fill"/></svg></button>
+    <time id="clock" title="Time in Canterbury, UK"></time>
+    <a class="bar-cv" href="Dima_Livak_CV.pdf" target="_blank" rel="noopener">CV</a>
+  </div>
 </header>
 
 <main>
-  <!-- ================= HERO ================= -->
   <section class="hero" id="top">
-    <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
-    <h1 class="sr-only">Dima Livak — AI engineer</h1>
-
-    <div class="hero-top">
-      <p class="tag"><i class="live-dot"></i>2027/28 placement · online work</p>
-      <p class="tag tag-right">Canterbury, UK <span id="hero-time">--:--</span></p>
-    </div>
-
-    <div class="hero-bottom">
-      <p class="hero-line" data-split>I build AI agents that handle real conversations — on the phone, in the inbox, across documents.</p>
-      <div class="hero-actions">
-        <a class="pill pill-acc pill-lg" href="#work" data-magnetic>See the work</a>
-        <a class="pill pill-lg" href="jack/" data-magnetic><i class="live-dot"></i>Call my AI live</a>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <div class="hero-text">
+        <h1>Dima Livak builds AI agents that do real work</h1>
+        <p>They answer phones, sort inboxes and search documents. I study Computer Science and AI at the University of Kent, and I am looking for a 2027/28 placement or online work in the field.</p>
+        <div class="acts">
+          <a class="btn gold" href="#projects">See my projects</a>
+          <a class="btn glass" href="Dima_Livak_CV.pdf" target="_blank" rel="noopener">Open CV</a>
+          <button class="btn glass" type="button" data-open="jack">Call my AI</button>
+        </div>
       </div>
-    </div>
-    <div class="hero-scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
-  </section>
-
-  <!-- ================= MARQUEE ================= -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track" id="marquee">
-      <span>Voice agents</span><b>✦</b><span>Email automation</span><b>✦</b><span>RAG &amp; citations</span><b>✦</b><span>Python</span><b>✦</b><span>Claude API</span><b>✦</b><span>FastAPI</span><b>✦</b>
-      <span>Voice agents</span><b>✦</b><span>Email automation</span><b>✦</b><span>RAG &amp; citations</span><b>✦</b><span>Python</span><b>✦</b><span>Claude API</span><b>✦</b><span>FastAPI</span><b>✦</b>
-    </div>
-  </div>
-
-  <!-- ================= WORK (horizontal) ================= -->
-  <section class="work" id="work" aria-label="Selected work">
-    <div class="work-sticky">
-      <div class="work-head">
-        <span class="kicker">(01) Selected work</span>
-        <div class="work-progress"><i id="work-bar"></i></div>
-        <span class="kicker" id="work-count">01 / 04</span>
-      </div>
-      <div class="work-track" id="work-track">
-
-        <article class="panel">
-          <div class="panel-text">
-            <span class="panel-n">01</span>
-            <p class="panel-kicker">Voice AI · Live demo</p>
-            <h2 class="panel-title">AI Receptionist<br><em>Jack</em></h2>
-            <p>A phone receptionist that answers like a real person — checks the diary, books, moves and cancels appointments, takes messages, in English, Ukrainian and Polish. Booking rules live in code, so callers can't talk it out of them.</p>
-            <ul class="chips"><li>Vapi</li><li>Claude Haiku</li><li>Tool calling</li><li>Google Calendar</li></ul>
-            <div class="talk-jack">
-              <button class="pill pill-acc tj-btn" id="talk-jack" type="button" aria-pressed="false" data-magnetic><span class="tj-dot" aria-hidden="true"></span><span class="tj-label">Talk to Jack</span></button>
-              <p class="tj-status" id="talk-jack-status" role="status" aria-live="polite"></p>
-            </div>
-            <p class="tj-note">Fade &amp; Co. demo barber shop · uses your mic · 3-min calls</p>
-            <div class="panel-links"><a href="jack/">Full demo ↗</a><a href="https://github.com/plompee/ai-receptionist" target="_blank" rel="noopener">Source ↗</a></div>
-          </div>
-          <a class="panel-media tilt" href="jack/" data-cursor="Open">
-            <video muted loop playsinline preload="none" data-poster="assets/video/receptionist.webp" data-src="assets/video/receptionist.mp4"></video>
-            <span class="media-tag">Demo recording</span>
-          </a>
-        </article>
-
-        <article class="panel">
-          <div class="panel-text">
-            <span class="panel-n">02</span>
-            <p class="panel-kicker">Email automation</p>
-            <h2 class="panel-title">AI Inbox<br><em>Assistant</em></h2>
-            <p>The email half of an AI front desk. Sorts every message — bookings, complaints, invoices, spam — pulls out names, dates and amounts, flags phishing that tries to give it orders, and drafts a reply in the sender's language for a human to approve.</p>
-            <ul class="chips"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Pydantic</li></ul>
-            <div class="panel-links"><a href="https://github.com/plompee/ai-inbox" target="_blank" rel="noopener">Source ↗</a><a href="https://github.com/plompee/ai-inbox#run-it" target="_blank" rel="noopener">Run it ↗</a></div>
-          </div>
-          <a class="panel-media tilt" href="https://github.com/plompee/ai-inbox" target="_blank" rel="noopener" data-cursor="Code">
-            <video muted loop playsinline preload="none" data-poster="assets/video/inbox.webp" data-src="assets/video/inbox.mp4"></video>
-            <span class="media-tag">Demo recording · AI answers scripted</span>
-          </a>
-        </article>
-
-        <article class="panel">
-          <div class="panel-text">
-            <span class="panel-n">03</span>
-            <p class="panel-kicker">Retrieval · Document Q&amp;A</p>
-            <h2 class="panel-title">Ask the<br><em>Handbook</em></h2>
-            <p>Chat with your own handbooks, policies and manuals. Every claim links to the exact quoted passage with document and page — and if it isn't in your files, it says so. Retrieval is a hand-written BM25 search.</p>
-            <ul class="chips"><li>RAG</li><li>BM25</li><li>PDF parsing</li><li>Citations</li></ul>
-            <div class="panel-links"><a href="https://github.com/plompee/ask-the-handbook" target="_blank" rel="noopener">Source ↗</a><a href="https://github.com/plompee/ask-the-handbook#run-it" target="_blank" rel="noopener">Run it ↗</a></div>
-          </div>
-          <a class="panel-media tilt" href="https://github.com/plompee/ask-the-handbook" target="_blank" rel="noopener" data-cursor="Code">
-            <video muted loop playsinline preload="none" data-poster="assets/video/handbook.webp" data-src="assets/video/handbook.mp4"></video>
-            <span class="media-tag">Demo recording · search is real</span>
-          </a>
-        </article>
-
-        <article class="panel">
-          <div class="panel-text">
-            <span class="panel-n">04</span>
-            <p class="panel-kicker">Autonomous agent</p>
-            <h2 class="panel-title">JobScout<br><em>AI</em></h2>
-            <p>An agent that runs a whole job search: scans six job boards, scores every role against a CV, filters scams, writes a tailored letter per company and prepares interview questions — then sends through Gmail inside strict limits.</p>
-            <ul class="chips"><li>Python</li><li>FastAPI</li><li>LLM fallback</li><li>Gmail API</li></ul>
-            <div class="panel-links"><a href="#contact">Ask for a demo →</a></div>
-          </div>
-          <a class="panel-media tilt" href="#contact" data-cursor="Demo">
-            <video muted loop playsinline preload="none" data-poster="assets/video/jobscout.webp" data-src="assets/video/jobscout.mp4"></video>
-            <span class="media-tag">Real recording · live AI answers</span>
-          </a>
-        </article>
-
-      </div>
+      <section class="ask pane" aria-labelledby="ask-title">
+        <h2 id="ask-title">Ask about Dima</h2>
+        <div class="ask-out" id="ask-out" aria-live="polite"></div>
+        <div class="ask-q" id="ask-q"></div>
+        <form id="ask-form">
+          <input id="ask-in" type="text" maxlength="160" autocomplete="off" placeholder="Ask about skills, projects or experience" aria-label="Your question about Dima">
+          <button type="submit" aria-label="Ask"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button>
+        </form>
+        <p class="ask-note">This is a real search running in your browser, not a chatbot. It only quotes my CV and this page.</p>
+      </section>
     </div>
   </section>
 
-  <!-- ================= LAB ================= -->
-  <section class="lab" id="lab">
-    <div class="sec-head">
-      <span class="kicker">(02) The lab</span>
-      <h2 class="big-title" data-split>Smaller builds.<br><em>Try them live.</em></h2>
-    </div>
-    <div class="lab-grid">
-      <a class="lab-card tilt" href="projects/call-triage.html" data-cursor="Try">
-        <div class="lab-media"><video muted loop playsinline preload="none" data-poster="assets/video/triage.webp" data-src="assets/video/triage.mp4" data-hover></video></div>
-        <div class="lab-body"><span>AI</span><h3>AI call triage</h3><p>Transcribe, score intent, route — in real time.</p></div>
-      </a>
-      <a class="lab-card tilt" href="projects/neural-net.html" data-cursor="Try">
-        <div class="lab-media"><video muted loop playsinline preload="none" data-poster="assets/video/neuralnet.webp" data-src="assets/video/neuralnet.mp4" data-hover></video></div>
-        <div class="lab-body"><span>Machine learning</span><h3>Neural net playground</h3><p>Backprop learning live — no ML libraries.</p></div>
-      </a>
-      <a class="lab-card tilt" href="projects/pathfinding.html" data-cursor="Try">
-        <div class="lab-media"><video muted loop playsinline preload="none" data-poster="assets/video/pathfinding.webp" data-src="assets/video/pathfinding.mp4" data-hover></video></div>
-        <div class="lab-body"><span>Algorithms</span><h3>Pathfinding race</h3><p>BFS, Dijkstra, A* and greedy on one map.</p></div>
-      </a>
-      <a class="lab-card tilt" href="projects/estate-agency/index.html" data-cursor="Try">
-        <div class="lab-media"><video muted loop playsinline preload="none" data-poster="assets/video/estate.webp" data-src="assets/video/estate.mp4" data-hover></video></div>
-        <div class="lab-body"><span>Web</span><h3>Estate agency site</h3><p>Search, filters and listings on real API data.</p></div>
-      </a>
-      <a class="lab-card tilt" href="projects/murmuration.html" data-cursor="Try">
-        <div class="lab-media"><video muted loop playsinline preload="none" data-poster="assets/video/murmuration.webp" data-src="assets/video/murmuration.mp4" data-hover></video></div>
-        <div class="lab-body"><span>Simulation</span><h3>Murmuration</h3><p>Thousands of starlings, three simple rules.</p></div>
-      </a>
-      <div class="lab-card lab-text tilt">
-        <div class="lab-body"><span>Team project · Kent</span><h3>Bus timetable app</h3><p>I built the backend and data side, wiring live bus timetable data into the app.</p></div>
-        <div class="lab-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
-      </div>
+  <section class="projects band" id="projects">
+    <div class="head"><h2>Projects</h2><p>Five AI products, from voice to email to multi-agent work. The first one picks up when you call it.</p></div>
+    <div id="project-list"></div>
+    <noscript><p>Projects: <a href="https://github.com/plompee/ai-receptionist">AI Receptionist</a>, <a href="https://github.com/plompee/ask-the-handbook">Ask the Handbook</a>, <a href="https://github.com/plompee/ai-inbox">AI Inbox Assistant</a>. More at <a href="https://github.com/plompee">github.com/plompee</a>.</p></noscript>
+
+    <div class="head small"><h3>Try the smaller ones here</h3><p>Each opens in a window. Drag them around, or open several at once.</p></div>
+    <div class="demos" id="demo-list"></div>
+  </section>
+
+  <section class="match band" id="match">
+    <div class="head"><h2>Does Dima fit your role?</h2><p>Paste a job advert. The page marks what is on my CV, shows where I used it, and is honest about what is missing.</p></div>
+    <div class="match-grid">
+      <form id="match-form">
+        <label for="match-in">Job advert</label>
+        <textarea id="match-in" maxlength="12000" spellcheck="false"></textarea>
+        <div class="acts"><button class="btn gold" type="submit">Check the advert</button><button class="btn line" type="button" id="match-clear">Clear</button></div>
+        <p class="fine">The advert stays in your browser. This is keyword matching, not an AI judgement.</p>
+      </form>
+      <div id="match-out" aria-live="polite"></div>
     </div>
   </section>
 
-  <!-- ================= ABOUT ================= -->
-  <section class="about" id="about">
-    <span class="kicker">(03) About</span>
-    <p class="statement" id="statement">I'm Dima — a Computer Science &amp; AI student at the University of Kent. Before university I put AI call-answering and email automation into daily use at a UK estate agency. Now I design and ship complete AI products, from the prompts to the code that keeps them safe. I speak four languages and I like building things people actually use.</p>
-    <div class="stats">
-      <div class="stat"><b data-count="10">0</b><span>projects built</span></div>
-      <div class="stat"><b data-count="4">0</b><span>full AI products</span></div>
-      <div class="stat"><b data-count="6">0</b><span>months in AI automation</span></div>
-      <div class="stat"><b data-count="4">0</b><span>languages spoken</span></div>
-    </div>
-    <div class="skills">
-      <div class="skill-col"><h3 data-scramble>AI &amp; LLMs</h3><ul><li>Claude API &amp; tool calling</li><li>Prompt &amp; workflow design</li><li>Structured outputs</li><li>RAG, BM25, citations</li><li>Voice agents (Vapi)</li></ul></div>
-      <div class="skill-col"><h3 data-scramble>Backend</h3><ul><li>Python</li><li>FastAPI</li><li>Node.js</li><li>SQLite</li><li>REST APIs</li></ul></div>
-      <div class="skill-col"><h3 data-scramble>ML &amp; Algorithms</h3><ul><li>Neural nets from scratch</li><li>Backpropagation</li><li>A*, Dijkstra, BFS</li><li>Data handling</li></ul></div>
-      <div class="skill-col"><h3 data-scramble>Languages</h3><ul><li>Ukrainian — native</li><li>English — fluent</li><li>Russian — fluent</li><li>Polish — conversational</li></ul></div>
-    </div>
+  <section class="band" id="experience">
+    <div class="head"><h2>Experience and education</h2></div>
+    <ol class="history" id="history-list"></ol>
+    <div class="head small"><h3>Skills, and where I used them</h3></div>
+    <div class="skills" id="skill-list"></div>
   </section>
 
-  <!-- ================= JOURNEY ================= -->
-  <section class="journey" id="experience">
-    <div class="sec-head">
-      <span class="kicker">(04) Journey</span>
-      <h2 class="big-title" data-split>Work &amp; <em>education.</em></h2>
-    </div>
-    <ol class="rows">
-      <li class="row"><span class="row-date">01/2024 — 06/2024</span><div class="row-main"><h3>AI Automation Assistant</h3><p>Helped implement AI that drafts and sends replies to client enquiries, and an AI call-answering system that triages calls — booking meetings or forwarding notifications.</p></div><span class="row-org">Apex27 · Remote</span></li>
-      <li class="row"><span class="row-date">09/2025 — now</span><div class="row-main"><h3>BSc Computer Science &amp; AI</h3><p>Year 1 complete, progressing to Year 2 in September 2026, with an integrated Year in Industry placement.</p></div><span class="row-org">University of Kent</span></li>
-      <li class="row"><span class="row-date">09/2023 — 06/2025</span><div class="row-main"><h3>T Level — Digital Production, Design &amp; Development</h3><p>Equivalent to three A Levels: software development, digital design, databases and project management. Achieved a Merit.</p></div><span class="row-org">South Essex College</span></li>
-      <li class="row"><span class="row-date">09/2023 — 06/2026</span><div class="row-main"><h3>Crew Member</h3><p>Fast, accurate service in a high-volume restaurant — orders, payments, and switching between grill, till and prep at peak times.</p></div><span class="row-org">Five Guys · Part-time</span></li>
-      <li class="row"><span class="row-date">09/2022 — 06/2023</span><div class="row-main"><h3>English Language</h3><p>One-year English course after moving to the UK.</p></div><span class="row-org">South Essex College</span></li>
-      <li class="row"><span class="row-date">02/2022 — 06/2022</span><div class="row-main"><h3>Medical Supply Logistics</h3><p>Volunteer: organised and dispensed essential medications for frontline supply, keeping accurate stock records.</p></div><span class="row-org">Ukrainian Armed Forces</span></li>
-      <li class="row"><span class="row-date">2016 — 2023</span><div class="row-main"><h3>General Secondary Education</h3><p>Grades 10–11 out of 12 (Mathematics: 11) — the top band on Ukraine's national scale.</p></div><span class="row-org">Kytskiy Lyceum, Ukraine</span></li>
-    </ol>
-  </section>
-
-  <!-- ================= PROCESS (stacked cards) ================= -->
-  <section class="process" id="process">
-    <div class="sec-head">
-      <span class="kicker">(05) Process</span>
-      <h2 class="big-title" data-split>How I <em>work.</em></h2>
-    </div>
-    <div class="stack">
-      <article class="stack-card" style="--i:0"><span>01</span><h3>Listen</h3><p>Start from the real problem — the calls that go unanswered, the emails that pile up — and agree what "done" looks like.</p></article>
-      <article class="stack-card" style="--i:1"><span>02</span><h3>Prototype fast</h3><p>A working version with real data in days, so the team can try it instead of imagining it.</p></article>
-      <article class="stack-card" style="--i:2"><span>03</span><h3>Make it safe</h3><p>Business rules in code, tests, and a person in the loop wherever a mistake would cost money or trust.</p></article>
-      <article class="stack-card" style="--i:3"><span>04</span><h3>Ship &amp; improve</h3><p>Put it in front of real users, watch what actually happens, and tune it until it earns its place.</p></article>
-    </div>
-  </section>
-
-  <!-- ================= CONTACT ================= -->
   <section class="contact" id="contact">
-    <span class="kicker">(06) Contact</span>
-    <a class="mega" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dimalivakd@gmail.com" target="_blank" rel="noopener" data-cursor="Write">
-      <span class="mega-line"><span>Let's</span></span>
-      <span class="mega-line"><span>talk<em>→</em></span></span>
-    </a>
-    <p class="contact-sub">Looking for a 12-month AI or software placement for 2027/28, or online part-time work in the field alongside my studies. I usually reply within a day.</p>
-    <div class="contact-actions">
-      <button class="pill pill-acc pill-lg copy" id="copy-email" type="button" data-email="dimalivakd@gmail.com" data-magnetic><span>dimalivakd@gmail.com</span><span class="copy-tag" id="copy-tag">Copy</span></button>
-      <a class="pill pill-lg" href="tel:+447493798613" data-magnetic>07493 798613</a>
-    </div>
-    <div class="socials">
-      <a href="https://www.linkedin.com/in/dmytro-livak-307b40287" target="_blank" rel="noopener" data-magnetic>LinkedIn ↗</a>
-      <a href="https://github.com/plompee" target="_blank" rel="noopener" data-magnetic>GitHub ↗</a>
-      <a href="Dima_Livak_CV.pdf" target="_blank" rel="noopener" data-magnetic>CV ↗</a>
+    <div class="contact-in">
+      <h2>Have a placement or a project?</h2>
+      <p>I am looking for a 12-month AI or software placement for 2027/28, or online part-time work in the field alongside my studies.</p>
+      <div class="acts">
+        <a class="btn ink" href="mailto:dimalivakd@gmail.com">dimalivakd@gmail.com</a>
+        <button class="btn line" type="button" id="copy-email">Copy email</button>
+        <a class="btn line" href="tel:+447493798613">07493 798613</a>
+      </div>
+      <p class="links"><a href="https://www.linkedin.com/in/dmytro-livak-307b40287" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/plompee" target="_blank" rel="noopener">GitHub</a><a href="Dima_Livak_CV.pdf" target="_blank" rel="noopener">CV</a><button type="button" id="install">Install this site as an app</button></p>
     </div>
   </section>
 </main>
 
-<footer class="footer">
-  <span>© 2026 Dima Livak</span>
-  <span>Built by hand · no frameworks</span>
-  <a href="#top">Back to top ↑</a>
-</footer>
+<nav class="dock" id="dock" aria-label="Apps"></nav>
+<div id="windows"></div>
 
-<script type="module" src="script.js?v=3"></script>
-<script type="module" src="talk-to-jack.js?v=3"></script>
+<dialog id="search" aria-label="Search this site">
+  <input id="search-in" type="text" autocomplete="off" placeholder="Open a project, a demo or ask a question" role="combobox" aria-expanded="true" aria-controls="search-list" aria-label="Search">
+  <ul id="search-list" role="listbox" aria-label="Results"></ul>
+  <p>Use the arrow keys, then Enter. Esc closes.</p>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script type="module" src="js/main.js?v=10"></script>
 </body>
 </html>

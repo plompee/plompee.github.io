@@ -1,16 +1,27 @@
-# Dima Livak — Portfolio
+# Dima Livak: portfolio
 
-Personal portfolio for **Dima Livak**, a Computer Science & AI student (University of Kent), hosted on GitHub Pages.
+The site behind [plompee.github.io](https://plompee.github.io/). Plain HTML, CSS and JavaScript, with no frameworks and no build step.
 
-A clean, dark single-page site: an animated AI-receptionist call feed in the hero, a scroll-driven **skills film** (five scenes that play forward and backward with the scrollbar), project cards with looping screen recordings, and — most importantly — **five live, interactive demos** that run entirely in the browser (no backend).
+It reads as a normal page from top to bottom, and it also works like a small desktop: a dock, windows you can drag and resize, and a ⌘K search that opens anything.
 
-## Featured project
+- **Wheat field**: WebGL2 written from scratch in `js/field.js`. Wind moves it and the stalks lean away from the pointer. It has a day and a night version.
+- **Ask about Dima**: BM25 search over the CV and the page, in `js/ask.js`. No model, server or API key. It quotes passages and says so when nothing matches.
+- **Job match**: compares a pasted advert with the CV, in `js/match.js`. Keyword matching that also lists what is missing. The advert never leaves the browser.
+- **Talk to Jack**: a live voice call to the AI receptionist through Vapi, using a browser-safe public key restricted to this site.
+- **Installable**: `manifest.webmanifest` and `sw.js` let it run as an app on a Mac, Windows PC or phone, and open offline.
 
-**[AI Receptionist Studio](https://github.com/plompee/ai-receptionist)** — a configurable AI phone receptionist (Node.js + Claude API). It runs on a server with an API key, so the portfolio shows a labelled demo recording (`assets/video/receptionist.mp4`) and links to the repository.
+## Add a project
 
-**[AI Inbox Assistant](https://github.com/plompee/ai-inbox)** — the email companion (Python, FastAPI, Claude structured outputs); also shown as a labelled demo recording (`assets/video/inbox.mp4`).
+1. Copy one entry in the `projects` list in `js/content.js` and change the text.
+2. Put an 800x500 picture at `assets/video/<media>.webp`, and optionally a video at `assets/video/<media>.mp4`. With a picture only, set `still: true`.
 
-**[Ask the Handbook](https://github.com/plompee/ask-the-handbook)** — chat with your documents, answers cited to the exact passage (Python, BM25 retrieval, Claude citations); labelled demo recording in `assets/video/handbook.mp4`.
+The page, the search, "Ask" and the job match read from that file.
+
+After changing any CSS or JavaScript, replace `v=10` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v10` in `sw.js`, so browsers never mix old and new files.
+
+## Go back to the previous design
+
+The dark design from December 2026 is kept on the `classic` branch. To restore it: `git checkout classic -- . && git commit -m "Restore classic design"`.
 
 ## Live demos
 
@@ -21,33 +32,6 @@ A clean, dark single-page site: an animated AI-receptionist call feed in the her
 | **Murmuration** | `projects/murmuration.html` | Thousands of boids flocking with separation, alignment and cohesion, using a spatial hash for fast neighbour lookups. Your cursor is a falcon the flock flees from; sliders change the rules live. |
 | **Pathfinding race** | `projects/pathfinding.html` | BFS, Dijkstra, A* and greedy best-first race on the same editable map (walls, weighted mud, draggable start/goal), one cell per tick. Shows that the fastest search is not always the cheapest route. Binary-heap priority queue; each algorithm is a step-by-step generator. |
 | **Estate agency website** | `projects/estate-agency/` | A complete estate agency site (search, filters, sort, pagination, property pages, valuation & contact forms) running 100% client-side on a real data snapshot of the Apex27 Portal API. |
-
-## Structure
-
-```
-.
-├── index.html                 # portfolio home (hero, skills film, projects, experience, education, contact)
-├── style.css                  # design tokens, layout, responsive nav, hero feed, film scenes
-├── script.js                  # nav, scroll reveals, card videos, skills film engine, hero call feed
-├── favicon.svg
-├── Dima_Livak_CV.pdf          # downloadable CV
-├── assets/video/              # looping demo recordings + posters for the project cards
-└── projects/
-    ├── call-triage.html
-    ├── neural-net.html
-    ├── murmuration.html
-    ├── pathfinding.html
-    └── estate-agency/
-        ├── index.html         # home: hero search, featured, stats
-        ├── listings.html      # search + filters + sort + pagination
-        ├── property.html      # detail page (reads ?id=)
-        ├── valuation.html     # valuation request form
-        ├── contact.html       # contact form
-        ├── data.js            # real data snapshot (see note below)
-        ├── favicon.svg
-        ├── css/styles.css
-        └── js/agency.js       # client-side rendering / filter / sort / routing
-```
 
 ## About the estate-agency data
 
@@ -64,20 +48,9 @@ window.AGENCY_DATA = {
 }
 ```
 
-## Publishing (GitHub Pages)
-
-This repo is a **user site** — when pushed to a repo named `plompee.github.io`, the site is served from the repository root at `https://<username>.github.io`.
-
-1. Create a new public repo named `plompee.github.io` on GitHub (do not add a README).
-2. `git remote add origin https://github.com/<username>/plompee.github.io.git`
-3. `git push -u origin main`
-4. If Pages isn't live within a minute: **Settings → Pages → Source: Deploy from a branch → main / (root) → Save**.
-
 ## Local preview
 
 ```
 python3 -m http.server 8090
 # open http://127.0.0.1:8090
 ```
-
-Built with plain HTML, CSS and JavaScript.
