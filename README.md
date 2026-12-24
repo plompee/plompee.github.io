@@ -17,7 +17,7 @@ It reads as a normal page from top to bottom, and it also works like a small des
 
 The page, the search, "Ask" and the job match read from that file.
 
-After changing any CSS or JavaScript, replace `v=10` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v10` in `sw.js`, so browsers never mix old and new files.
+After changing any CSS or JavaScript, replace `v=11` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v11` in `sw.js`, so browsers never mix old and new files.
 
 ## Go back to the previous design
 

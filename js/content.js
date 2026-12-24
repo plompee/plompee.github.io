@@ -16,6 +16,13 @@ export const projects = [
     ],
     tech: ["JavaScript", "Node.js", "Claude API", "Vapi", "Tool calling"],
     media: "receptionist", caption: "Demo recording", call: true,
+    how: [
+      ["The caller speaks", "Speech becomes text, together with today's date and a two-week calendar, so \"next Tuesday\" means the right day.", "src/receptionist.js"],
+      ["Claude decides", "It either answers or picks a tool: check availability, book, take a message, transfer or end the call. It only gets the tools the business switched on.", "src/receptionist.js"],
+      ["Code checks the rules", "Opening hours, service length, notice and overlaps are checked in code. A booking that breaks a rule is refused, whatever the caller says.", "src/tools.js"],
+      ["The result goes back", "Claude sees what happened and carries on until it is ready to speak.", "src/receptionist.js"],
+      ["Everything is logged", "The booking, transcript and summary appear in the dashboard.", "src/store.js"],
+    ],
     links: [{ label: "Full-screen demo", href: "jack/" }, { label: "Source code", href: "https://github.com/plompee/ai-receptionist" }],
   },
   {
@@ -27,6 +34,13 @@ export const projects = [
     ],
     tech: ["React", "Three.js", "Node.js", "Multi-agent"],
     media: "london-ops", still: true, caption: "Screenshot of the app",
+    how: [
+      ["You set a goal", "Describe what you want built.", ""],
+      ["Claude plans", "It splits the goal into briefs for ChatGPT, Gemini and DeepSeek.", ""],
+      ["The team works", "Answers stream in from each provider, with retries and cost estimates. In the city, each agent walks to its district and back.", "src/connections.js"],
+      ["Claude reviews", "It reads the reports and asks for revisions where they fall short.", "src/engine.js"],
+      ["One result", "The approved work is combined into a single dossier.", "src/engine.js"],
+    ],
     links: [{ label: "Ask me for a demo", href: "#contact" }],
   },
   {
@@ -38,6 +52,12 @@ export const projects = [
     ],
     tech: ["Python", "FastAPI", "SQLite", "RAG", "BM25"],
     media: "handbook", caption: "Demo recording, the search is real",
+    how: [
+      ["Read the files", "PDFs are read page by page and Markdown is split by heading, then packed into passages of about 900 characters.", "app/ingest.py"],
+      ["Search", "Hand-written Okapi BM25 with a small stemmer picks the best eight passages. If nothing matches, it stops here without calling the model.", "app/search.py"],
+      ["Answer", "Claude sees only those passages and must cite them.", "app/ai.py"],
+      ["Link every claim", "Each citation is mapped back to the exact passage, document and page.", "app/ai.py"],
+    ],
     links: [{ label: "Source code", href: "https://github.com/plompee/ask-the-handbook" }, { label: "Run it yourself", href: "https://github.com/plompee/ask-the-handbook#run-it" }],
   },
   {
@@ -49,6 +69,13 @@ export const projects = [
     ],
     tech: ["Python", "FastAPI", "SQLite", "Pydantic"],
     media: "inbox", caption: "Demo recording, AI answers scripted",
+    how: [
+      ["An email arrives", "Paste it or upload an .eml file. HTML is turned into plain text.", "app/emails.py"],
+      ["Treat it as untrusted", "The email is wrapped as data, not instructions. One that says \"ignore your instructions\" is flagged, not obeyed.", "app/ai.py"],
+      ["Analyse", "Claude returns category, priority, names, dates and amounts. Pydantic checks the shape of every answer.", "app/ai.py"],
+      ["Draft", "A reply is written in the sender's language, using only facts from the business profile.", "app/ai.py"],
+      ["A person decides", "Someone edits and approves. Nothing is ever sent automatically.", "app/main.py"],
+    ],
     links: [{ label: "Source code", href: "https://github.com/plompee/ai-inbox" }, { label: "Run it yourself", href: "https://github.com/plompee/ai-inbox#run-it" }],
   },
   {
@@ -60,6 +87,12 @@ export const projects = [
     ],
     tech: ["Python", "FastAPI", "Gmail API", "LLM fallback", "pytest"],
     media: "jobscout", caption: "Real recording with live AI answers",
+    how: [
+      ["Scan", "Collects roles from six job boards and removes duplicates.", ""],
+      ["Rank", "Scores each role against a CV. If one AI provider fails, the next takes over.", ""],
+      ["Write", "Drafts a letter tailored to each company.", ""],
+      ["Send with limits", "Goes out through the Gmail API, under a daily sending limit.", ""],
+    ],
     links: [{ label: "Ask me for a demo", href: "#contact" }],
   },
 ];

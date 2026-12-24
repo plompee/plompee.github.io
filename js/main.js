@@ -1,9 +1,9 @@
-import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=10";
-import { startField } from "./field.js?v=10";
-import { openWindow } from "./windows.js?v=10";
-import { ask, highlight } from "./ask.js?v=10";
-import { matchAdvert, summary } from "./match.js?v=10";
-import { setupJack } from "./jack.js?v=10";
+import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=11";
+import { startField } from "./field.js?v=11";
+import { openWindow } from "./windows.js?v=11";
+import { ask, highlight } from "./ask.js?v=11";
+import { matchAdvert, summary } from "./match.js?v=11";
+import { setupJack } from "./jack.js?v=11";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -23,6 +23,15 @@ const shot = (m) => {
   box.querySelector("video")?.setAttribute("data-src", `assets/video/${m.media}.mp4`);
   return box;
 };
+const howItWorks = (p) => {
+  const steps = el("ol", { className: "steps" }, ...p.how.map(([title, text, file], i) => {
+    const li = el("li", {}, el("h4", { textContent: title }), el("p", { textContent: text }), ...(file ? [el("code", { textContent: file })] : []));
+    li.style.setProperty("--i", i);
+    return li;
+  }));
+  const repo = p.links.find((l) => l.label === "Source code");
+  openWindow({ id: "how-" + p.id, title: `How ${p.name} works`, width: 560, height: 700, content: el("div", { className: "help" }, el("h3", { textContent: p.name }), steps, ...(repo ? [el("p", {}, el("a", { href: repo.href, target: "_blank", rel: "noopener", textContent: "Read the source code" }))] : [])) });
+};
 for (const p of projects) {
   const picture = shot(p);
   picture.firstChild.alt = `${p.name}: ${p.caption.toLowerCase()}`;
@@ -36,6 +45,7 @@ for (const p of projects) {
     go.dataset.status = "";
     queueMicrotask(() => go.append(status));
   }
+  if (p.how) go.append(el("button", { type: "button", className: "btn line", textContent: "How it works", onclick: () => howItWorks(p) }));
   for (const l of p.links) go.append(el("a", { href: l.href, textContent: l.label, ...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {}) }));
   $("project-list").append(el("article", { className: "proj" + (p.featured ? " featured" : ""), id: p.id },
     el("div", {}, picture, el("p", { className: "cap", textContent: p.caption })),
@@ -185,6 +195,7 @@ doMatch();
 /* ---------- Search, ⌘K ---------- */
 const commands = [
   ...projects.map((p) => [p.name, "Project", () => goTo(p.id), p.tech.join(" ") + " " + p.kind]),
+  ...projects.filter((p) => p.how).map((p) => [`How ${p.name} works`, "Opens a window", () => howItWorks(p), "architecture steps design"]),
   ...demos.map((d) => [d.name, "Opens a window", apps[d.id], "demo " + d.text]),
   ["Call Jack", "Live voice demo", apps.jack, "phone voice receptionist"],
   ["Open CV", "PDF", apps.cv, "resume curriculum"],

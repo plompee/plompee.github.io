@@ -21,7 +21,7 @@
 <script>
   try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
 </script>
-<link rel="stylesheet" href="site.css?v=10">
+<link rel="stylesheet" href="site.css?v=11">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
@@ -35,7 +35,7 @@
     <a href="#contact">Contact</a>
   </nav>
   <div class="bar-end">
-    <button type="button" id="open-search" class="bar-search" aria-label="Search this site"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><kbd id="search-key">⌘K</kbd></button>
+    <button type="button" id="open-search" class="bar-search" title="Search this site"><span class="sr">Search</span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><kbd id="search-key">⌘K</kbd></button>
     <button type="button" id="theme" aria-label="Switch between day and night"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14Z" class="fill"/></svg></button>
     <time id="clock" title="Time in Canterbury, UK"></time>
     <a class="bar-cv" href="Dima_Livak_CV.pdf" target="_blank" rel="noopener">CV</a>
@@ -121,6 +121,6 @@
 </dialog>
 <div id="toast" role="status"></div>
 
-<script type="module" src="js/main.js?v=10"></script>
+<script type="module" src="js/main.js?v=11"></script>
 </body>
 </html>

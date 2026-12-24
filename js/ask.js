@@ -1,5 +1,5 @@
 // "Ask about Dima": BM25 search over the CV and this page. No model, no server, no key.
-import { projects, demos, history, skills, facts } from "./content.js?v=10";
+import { projects, demos, history, skills, facts } from "./content.js?v=11";
 
 const STOP = new Set("a an the is are was were be been do does did has have had he his him she they them their it its i me my you your of to in on at for with and or as by from about any can could would will what which who when where why how tell show please dima livak livaks s there that this ever some much used use using".split(" "));
 // Everyday words mapped to the words the CV uses.
@@ -23,6 +23,7 @@ const docs = [
   ...projects.flatMap((p) => [
     { src: p.name, id: p.id, text: p.summary, keys: `${p.name} ${p.nick || ""} ${p.kind} ${p.tech.join(" ")} project built` },
     ...p.points.map((text) => ({ src: p.name, id: p.id, text, keys: p.name })),
+    ...(p.how || []).map(([title, text]) => ({ src: p.name, id: p.id, text, keys: `${p.name} ${title}` })),
   ]),
   ...demos.map((d) => ({ src: d.name, app: d.id, text: d.text, keys: d.name + " demo" })),
   ...history.map((h) => ({ src: `${h.where}, ${h.when}`, id: "experience", text: `${h.what}. ${h.text}`, keys: `${h.where} ${h.where} experience` + (/Lyceum|College|University/.test(h.where) ? " education university degree school study grade" : " job work business") })),
@@ -35,6 +36,7 @@ for (const d of docs) for (const w of new Set(d.bag)) df.set(w, (df.get(w) || 0)
 
 export function ask(question) {
   if (/\bwhere\b.*\b(live|lives|living|based|located|location)\b/i.test(question)) question = "Canterbury";
+  question = question.replace(/^(how (?:do|does)\b.*)\bworks?\b/i, "$1");
   const own = terms(question), extra = words(question).flatMap((w) => SAME[w] || []).map(stem);
   const query = [...new Map([...extra.map((w) => [w, .55]), ...own.map((w) => [w, 1])])];
   const known = own.some((w) => df.has(w)) || extra.length > 0;
