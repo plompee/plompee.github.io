@@ -2,6 +2,7 @@
 // To add a project: copy one entry in `projects`, change the text, and put the
 // picture (800x500) and optional video in assets/video/. The page, the ⌘K search,
 // "Ask" and the job match all read from this file.
+// `demo` is a page on this site that opens in a window. `links` go to other places.
 
 export const EMAIL = "dimalivakd@gmail.com";
 
@@ -42,6 +43,32 @@ export const projects = [
       ["One result", "The approved work is combined into a single dossier.", "src/engine.js"],
     ],
     links: [{ label: "Ask me for a demo", href: "#contact" }],
+  },
+  {
+    id: "glassbox", name: "Glassbox Transformer", kind: "Inside a language model",
+    summary: "A tiny trained transformer you can take apart. See where attention looks, switch heads off and drag back through training.",
+    points: [
+      "Trained in PyTorch on random letters. With two layers it continues 96% of repeats, with one layer 21% (mean of 5 runs each).",
+      "Runs live in your browser. One of its 15 tests checks the JavaScript model against PyTorch.",
+      "Reproduces known research on induction heads.",
+    ],
+    tech: ["Python", "PyTorch", "JavaScript"],
+    media: "glassbox", still: true, caption: "Screenshot of the live demo",
+    demo: "projects/glassbox/index.html",
+    links: [],
+  },
+  {
+    id: "smallworld", name: "Smallworld", kind: "Vector search",
+    summary: "Vector search written from scratch, with a map of words where you watch it find its way.",
+    points: [
+      "Finds 98.7% of the true nearest neighbours while comparing 3% of 19,500 vectors, about 10 times faster than checking them all.",
+      "No runtime dependencies, 10 tests.",
+      "The search runs live. The word vectors were computed beforehand with an open embedding model.",
+    ],
+    tech: ["TypeScript", "HNSW", "Embeddings"],
+    media: "smallworld", still: true, caption: "Screenshot of the live demo",
+    demo: "projects/smallworld/index.html",
+    links: [],
   },
   {
     id: "handbook", name: "Ask the Handbook", kind: "Document search",

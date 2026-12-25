@@ -1,9 +1,9 @@
-import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=11";
-import { startField } from "./field.js?v=11";
-import { openWindow } from "./windows.js?v=11";
-import { ask, highlight } from "./ask.js?v=11";
-import { matchAdvert, summary } from "./match.js?v=11";
-import { setupJack } from "./jack.js?v=11";
+import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=12";
+import { startField } from "./field.js?v=12";
+import { openWindow } from "./windows.js?v=12";
+import { ask, highlight } from "./ask.js?v=12";
+import { matchAdvert, summary } from "./match.js?v=12";
+import { setupJack } from "./jack.js?v=12";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -45,6 +45,7 @@ for (const p of projects) {
     go.dataset.status = "";
     queueMicrotask(() => go.append(status));
   }
+  if (p.demo) go.append(el("button", { type: "button", className: "btn gold", textContent: "Try it live", onclick: () => apps[p.id]() }));
   if (p.how) go.append(el("button", { type: "button", className: "btn line", textContent: "How it works", onclick: () => howItWorks(p) }));
   for (const l of p.links) go.append(el("a", { href: l.href, textContent: l.label, ...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {}) }));
   $("project-list").append(el("article", { className: "proj" + (p.featured ? " featured" : ""), id: p.id },
@@ -104,6 +105,8 @@ const apps = {
 };
 for (const d of demos) apps[d.id] = () => openWindow({ id: d.id, title: d.name, src: d.href, width: 1060, height: 720 });
 
+for (const p of projects) if (p.demo) apps[p.id] = () => openWindow({ id: p.id, title: p.name, src: p.demo, width: 1100, height: 760 });
+
 const goTo = (id) => $(id).scrollIntoView({ behavior: still ? "auto" : "smooth" });
 const askFocus = () => { goTo("top"); $("ask-in").focus({ preventScroll: true }); };
 
@@ -113,10 +116,10 @@ const dock = [
   ["Projects", () => goTo("projects"), tile("#ffd978", "#efa40f", `<path d="M12 21a4 4 0 0 1 4-4h11l5 5h16a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4Z" fill="#fff"/><path d="M12 29h40v15a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4Z" fill="#0c1b3d" opacity=".16"/>`)],
   ["Call Jack", apps.jack, tile("#ff7d6b", "#c9281c", `<path d="M22 14c3-1 5 1 6 4l1 4c.6 2-.2 3.500-2 5l-2 1.500c2 4.500 5.500 8 10 10l1.500-2c1.500-1.800 3-2.600 5-2l4 1c3 1 5 3 4 6-1.500 5-5 8-10 7.500C27 48 16 37 15 24.500 14.500 19.500 17 15.500 22 14Z" fill="#fff"/>`), "jack"],
   ["CV", apps.cv, tile("#ffffff", "#d3dff5", `<path d="M19 12h18l9 9v31H19Z" fill="#1b57c9"/><path d="M37 12l9 9h-9Z" fill="#8fb6ff"/><path d="M25 29h15M25 36h15M25 43h9" stroke="#fff" stroke-width="3"/>`), "cv"],
+  ["Glassbox Transformer", apps.glassbox, tile("#ffffff", "#dfe8f2", `<path d="M14 44a18 20 0 0 1 36 0" fill="none" stroke="#d9480f" stroke-width="5"/><path d="M27 44a11.500 12 0 0 1 23 0" fill="none" stroke="#1b57c9" stroke-width="4"/><g fill="#0c1b3d"><rect x="9" y="42" width="10" height="10" rx="2.500"/><rect x="22" y="42" width="10" height="10" rx="2.500"/><rect x="45" y="42" width="10" height="10" rx="2.500"/></g>`), "glassbox", 1],
+  ["Smallworld", apps.smallworld, tile("#1c5a50", "#0c332d", `<path d="M15 46 24 18 47 27 38 45" stroke="#ffd43b" stroke-width="3.500" fill="none"/><g fill="#fff"><circle cx="15" cy="46" r="5"/><circle cx="24" cy="18" r="5"/><circle cx="47" cy="27" r="5"/></g><circle cx="38" cy="45" r="6" fill="#ffd43b"/>`), "smallworld", 1],
   ["AI call triage", apps.triage, tile("#3a4f8f", "#0c1b3d", `<path d="M13 32h12M25 32l12-13h12M25 32h24M25 32l12 13h12" stroke="#f6bd2c" stroke-width="3.500"/><circle cx="25" cy="32" r="5.500" fill="#fff"/>`), "triage", 1],
   ["Neural net playground", apps.neural, tile("#8f7bff", "#4a2fc4", `<path d="M17 22 32 15 47 32 32 49 17 42M17 22 32 32 47 32M17 42 32 32M17 22 32 49M17 42 32 15" stroke="#fff" stroke-width="2" opacity=".7"/><g fill="#fff"><circle cx="17" cy="22" r="5"/><circle cx="17" cy="42" r="5"/><circle cx="32" cy="15" r="5"/><circle cx="32" cy="32" r="5"/><circle cx="32" cy="49" r="5"/></g><circle cx="47" cy="32" r="6" fill="#f6bd2c"/>`), "neural", 1],
-  ["Pathfinding race", apps.paths, tile("#35c4b5", "#0b7d78", `<path d="M15 47h15V32h11V17h8" stroke="#fff" stroke-width="5"/><circle cx="15" cy="47" r="5.500" fill="#f6bd2c"/><circle cx="49" cy="17" r="5.500" fill="#d8372a"/>`), "paths", 1],
-  ["Murmuration", apps.birds, tile("#ffb27a", "#c9508a", `<g fill="#2a1440"><path d="M14 25q6-5 9 0 3-5 9 0-6-1-9 4-3-5-9-4Z"/><path d="M33 18q5-4 7.500 0 2.500-4 7.500 0-5-1-7.500 3.500-2.500-4.500-7.500-3.500Z"/><path d="M28 41q7-6 10.500 0 3.500-6 10.500 0-7-1-10.500 5-3.500-6-10.500-5Z"/></g>`), "birds", 1],
   ["Email Dima", () => { location.href = "mailto:" + EMAIL; }, tile("#6fd0ff", "#1787d8", `<rect x="12" y="18" width="40" height="28" rx="5" fill="#fff"/><path d="m14 21 18 14 18-14" stroke="#1787d8" stroke-width="3.500"/>`)],
 ];
 const icons = dock.map(([name, run, svg, id, wide]) => {
@@ -125,7 +128,7 @@ const icons = dock.map(([name, run, svg, id, wide]) => {
   return b;
 });
 $("dock").append(...icons);
-addEventListener("windows", ({ detail }) => icons.forEach((b) => b.classList.toggle("open", detail.includes(b.dataset.app))));
+addEventListener("windows", ({ detail }) => { icons.forEach((b) => b.classList.toggle("open", detail.includes(b.dataset.app))); if (detail.length) $("dock").classList.remove("away"); });
 if (matchMedia("(hover: hover) and (pointer: fine)").matches && !still) {
   // Icons grow near the pointer. Distances use resting positions, so the dock does not jitter.
   $("dock").addEventListener("pointermove", (e) => {
@@ -143,7 +146,7 @@ addEventListener("scroll", () => {
   const y = scrollY;
   if (Math.abs(y - lastY) < 8) return;
   const typing = document.activeElement?.matches("input, textarea") && innerWidth <= 700;
-  $("dock").classList.toggle("away", typing || (y > lastY && y > 160 && y < root.scrollHeight - innerHeight - 40));
+  $("dock").classList.toggle("away", !document.querySelector(".win:not([hidden])") && (typing || (y > lastY && y > 160 && y < root.scrollHeight - innerHeight - 40)));
   lastY = y;
 }, { passive: true });
 
@@ -195,6 +198,7 @@ doMatch();
 /* ---------- Search, ⌘K ---------- */
 const commands = [
   ...projects.map((p) => [p.name, "Project", () => goTo(p.id), p.tech.join(" ") + " " + p.kind]),
+  ...projects.filter((p) => p.demo).map((p) => [`Try ${p.name} live`, "Opens a window", apps[p.id], "demo " + p.kind]),
   ...projects.filter((p) => p.how).map((p) => [`How ${p.name} works`, "Opens a window", () => howItWorks(p), "architecture steps design"]),
   ...demos.map((d) => [d.name, "Opens a window", apps[d.id], "demo " + d.text]),
   ["Call Jack", "Live voice demo", apps.jack, "phone voice receptionist"],

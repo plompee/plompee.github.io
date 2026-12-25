@@ -14,10 +14,11 @@ It reads as a normal page from top to bottom, and it also works like a small des
 
 1. Copy one entry in the `projects` list in `js/content.js` and change the text.
 2. Put an 800x500 picture at `assets/video/<media>.webp`, and optionally a video at `assets/video/<media>.mp4`. With a picture only, set `still: true`.
+3. If it runs in the browser, put it in `projects/<name>/` and set `demo` to its page. It then opens in a window.
 
 The page, the search, "Ask" and the job match read from that file.
 
-After changing any CSS or JavaScript, replace `v=11` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v11` in `sw.js`, so browsers never mix old and new files.
+After changing any CSS or JavaScript, replace `v=12` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v12` in `sw.js`, so browsers never mix old and new files.
 
 ## Go back to the previous design
 

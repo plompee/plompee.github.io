@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glassbox Transformer</title>
+<meta name="description" content="A small working transformer you can take apart: see where each attention head looks, switch heads off, and drag back through training.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 25a11 11 0 0 1 22 0' fill='none' stroke='%23d9480f' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>A transformer you can take apart</h1>
+    <p>This tiny AI model runs in your browser. It was trained on random letters, and it worked out for itself how to spot a repeat and continue it. Below you can see how it does that, and break it.</p>
+  </header>
+
+  <section class="stage" aria-label="The model reading your text">
+    <div class="field">
+      <label for="text">Letters for the model to read</label>
+      <div class="inputs">
+        <input id="text" maxlength="40" spellcheck="false" autocomplete="off" autocapitalize="off">
+        <button type="button" id="shuffle">New random repeat</button>
+      </div>
+    </div>
+    <div class="scroller" id="scroller"><svg id="strip" role="img" aria-labelledby="reading"></svg></div>
+    <p id="reading" class="reading" aria-live="polite"></p>
+  </section>
+
+  <div class="columns">
+    <section aria-labelledby="heads-title">
+      <h2 id="heads-title">Switch heads off</h2>
+      <p class="note" id="heads-note"></p>
+      <div id="heads"></div>
+      <div class="actions">
+        <button type="button" id="all-on">All on</button>
+        <button type="button" id="layer1-off">Layer 1 off</button>
+        <button type="button" id="layer2-off">Layer 2 off</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="score-title">
+      <h2 id="score-title">Repeated letters it gets right</h2>
+      <p class="score"><strong id="score"></strong> <span id="score-note"></span></p>
+      <h2 id="time-title">Go back through training</h2>
+      <svg id="curve" viewBox="0 0 420 170" role="img" aria-labelledby="time-title"></svg>
+      <input type="range" id="step" min="0" step="1" aria-labelledby="time-title">
+      <p class="note" id="step-note"></p>
+      <fieldset>
+        <legend>Model</legend>
+        <label><input type="radio" name="layers" value="2" checked> Two layers</label>
+        <label><input type="radio" name="layers" value="1"> One layer</label>
+      </fieldset>
+    </section>
+  </div>
+
+  <section class="explain">
+    <h2>What you are looking at</h2>
+    <p>To continue a repeat, the model has to find the last time it saw the current letter and copy the letter that came after it. No single attention head can do that alone. A head in <b class="l1">layer 1</b> first notes, for every letter, which letter came just before it. A head in <b class="l2">layer 2</b> then searches those notes for the current letter and copies what it finds. Researchers call this pair an <a href="https://arxiv.org/abs/2209.11895">induction circuit</a>.</p>
+    <p>That is why the one-layer model stays stuck at about 20%, and why switching off layer 1 breaks the copying even though layer 2 is still on. Single heads matter less, because the others in the layer cover for them.</p>
+  </section>
+</main>
+<script src="engine.js"></script>
+<script src="weights.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

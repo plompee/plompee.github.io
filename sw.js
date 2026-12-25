@@ -1,7 +1,7 @@
 // Lets the installed app open offline. The network always comes first, so a new
 // version of the site is never hidden by an old copy.
-const CACHE = "dima-v11";
-const SHELL = ["/", "/site.css?v=11", "/js/main.js?v=11", "/js/content.js?v=11", "/js/field.js?v=11", "/js/windows.js?v=11", "/js/ask.js?v=11", "/js/match.js?v=11", "/js/jack.js?v=11", "/assets/fonts/onest-latin.woff2", "/Dima_Livak_CV.pdf"];
+const CACHE = "dima-v12";
+const SHELL = ["/", "/site.css?v=12", "/js/main.js?v=12", "/js/content.js?v=12", "/js/field.js?v=12", "/js/windows.js?v=12", "/js/ask.js?v=12", "/js/match.js?v=12", "/js/jack.js?v=12", "/assets/fonts/onest-latin.woff2", "/Dima_Livak_CV.pdf"];
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith("dima-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));

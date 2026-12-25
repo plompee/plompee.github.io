@@ -188,6 +188,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 
 /* Dock */
 .dock { position: fixed; z-index: 45; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: flex-end; gap: 10px; height: 68px; padding: 8px 10px; border-radius: 20px; background: rgb(255 255 255 / .3); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .45), 0 12px 36px rgb(3 14 48 / .35); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); transition: transform .5s var(--ease); }
+@media (min-width: 701px) { .dock { z-index: 5000; } body:has(.win.full:not([hidden])) .dock { transform: translate(-50%, 130%); } }
 .dock.away { transform: translate(-50%, 130%); }
 .dock button { position: relative; width: 52px; height: 52px; flex: none; transform-origin: bottom; transition: width .12s, height .12s; }
 .dock svg { width: 100%; height: 100%; stroke: none; filter: drop-shadow(0 3px 5px rgb(3 14 48 / .35)); }
@@ -237,7 +238,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 #search li[aria-selected=true] { background: var(--blue); color: #fff; }
 #search li[aria-selected=true] span { color: #d3e2ff; }
 #search p { padding: 10px 22px 14px; font-size: 14px; color: var(--soft); }
-#toast { position: fixed; z-index: 90; left: 50%; bottom: 104px; transform: translate(-50%, 20px); background: #0c1b3d; color: #fff; padding: 11px 20px; border-radius: 12px; opacity: 0; pointer-events: none; transition: .3s var(--ease); }
+#toast { position: fixed; z-index: 6000; left: 50%; bottom: 104px; transform: translate(-50%, 20px); background: #0c1b3d; color: #fff; padding: 11px 20px; border-radius: 12px; opacity: 0; pointer-events: none; transition: .3s var(--ease); }
 #toast.on { opacity: 1; transform: translate(-50%, 0); }
 
 /* Pictures settle as they scroll in, where the browser supports it. Nothing is hidden without it. */
