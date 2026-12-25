@@ -2,7 +2,7 @@
 const layer = document.getElementById("windows");
 const open = new Map();
 let z = 50, placed = 0;
-const phone = () => innerWidth <= 700;
+const phone = () => innerWidth <= 760;
 const changed = () => dispatchEvent(new CustomEvent("windows", { detail: [...open.keys()] }));
 
 const front = (w) => {

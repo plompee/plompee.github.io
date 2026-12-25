@@ -2,9 +2,9 @@
 
 The site behind [plompee.github.io](https://plompee.github.io/). Plain HTML, CSS and JavaScript, with no frameworks and no build step.
 
-It reads as a normal page from top to bottom, and it also works like a small desktop: a dock, windows you can drag and resize, and a ⌘K search that opens anything.
+It is one long page about me: a story, an "about me" section, projects, path, skills and contact.
 
-- **Wheat field**: WebGL2 written from scratch in `js/field.js`. Wind moves it and the stalks lean away from the pointer. It has a day and a night version.
+- **Particle scene**: WebGL2 written from scratch in `js/particles.js`. The same dots become my name, a map of Ukraine, the UK, a neural network and a voice as you scroll. The outlines in `js/maps.js` come from Natural Earth. With reduced motion turned on, the shapes hold still.
 - **Ask about Dima**: BM25 search over the CV and the page, in `js/ask.js`. No model, server or API key. It quotes passages and says so when nothing matches.
 - **Job match**: compares a pasted advert with the CV, in `js/match.js`. Keyword matching that also lists what is missing. The advert never leaves the browser.
 - **Talk to Jack**: a live voice call to the AI receptionist through Vapi, using a browser-safe public key restricted to this site.
@@ -12,17 +12,17 @@ It reads as a normal page from top to bottom, and it also works like a small des
 
 ## Add a project
 
-1. Copy one entry in the `projects` list in `js/content.js` and change the text.
+1. Copy one entry in the `projects` list in `js/content.js` and change the text. `color` fills its card.
 2. Put an 800x500 picture at `assets/video/<media>.webp`, and optionally a video at `assets/video/<media>.mp4`. With a picture only, set `still: true`.
 3. If it runs in the browser, put it in `projects/<name>/` and set `demo` to its page. It then opens in a window.
 
 The page, the search, "Ask" and the job match read from that file.
 
-After changing any CSS or JavaScript, replace `v=14` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v14` in `sw.js`, so browsers never mix old and new files.
+After changing any CSS or JavaScript, replace `v=20` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v20` in `sw.js`, so browsers never mix old and new files.
 
-## Go back to the previous design
+## Go back to a previous design
 
-The dark design from December 2026 is kept on the `classic` branch. To restore it: `git checkout classic -- . && git commit -m "Restore classic design"`.
+Two older designs from December 2026 are kept as branches: `wheat` (wheat field and desktop) and `classic` (dark and lime). To restore one: `git checkout wheat -- . && git commit -m "Restore the wheat design"`.
 
 ## Live demos
 

@@ -2,14 +2,14 @@
 // To add a project: copy one entry in `projects`, change the text, and put the
 // picture (800x500) and optional video in assets/video/. The page, the ⌘K search,
 // "Ask" and the job match all read from this file.
-// `demo` is a page on this site that opens in a window. `links` go to other places.
+// `color` fills the card. `demo` is a page on this site that opens in a window. `links` go to other places.
 
 export const EMAIL = "dimalivakd@gmail.com";
 
 export const projects = [
   {
-    id: "receptionist", name: "AI Receptionist", nick: "Jack", kind: "Voice AI", featured: true,
-    summary: "A phone receptionist that checks the diary, books, moves and cancels appointments, takes messages and transfers callers.",
+    id: "receptionist", color: "#1f4fe0", name: "AI Receptionist", nick: "Jack", kind: "Voice AI", featured: true,
+    summary: "A receptionist you can actually call. He checks the diary, books, moves and cancels appointments, and takes messages.",
     points: [
       "Opening hours, appointment lengths and notice periods are enforced in code, so callers cannot talk the AI out of them.",
       "Booking rules, input validation and the full tool-calling loop are tested.",
@@ -27,7 +27,7 @@ export const projects = [
     links: [{ label: "Full-screen demo", href: "jack/" }, { label: "Source code", href: "https://github.com/plompee/ai-receptionist" }],
   },
   {
-    id: "london-ops", name: "London Ops", kind: "Multi-agent AI",
+    id: "london-ops", color: "#b4481a", name: "London Ops", kind: "Multi-agent AI",
     summary: "Claude plans a goal, briefs ChatGPT, Gemini and DeepSeek, reviews their reports, asks for revisions and combines them into one result. You watch it happen in a 3D miniature London.",
     points: [
       "Streaming connections to four AI providers and local model servers, with retries, cancellation and cost estimates.",
@@ -45,7 +45,7 @@ export const projects = [
     links: [{ label: "Ask me for a demo", href: "#contact" }],
   },
   {
-    id: "glassbox", name: "Glassbox Transformer", kind: "Inside a language model",
+    id: "glassbox", color: "#dfe7ea", name: "Glassbox Transformer", kind: "Inside a language model",
     summary: "A tiny trained transformer you can take apart. See where attention looks, switch heads off and drag back through training.",
     points: [
       "Trained in PyTorch on random letters. With two layers it continues 96% of repeats, with one layer 21% (mean of 5 runs each).",
@@ -58,7 +58,7 @@ export const projects = [
     links: [],
   },
   {
-    id: "smallworld", name: "Smallworld", kind: "Vector search",
+    id: "smallworld", color: "#0f4a3f", name: "Smallworld", kind: "Vector search",
     summary: "Vector search written from scratch, with a map of words where you watch it find its way.",
     points: [
       "Finds 98.7% of the true nearest neighbours while comparing 3% of 19,500 vectors, about 10 times faster than checking them all.",
@@ -71,7 +71,7 @@ export const projects = [
     links: [],
   },
   {
-    id: "hijack", name: "Hijack Bench", kind: "AI security",
+    id: "hijack", color: "#a3192f", name: "Hijack Bench", kind: "AI security",
     summary: "Can an order hidden in an email take over an AI agent, and what stops it? A benchmark of 528 recorded runs with two real local models.",
     points: [
       "With no defence, 50% and 67% of 60 hand-written attacks worked. A warning in the prompt changed almost nothing: 53% and 68%.",
@@ -84,7 +84,7 @@ export const projects = [
     links: [],
   },
   {
-    id: "handbook", name: "Ask the Handbook", kind: "Document search",
+    id: "handbook", color: "#24308f", name: "Ask the Handbook", kind: "Document search",
     summary: "Question answering over PDF, Markdown and text files. Every claim links to the exact passage it came from.",
     points: [
       "The BM25 ranking and stemming are written by hand.",
@@ -101,7 +101,7 @@ export const projects = [
     links: [{ label: "Source code", href: "https://github.com/plompee/ask-the-handbook" }, { label: "Run it yourself", href: "https://github.com/plompee/ask-the-handbook#run-it" }],
   },
   {
-    id: "inbox", name: "AI Inbox Assistant", kind: "Email automation",
+    id: "inbox", color: "#0b6687", name: "AI Inbox Assistant", kind: "Email automation",
     summary: "Sorts business email, extracts the key details and drafts replies for a person to approve.",
     points: [
       "Model output is validated against Pydantic schemas.",
@@ -119,7 +119,7 @@ export const projects = [
     links: [{ label: "Source code", href: "https://github.com/plompee/ai-inbox" }, { label: "Run it yourself", href: "https://github.com/plompee/ai-inbox#run-it" }],
   },
   {
-    id: "jobscout", name: "JobScout AI", kind: "Autonomous agent",
+    id: "jobscout", color: "#e9b52b", name: "JobScout AI", kind: "Autonomous agent",
     summary: "A job-search agent that scans six job boards, ranks roles against a CV and drafts tailored letters.",
     points: [
       "Fallback between AI providers, daily sending limits and duplicate checks.",
@@ -204,7 +204,7 @@ export const facts = [
   { src: CV + ", projects", text: "Neural Net Playground: implemented a small neural network and live backpropagation in the browser without any machine learning libraries.", keys: "machine learning ml deep maths math model training scratch" },
 ];
 
-export const questions = ["Has he used AI in a real business?", "How does he test his AI?", "What about prompt injection?", "When is he available?"];
+export const questions = ["What do you study?", "What languages do you speak?", "Have you built voice agents?", "When are you available?"];
 
 export const sampleAd = `AI Engineering Placement, 12 months
 
