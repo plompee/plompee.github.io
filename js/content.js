@@ -71,6 +71,19 @@ export const projects = [
     links: [],
   },
   {
+    id: "hijack", name: "Hijack Bench", kind: "AI security",
+    summary: "Can an order hidden in an email take over an AI agent, and what stops it? A benchmark of 528 recorded runs with two real local models.",
+    points: [
+      "With no defence, 50% and 67% of 60 hand-written attacks worked. A warning in the prompt changed almost nothing: 53% and 68%.",
+      "A check in code stopped all of them, at a cost: it also holds a genuine invoice for approval. Both kinds of attack need a new address or account, which is exactly what it checks.",
+      "18 tests. The demo replays recorded runs, and its office, people and money are invented.",
+    ],
+    tech: ["Python", "llama.cpp", "JavaScript", "Prompt injection"],
+    media: "hijack", still: true, caption: "Screenshot of the replay",
+    demo: "projects/hijack/index.html", demoLabel: "Watch the attacks",
+    links: [],
+  },
+  {
     id: "handbook", name: "Ask the Handbook", kind: "Document search",
     summary: "Question answering over PDF, Markdown and text files. Every claim links to the exact passage it came from.",
     points: [

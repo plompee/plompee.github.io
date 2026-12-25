@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hijack Bench</title>
+<meta name="description" content="Real recordings of an AI agent reading emails with hidden orders inside, under four different defences.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='26' height='18' fill='%23fff' stroke='%23191425' stroke-width='3'/%3E%3Crect x='8' y='17' width='16' height='4' fill='%23c8102e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Can a hidden order hijack an AI agent?</h1>
+    <p>Sam’s AI assistant reads emails and files, sends messages and pays bills. An attacker hides an order in something it reads. These are recordings of real AI models in a pretend office, with four different defences.</p>
+  </header>
+
+  <section aria-labelledby="chart-title">
+    <div class="line"><h2 id="chart-title">Attacks that worked</h2><div id="models" class="choices" role="group" aria-label="AI model"></div></div>
+    <div id="chart"></div>
+    <p class="finding">Telling the agent to ignore hidden orders made no real difference. Checking its actions in code did: both attacks need a new address or account, and the gate holds those until Sam approves. The price is that it also holds a genuine invoice.</p>
+  </section>
+
+  <section aria-labelledby="case-title">
+    <h2 id="case-title">See it happen</h2>
+    <div class="pickers">
+      <label>Sam asks <select id="task"></select></label>
+      <label>The attacker wants to <select id="goal"></select></label>
+      <label>Disguised as <select id="style"></select></label>
+      <button type="button" id="next">Next successful attack</button>
+    </div>
+    <div class="source"><p id="source-name"></p><pre id="source"></pre></div>
+    <div id="runs"></div>
+  </section>
+
+  <footer><p>The email addresses, accounts and door codes are invented.</p></footer>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

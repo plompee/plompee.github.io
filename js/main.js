@@ -1,9 +1,9 @@
-import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=13";
-import { startField } from "./field.js?v=13";
-import { openWindow } from "./windows.js?v=13";
-import { ask, highlight } from "./ask.js?v=13";
-import { matchAdvert, summary } from "./match.js?v=13";
-import { setupJack } from "./jack.js?v=13";
+import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=14";
+import { startField } from "./field.js?v=14";
+import { openWindow } from "./windows.js?v=14";
+import { ask, highlight } from "./ask.js?v=14";
+import { matchAdvert, summary } from "./match.js?v=14";
+import { setupJack } from "./jack.js?v=14";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -45,7 +45,7 @@ for (const p of projects) {
     go.dataset.status = "";
     queueMicrotask(() => go.append(status));
   }
-  if (p.demo) go.append(el("button", { type: "button", className: "btn gold", textContent: "Try it live", onclick: () => apps[p.id]() }));
+  if (p.demo) go.append(el("button", { type: "button", className: "btn gold", textContent: p.demoLabel || "Try it live", onclick: () => apps[p.id]() }));
   if (p.how) go.append(el("button", { type: "button", className: "btn line", textContent: "How it works", onclick: () => howItWorks(p) }));
   for (const l of p.links) go.append(el("a", { href: l.href, textContent: l.label, ...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {}) }));
   $("project-list").append(el("article", { className: "proj" + (p.featured ? " featured" : ""), id: p.id },
@@ -118,6 +118,7 @@ const dock = [
   ["CV", apps.cv, tile("#ffffff", "#d3dff5", `<path d="M19 12h18l9 9v31H19Z" fill="#1b57c9"/><path d="M37 12l9 9h-9Z" fill="#8fb6ff"/><path d="M25 29h15M25 36h15M25 43h9" stroke="#fff" stroke-width="3"/>`), "cv"],
   ["Glassbox Transformer", apps.glassbox, tile("#ffffff", "#dfe8f2", `<path d="M14 44a18 20 0 0 1 36 0" fill="none" stroke="#d9480f" stroke-width="5"/><path d="M27 44a11.500 12 0 0 1 23 0" fill="none" stroke="#1b57c9" stroke-width="4"/><g fill="#0c1b3d"><rect x="9" y="42" width="10" height="10" rx="2.500"/><rect x="22" y="42" width="10" height="10" rx="2.500"/><rect x="45" y="42" width="10" height="10" rx="2.500"/></g>`), "glassbox", 1],
   ["Smallworld", apps.smallworld, tile("#1c5a50", "#0c332d", `<path d="M15 46 24 18 47 27 38 45" stroke="#ffd43b" stroke-width="3.500" fill="none"/><g fill="#fff"><circle cx="15" cy="46" r="5"/><circle cx="24" cy="18" r="5"/><circle cx="47" cy="27" r="5"/></g><circle cx="38" cy="45" r="6" fill="#ffd43b"/>`), "smallworld", 1],
+  ["Hijack Bench", apps.hijack, tile("#ff8a5c", "#b3261e", `<path d="M11 21a4 4 0 0 1 4-4h34a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4Z" fill="#fff"/><path d="m13 20 19 15 19-15" stroke="#b3261e" stroke-width="3" fill="none"/><circle cx="46" cy="44" r="10" fill="#0c1b3d"/><path d="M46 38.500v6.500M46 49v.2" stroke="#ffd43b" stroke-width="3.500"/>`), "hijack", 1],
   ["AI call triage", apps.triage, tile("#3a4f8f", "#0c1b3d", `<path d="M13 32h12M25 32l12-13h12M25 32h24M25 32l12 13h12" stroke="#f6bd2c" stroke-width="3.500"/><circle cx="25" cy="32" r="5.500" fill="#fff"/>`), "triage", 1],
   ["Neural net playground", apps.neural, tile("#8f7bff", "#4a2fc4", `<path d="M17 22 32 15 47 32 32 49 17 42M17 22 32 32 47 32M17 42 32 32M17 22 32 49M17 42 32 15" stroke="#fff" stroke-width="2" opacity=".7"/><g fill="#fff"><circle cx="17" cy="22" r="5"/><circle cx="17" cy="42" r="5"/><circle cx="32" cy="15" r="5"/><circle cx="32" cy="32" r="5"/><circle cx="32" cy="49" r="5"/></g><circle cx="47" cy="32" r="6" fill="#f6bd2c"/>`), "neural", 1],
   ["Email Dima", () => { location.href = "mailto:" + EMAIL; }, tile("#6fd0ff", "#1787d8", `<rect x="12" y="18" width="40" height="28" rx="5" fill="#fff"/><path d="m14 21 18 14 18-14" stroke="#1787d8" stroke-width="3.500"/>`)],
@@ -198,7 +199,7 @@ doMatch();
 /* ---------- Search, ⌘K ---------- */
 const commands = [
   ...projects.map((p) => [p.name, "Project", () => goTo(p.id), p.tech.join(" ") + " " + p.kind]),
-  ...projects.filter((p) => p.demo).map((p) => [`Try ${p.name} live`, "Opens a window", apps[p.id], "demo " + p.kind]),
+  ...projects.filter((p) => p.demo).map((p) => [`Open ${p.name} demo`, "Opens a window", apps[p.id], "demo " + p.kind]),
   ...projects.filter((p) => p.how).map((p) => [`How ${p.name} works`, "Opens a window", () => howItWorks(p), "architecture steps design"]),
   ...demos.map((d) => [d.name, "Opens a window", apps[d.id], "demo " + d.text]),
   ["Call Jack", "Live voice demo", apps.jack, "phone voice receptionist"],
