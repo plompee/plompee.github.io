@@ -1,5 +1,5 @@
 // "Ask about Dima": BM25 search over the CV and this page. No model, no server, no key.
-import { projects, demos, history, skills, facts } from "./content.js?v=12";
+import { projects, demos, history, skills, facts } from "./content.js?v=13";
 
 const STOP = new Set("a an the is are was were be been do does did has have had he his him she they them their it its i me my you your of to in on at for with and or as by from about any can could would will what which who when where why how tell show please dima livak livaks s there that this ever some much used use using".split(" "));
 // Everyday words mapped to the words the CV uses.

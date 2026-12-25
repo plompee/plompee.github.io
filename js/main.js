@@ -1,9 +1,9 @@
-import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=12";
-import { startField } from "./field.js?v=12";
-import { openWindow } from "./windows.js?v=12";
-import { ask, highlight } from "./ask.js?v=12";
-import { matchAdvert, summary } from "./match.js?v=12";
-import { setupJack } from "./jack.js?v=12";
+import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=13";
+import { startField } from "./field.js?v=13";
+import { openWindow } from "./windows.js?v=13";
+import { ask, highlight } from "./ask.js?v=13";
+import { matchAdvert, summary } from "./match.js?v=13";
+import { setupJack } from "./jack.js?v=13";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };

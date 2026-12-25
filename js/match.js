@@ -1,5 +1,5 @@
 // Job match: finds skill names in an advert and compares them with the CV. Runs in the browser.
-import { skills, gaps } from "./content.js?v=12";
+import { skills, gaps } from "./content.js?v=13";
 
 export function matchAdvert(text) {
   const got = skills.filter((s) => s.re.test(text));
