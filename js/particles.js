@@ -2,7 +2,7 @@
 // Every shape is a cloud with the same number of points, so any shape can turn into the next.
 // Scrolling moves the scene from stage to stage: name, Ukraine, the UK, a neural network,
 // a voice, a landscape under the projects, and a greeting at the end.
-import { maps } from "./maps.js?v=20";
+import { maps } from "./maps.js?v=21";
 
 const VERT = `#version 300 es
 precision highp float;

@@ -8,6 +8,26 @@ export const EMAIL = "dimalivakd@gmail.com";
 
 export const projects = [
   {
+    id: "plomp-agent", color: "#dcff3c", name: "Plomp Agent", kind: "Phone agent for tradespeople",
+    summary: "An AI agent that answers the phone when a tradesperson can't. It asks the right questions, pencils in a visit and sends a short summary. It's an early version, with no customers yet.",
+    points: [
+      "I came up with the idea and built it with the help of AI coding tools: the website, the tradesperson's app, the admin panel and the server.",
+      "Working hours, clashing visits and the minutes limit are checked in code, not left to the model.",
+      "It hasn't taken a real customer call yet. I'm looking for the first tradespeople to try it.",
+    ],
+    tech: ["JavaScript", "Node.js", "SQLite", "Vapi", "REST APIs"],
+    media: "plomp-agent", caption: "Early version, made-up call",
+    demo: "plomp-agent/index.html", demoLabel: "See the preview",
+    how: [
+      ["A missed call is forwarded", "The tradesperson keeps their own number. The server checks that they have minutes left before the agent picks up.", ""],
+      ["The agent asks", "It says it's an AI, then asks what is wrong, where, how urgent it is and when suits. It never gives a price.", ""],
+      ["Code finds a time", "Free slots come from the working hours and the visits already in the calendar, so the model can't invent one.", ""],
+      ["The summary is saved", "The call becomes a job in the app, in English or Ukrainian. It is built to go out by WhatsApp or SMS too.", ""],
+      ["A person confirms", "By default a visit stays pencilled in until the tradesperson says yes.", ""],
+    ],
+    links: [{ label: "Full-screen preview", href: "plomp-agent/" }],
+  },
+  {
     id: "receptionist", color: "#1f4fe0", name: "AI Receptionist", nick: "Jack", kind: "Voice AI", featured: true,
     summary: "A receptionist you can actually call. He checks the diary, books, moves and cancels appointments, and takes messages.",
     points: [
@@ -159,19 +179,19 @@ export const history = [
 // `re` finds the skill in a job advert. `proof` says where Dima used it.
 export const skills = [
   { group: "Languages", name: "Python", re: /\bpython\b/i, proof: "Ask the Handbook, AI Inbox Assistant, JobScout AI" },
-  { group: "Languages", name: "JavaScript", re: /\bjava\s?script\b|\bES6\b/i, proof: "AI Receptionist, London Ops, Neural Net Playground" },
-  { group: "Languages", name: "SQL", re: /\bsql\b|\bsqlite\b|\brelational databases?\b/i, proof: "SQLite in Ask the Handbook and AI Inbox Assistant" },
+  { group: "Languages", name: "JavaScript", re: /\bjava\s?script\b|\bES6\b/i, proof: "Plomp Agent, AI Receptionist, London Ops, Neural Net Playground" },
+  { group: "Languages", name: "SQL", re: /\bsql\b|\bsqlite\b|\brelational databases?\b/i, proof: "SQLite in Plomp Agent, Ask the Handbook and AI Inbox Assistant" },
   { group: "Languages", name: "HTML and CSS", re: /\bhtml5?\b|\bcss3?\b/i, proof: "This website and the estate agency site" },
   { group: "AI", name: "LLM APIs", re: /\bllms?\b|\blarge language models?\b|\bclaude\b|\bopenai\b|\bgemini\b|\bgpt\b|\bgen(erative)?\s?ai\b/i, proof: "Claude, OpenAI and Gemini APIs, used together in London Ops" },
   { group: "AI", name: "AI agents", re: /\bmulti-?agent\b|\bai agents?\b|\bagentic\b|\bagents\b/i, proof: "London Ops, where Claude directs three other models" },
   { group: "AI", name: "Tool calling", re: /\btool[- ](calling|use)\b|\bfunction calling\b/i, proof: "AI Receptionist books through tools with rules in code" },
   { group: "AI", name: "RAG and search", re: /\brag\b|\bretrieval\b|\bbm25\b|\bsemantic search\b/i, proof: "Ask the Handbook, with hand-written BM25 ranking" },
   { group: "AI", name: "Prompt design", re: /\bprompt(s|ing)?\b/i, proof: "AI Receptionist, AI Inbox Assistant, London Ops" },
-  { group: "AI", name: "Voice agents", re: /\bvoice\b|\bvapi\b|\bspeech\b/i, proof: "AI Receptionist, live on this page" },
+  { group: "AI", name: "Voice agents", re: /\bvoice\b|\bvapi\b|\bspeech\b/i, proof: "AI Receptionist, live on this page, and Plomp Agent" },
   { group: "AI", name: "Neural networks", re: /\bneural net(work)?s?\b|\bdeep learning\b|\bmachine learning\b|\bml\b/i, proof: "Neural Net Playground: a small network and backpropagation without libraries" },
   { group: "Engineering", name: "FastAPI", re: /\bfast\s?api\b/i, proof: "Ask the Handbook, AI Inbox Assistant, JobScout AI" },
   { group: "Engineering", name: "REST APIs", re: /\brest(ful)?[ -]?apis?\b|\bapis?\b/i, proof: "Gmail API in JobScout AI, live bus data in the Kent team project" },
-  { group: "Engineering", name: "Node.js", re: /\bnode(\.?js)?\b/i, proof: "AI Receptionist and London Ops" },
+  { group: "Engineering", name: "Node.js", re: /\bnode(\.?js)?\b/i, proof: "Plomp Agent, AI Receptionist and London Ops" },
   { group: "Engineering", name: "React", re: /\breact(\.?js)?\b/i, proof: "London Ops" },
   { group: "Engineering", name: "Three.js", re: /\bthree\.?js\b|\bwebgl\b/i, proof: "London Ops, a 3D city" },
   { group: "Engineering", name: "Automated testing", re: /\bpytest\b|\bunit test(s|ing)?\b|\bautomated test(s|ing)?\b|\btesting\b|\btdd\b/i, proof: "JobScout AI has more than 120 automated tests" },
