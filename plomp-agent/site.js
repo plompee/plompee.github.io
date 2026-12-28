@@ -2,6 +2,7 @@
 const $ = (id) => document.getElementById(id), one = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)];
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches, mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const clamp = (v) => Math.min(1, Math.max(0, v)), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const words = JSON.parse(document.documentElement.dataset.words ?? "{}"), t = (s) => words[s] ?? s; // the Ukrainian copy brings its own words
 const seen = (el, fn, options) => new IntersectionObserver((es) => es.forEach((e) => fn(e.isIntersecting, e)), options).observe(el);
 
 { // the call on the phone plays once, and again on request
@@ -11,12 +12,12 @@ const seen = (el, fn, options) => new IntersectionObserver((es) => es.forEach((e
     again.hidden = true;
     lines.forEach((p) => { p.hidden = true; p.className = p.className[0]; });
     job.hidden = true; job.classList.remove("new");
-    $("state").textContent = "Incoming call"; $("clock").textContent = "0:00";
+    $("state").textContent = t("Incoming call"); $("clock").textContent = "0:00";
     hero.classList.add("ring"); await wait(1500); hero.classList.remove("ring"); hero.classList.add("live");
-    $("state").textContent = "Agent is talking";
+    $("state").textContent = t("Agent is talking");
     let s = 0; const tick = setInterval(() => { s++; $("clock").textContent = `0:${String(s).padStart(2, "0")}`; }, 1000);
     for (const p of lines) { p.hidden = false; p.classList.add("new"); await wait(1100 + p.textContent.length * 24); }
-    clearInterval(tick); hero.classList.remove("live"); $("state").textContent = "Call finished";
+    clearInterval(tick); hero.classList.remove("live"); $("state").textContent = t("Call finished");
     job.hidden = false; job.classList.add("new"); await wait(900); again.hidden = false;
   }
   again.onclick = play;
@@ -94,7 +95,7 @@ if (mouse && !still) { // the light follows the pointer
 { // cards
   all(".day i").forEach((i, n) => i.style.setProperty("--i", n));
   if (!still) { seen(one(".bento"), (v) => v && one(".bento").classList.add("seen"), { threshold: 0.15 }); all("h2, .bento article, form").forEach((el) => el.classList.add("rise")); }
-  const text = { en: $("sum").textContent, uk: "Тече під кухонною мийкою. Воду вона перекрила. Питає, скільки це коштуватиме." };
+  const text = { en: "Water is leaking under the kitchen sink. She has turned it off. Asks what it will cost.", uk: "Тече під кухонною мийкою. Воду вона перекрила. Питає, скільки це коштуватиме." };
   for (const l of Object.keys(text)) $(`l-${l}`).onclick = () => {
     for (const k of Object.keys(text)) $(`l-${k}`).setAttribute("aria-pressed", k === l);
     const s = $("sum"); s.textContent = text[l]; s.lang = l; s.classList.remove("new"); void s.offsetWidth; s.classList.add("new");
@@ -108,7 +109,7 @@ if (mouse && !still) { // the light follows the pointer
 }
 
 if ($("copy")) $("copy").onclick = async () => { // only in the preview that is sent to people
-  try { await navigator.clipboard.writeText($("mail").textContent); $("copy").textContent = "Copied"; setTimeout(() => ($("copy").textContent = "Copy address"), 2500); }
+  try { await navigator.clipboard.writeText($("mail").textContent); $("copy").textContent = t("Copied"); setTimeout(() => ($("copy").textContent = t("Copy address")), 2500); }
   catch { getSelection().selectAllChildren($("mail")); }
 };
 
