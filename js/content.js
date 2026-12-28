@@ -9,7 +9,7 @@ export const EMAIL = "dimalivakd@gmail.com";
 export const projects = [
   {
     id: "plomp-agent", color: "#dcff3c", name: "Plomp Agent", kind: "Phone agent for tradespeople",
-    summary: "An AI agent that answers the phone when a tradesperson can't. It asks the right questions, pencils in a visit and sends a short summary. It's an early version, with no customers yet.",
+    summary: "An AI agent that answers the phone when a tradesperson can't. It asks questions, pencils in a visit and sends a summary. Early version, no customers yet.",
     points: [
       "I came up with the idea and built it with the help of AI coding tools: the website, the tradesperson's app, the admin panel and the server.",
       "Working hours, clashing visits and the minutes limit are checked in code, not left to the model.",

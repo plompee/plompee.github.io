@@ -18,7 +18,7 @@ It is one long page about me: a story, an "about me" section, projects, path, sk
 
 The page, the search, "Ask" and the job match read from that file.
 
-After changing any CSS or JavaScript, replace `v=21` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v21` in `sw.js`, so browsers never mix old and new files.
+After changing any CSS or JavaScript, replace `v=22` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v22` in `sw.js`, so browsers never mix old and new files.
 
 ## Go back to a previous design
 

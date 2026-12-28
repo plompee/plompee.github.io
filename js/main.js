@@ -1,9 +1,9 @@
-import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=21";
-import { startParticles } from "./particles.js?v=21";
-import { openWindow } from "./windows.js?v=21";
-import { ask, highlight } from "./ask.js?v=21";
-import { matchAdvert, summary } from "./match.js?v=21";
-import { setupJack } from "./jack.js?v=21";
+import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=22";
+import { startParticles } from "./particles.js?v=22";
+import { openWindow } from "./windows.js?v=22";
+import { ask, highlight } from "./ask.js?v=22";
+import { matchAdvert, summary } from "./match.js?v=22";
+import { setupJack } from "./jack.js?v=22";
 
 const $ = (id) => document.getElementById(id);
 const all = (s, r = document) => [...r.querySelectorAll(s)];
