@@ -94,7 +94,7 @@ if (mouse && !still) { // the light follows the pointer
 { // cards
   all(".day i").forEach((i, n) => i.style.setProperty("--i", n));
   if (!still) { seen(one(".bento"), (v) => v && one(".bento").classList.add("seen"), { threshold: 0.15 }); all("h2, .bento article, form").forEach((el) => el.classList.add("rise")); }
-  const text = { en: $("sum").textContent, uk: "Тече під кухонною мийкою. Воду вона перекрила. Питає, скільки це коштуватиме.", ru: "Течёт под кухонной мойкой. Воду она перекрыла. Спрашивает, сколько это будет стоить." };
+  const text = { en: $("sum").textContent, uk: "Тече під кухонною мийкою. Воду вона перекрила. Питає, скільки це коштуватиме." };
   for (const l of Object.keys(text)) $(`l-${l}`).onclick = () => {
     for (const k of Object.keys(text)) $(`l-${k}`).setAttribute("aria-pressed", k === l);
     const s = $("sum"); s.textContent = text[l]; s.lang = l; s.classList.remove("new"); void s.offsetWidth; s.classList.add("new");
