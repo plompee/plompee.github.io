@@ -107,6 +107,11 @@ if (mouse && !still) { // the light follows the pointer
   $("yes").onclick = () => { all("[data-when]").forEach((p) => (p.textContent = p.closest("#v-jobs") ? "Wed 10:00, confirmed" : "Confirmed")); $("yes").hidden = true; };
 }
 
+if ($("copy")) $("copy").onclick = async () => { // only in the preview that is sent to people
+  try { await navigator.clipboard.writeText($("mail").textContent); $("copy").textContent = "Copied"; setTimeout(() => ($("copy").textContent = "Copy address"), 2500); }
+  catch { getSelection().selectAllChildren($("mail")); }
+};
+
 if (one("form")) { // the contact form
   const form = one("form"), said = (t) => ($("said").textContent = t), button = form.querySelector("button");
   form.onsubmit = async (e) => {
