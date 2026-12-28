@@ -126,3 +126,9 @@ if (one("form")) { // the contact form
     button.disabled = false;
   };
 }
+
+one("#play")?.addEventListener("click", () => { // only in the preview, which has the demo video
+  const film = one(".film video");
+  film.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+  film.play().catch(() => {}); // the video's own controls still work
+});
