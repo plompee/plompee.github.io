@@ -7,7 +7,7 @@ The page is a motherboard. A processor with my name on it opens as you scroll, a
 - **The board**: `js/board.js`, built in code with Three.js (a trimmed copy in `js/vendor/three.js`, MIT licence next to it). Copper routes, chips and labels are generated, so there are no 3D model files. Tap the board to send a signal through it. It stops drawing when it is out of sight and lowers its resolution if a phone can't keep up. Without WebGL the page still works.
 - **Terminal**: commands and questions, in `js/main.js`. `help` lists them.
 - **Running code**: `js/live.js` has a quicksort that marks its own source as it runs, an A* search on a map you can edit, and a small network learning from scratch.
-- **Type**: IBM Plex, served from `assets/fonts/`. The palette is at the top of `site.css`. With reduced motion turned on, everything holds still.
+- **Type**: Rubik for text and JetBrains Mono for code, served from `assets/fonts/`. The palette is at the top of `site.css`. With reduced motion turned on, everything holds still.
 - **Ask about Dima**: BM25 search over the CV and the page, in `js/ask.js`. No model, server or API key. It quotes passages and says so when nothing matches.
 - **Job match**: compares a pasted advert with the CV, in `js/match.js`. Keyword matching that also lists what is missing. The advert never leaves the browser.
 - **Talk to Jack**: a live voice call to the AI receptionist through Vapi, using a browser-safe public key restricted to this site.
@@ -21,7 +21,7 @@ The page is a motherboard. A processor with my name on it opens as you scroll, a
 
 The page, the search, "Ask" and the job match read from that file.
 
-After changing any CSS or JavaScript, replace `v=27` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v27` in `sw.js`, so browsers never mix old and new files.
+After changing any CSS or JavaScript, replace `v=28` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v28` in `sw.js`, so browsers never mix old and new files.
 
 ## Go back to a previous design
 

@@ -1,18 +1,25 @@
 // The motherboard behind the page. A camera flies over it as you scroll:
 // the processor opens, then every project is a small screen wired to it.
-import * as T from "./vendor/three.js?v=27";
-import { clamp, still } from "./common.js?v=27";
+import * as T from "./vendor/three.js?v=28";
+import { clamp, still } from "./common.js?v=28";
 
 const BG = 0x070908, GOLD = "#d9a441";
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, span = (a, b) => a + rnd() * (b - a), any = (l) => l[Math.floor(rnd() * l.length)];
 const place = new T.Object3D();
 const instances = (geo, mat, list) => { const m = new T.InstancedMesh(geo, mat, list.length); list.forEach(([x, y, z, sx = 1, sy = 1, sz = 1, ry = 0], i) => { place.position.set(x, y, z); place.scale.set(sx, sy, sz); place.rotation.set(0, ry, 0); place.updateMatrix(); m.setMatrixAt(i, place.matrix); }); m.frustumCulled = false; return m; };
 const paint = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
-const print = (text, w, h, size, color = "#e9ece6", align = "center", back = "") => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ transparent: true, depthWrite: false, map: paint(w * 128, h * 128, (g, W, H) => { if (back) { g.fillStyle = back; g.fillRect(0, 0, W, H); } g.fillStyle = color; g.textAlign = align; g.textBaseline = "middle"; g.font = `600 ${size * 128}px "Plex Mono", monospace`; g.fillText(text, align === "center" ? W / 2 : 26, H / 2, W - 30); }) })); m.rotation.x = -Math.PI / 2; return m; };
+const print = (text, w, h, size, color = "#e9ece6", align = "center", back = "") => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ transparent: true, depthWrite: false, map: paint(w * 128, h * 128, (g, W, H) => { if (back) { g.fillStyle = back; g.beginPath(); g.roundRect ? g.roundRect(0, 0, W, H, H * .4) : g.rect(0, 0, W, H); g.fill(); } g.fillStyle = color; g.textAlign = align; g.textBaseline = "middle"; g.font = `600 ${size * 128}px "JetBrains Mono", monospace`; g.fillText(text, align === "center" ? W / 2 : 26, H / 2, W - 30); }) })); m.rotation.x = -Math.PI / 2; return m; };
 
 /* Copper: octagonal routes drawn as flat ribbons, with signals running along them. */
+// Corners of the copper are bent, not cut.
+const bend = (pts, r = .55) => pts.flatMap((p, i) => { const a = pts[i - 1], b = pts[i + 1]; if (!a || !b) return [p]; const la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]), k = Math.min(r, la / 2, lb / 2), s = [p[0] + (a[0] - p[0]) / la * k, p[1] + (a[1] - p[1]) / la * k], e = [p[0] + (b[0] - p[0]) / lb * k, p[1] + (b[1] - p[1]) / lb * k]; return [0, .25, .5, .75, 1].map((t) => [0, 1].map((n) => (1 - t) ** 2 * s[n] + 2 * t * (1 - t) * p[n] + t * t * e[n])); });
+const round = (w, h, r) => { const o = new T.Shape(), x = w / 2, y = h / 2; o.moveTo(-x + r, -y); o.lineTo(x - r, -y); o.quadraticCurveTo(x, -y, x, -y + r); o.lineTo(x, y - r); o.quadraticCurveTo(x, y, x - r, y); o.lineTo(-x + r, y); o.quadraticCurveTo(-x, y, -x, y - r); o.lineTo(-x, -y + r); o.quadraticCurveTo(-x, -y, -x + r, -y); return o; };
+// A rounded slab, centred, facing +z. flat() lays one on the board.
+const slab = (w, h, d, r, edge = .05, seg = 8) => new T.ExtrudeGeometry(round(w - edge * 2, h - edge * 2, r), { depth: d - edge * 2, bevelEnabled: true, bevelThickness: edge, bevelSize: edge, bevelSegments: 3, curveSegments: seg }).translate(0, 0, edge - d / 2);
+const flat = (...a) => slab(...a).rotateX(-Math.PI / 2);
 const verts = [], along = [], index = [];
-const ribbon = (pts, w, y = .012) => {
+const ribbon = (line, w, y = .012) => {
+  const pts = bend(line);
   let len = rnd() * 60; const speed = span(.7, 1.5) * (rnd() < .5 ? 1 : -1), start = verts.length / 3;
   pts.forEach((p, i) => {
     const a = pts[i - 1] || p, b = pts[i + 1] || p; let ax = p[0] - a[0], az = p[1] - a[1], bx = b[0] - p[0], bz = b[1] - p[1];
@@ -28,7 +35,7 @@ const bundle = (pts, n, gap, w) => { for (let i = 0; i < n; i++) { const r = shi
 
 export async function startBoard(canvas, { projects, chips, stops, open }) {
   let gl; try { gl = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); } catch { return null; }
-  await Promise.all(["600 40px 'Plex Mono'", "700 40px 'Plex Cond'"].map((f) => document.fonts.load(f))).catch(() => {});
+  await Promise.all(["600 40px 'JetBrains Mono'", "700 40px 'Rubik'"].map((f) => document.fonts.load(f))).catch(() => {});
   let ratio = Math.min(2, devicePixelRatio); gl.setPixelRatio(ratio); gl.toneMapping = T.ACESFilmicToneMapping; gl.toneMappingExposure = 1.15;
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(34, 1, .5, 140); scene.background = new T.Color(BG); scene.fog = new T.Fog(BG, 26, 74);
   scene.environment = new T.PMREMGenerator(gl).fromScene(new T.RoomEnvironment(), .04).texture; scene.environmentIntensity = .42;
@@ -60,7 +67,7 @@ export async function startBoard(canvas, { projects, chips, stops, open }) {
   // Loose runs of copper between the parts.
   for (let i = 0; i < 210; i++) { let x = span(-24, 24), z = span(far - 8, 22); if (bus(x, z, 1.5) || Math.abs(x) < 9 && Math.abs(z) < 9) continue; const s = any([-1, 1]), a = span(3, 8), b = span(1, 3), c = span(2, 9), up = rnd() < .65, p = up ? [[x, z], [x, z - a], [x + s * b, z - a - b], [x + s * b, z - a - b - c]] : [[x, z], [x + a, z], [x + a + b, z + s * b], [x + a + b + c, z + s * b]]; if (p.some(([q, r]) => bus(q, r, 1) || busy[0] && Math.abs(q) < 8 && Math.abs(r) < 8)) continue; bundle(p, any([2, 3, 4, 6]), .22, .08); }
   const cube = new T.BoxGeometry(1, 1, 1);
-  scene.add(instances(cube, black, bodies), instances(cube, steel, legs), instances(cube, mat(0x2b2521, .5), smd), instances(cube, steel, ends), instances(new T.CylinderGeometry(.55, .55, 1.5, 24), mat(0x16201d, .35, .3), cans), instances(new T.CylinderGeometry(.5, .5, .03, 24), steel, tops), instances(new T.CylinderGeometry(.12, .12, .03, 12), gold, pads.map(([x, z]) => [x, .02, z])));
+  scene.add(instances(flat(1, 1, 1, .07, .035, 3), black, bodies), instances(cube, steel, legs), instances(cube, mat(0x2b2521, .5), smd), instances(cube, steel, ends), instances(new T.CylinderGeometry(.55, .55, 1.5, 24), mat(0x16201d, .35, .3), cans), instances(new T.CylinderGeometry(.5, .5, .03, 24), steel, tops), instances(new T.CylinderGeometry(.12, .12, .03, 12), gold, pads.map(([x, z]) => [x, .02, z])));
 
   const copper = new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { time: { value: 0 }, boot: { value: still ? 999 : 0 }, tap: { value: new T.Vector3(0, 0, 99) } },
     vertexShader: "attribute vec2 along; varying vec2 a; varying vec3 w; varying float d; void main(){ a=along; w=position; vec4 v=modelViewMatrix*vec4(position,1.); d=-v.z; gl_Position=projectionMatrix*v; }",
@@ -75,32 +82,32 @@ export async function startBoard(canvas, { projects, chips, stops, open }) {
 
   /* The processor */
   const cpu = new T.Group(); scene.add(cpu);
-  add(new T.BoxGeometry(11, .5, 11), dark, 0, .25, 0, cpu); add(new T.BoxGeometry(9.4, .4, 9.4), mat(0x0f2a20, .5), 0, .62, 0, cpu);
+  add(flat(11, 11, .5, .9), dark, 0, .25, 0, cpu); add(flat(9.4, 9.4, .4, .6), mat(0x0f2a20, .5), 0, .62, 0, cpu);
   const pins = [], caps = []; for (let i = -16; i <= 16; i++) for (const s of [-1, 1]) { pins.push([i * .27, .83, s * 4.45, .15, .02, .28], [s * 4.45, .83, i * .27, .28, .02, .15]); if (i % 3 === 0 && Math.abs(i) < 15) caps.push([i * .27, .88, s * 4.02, .26, .13, .16]); }
   cpu.add(instances(cube, gold, pins), instances(cube, mat(0x9c8d74, .5), caps));
-  for (const [x, z] of [[-5.1, -5.1], [5.1, -5.1], [-5.1, 5.1], [5.1, 5.1]]) add(new T.CylinderGeometry(.3, .3, .3, 6), steel, x, .6, z, cpu);
+  for (const [x, z] of [[-5.1, -5.1], [5.1, -5.1], [-5.1, 5.1], [5.1, 5.1]]) add(new T.CylinderGeometry(.3, .33, .3, 28), steel, x, .6, z, cpu);
   // The die: a floor plan of what Dima works with.
   const blocks = [["PYTHON", 0, 0, .5, .3, "#a3702a"], ["JAVASCRIPT", .5, 0, .5, .3, "#8a5b27"], ["AI AGENTS", 0, .3, .36, .42, "#1f6e58"], ["VOICE", .36, .3, .28, .2, "#2f5d78"], ["SEARCH", .36, .5, .28, .22, "#37506e"], ["NEURAL NETS", .64, .3, .36, .42, "#23705a"], ["SQL", 0, .72, .3, .28, "#7a4a2b"], ["4 HUMAN LANGUAGES", .3, .72, .7, .28, "#5d6166"]];
   const plan = (lit) => paint(1024, 1024, (q, W) => { q.fillStyle = lit ? "#000" : "#1a1610"; q.fillRect(0, 0, W, W); for (const [name, x, y, w, h, c] of blocks) { const X0 = x * W + 5, Y0 = y * W + 5, w0 = w * W - 10, h0 = h * W - 10; if (!lit) { q.fillStyle = c; q.fillRect(X0, Y0, w0, h0); }
     const cell = any([12, 16, 20]); for (let a = X0 + 5; a < X0 + w0 - cell; a += cell) for (let b = Y0 + 5; b < Y0 + h0 - 6; b += 9) { const v = rnd(); if (lit) { if (v > .9) { q.fillStyle = any(["#ffcf73", "#6dffb0", "#fff"]); q.fillRect(a, b, cell * .5, 3); } } else { q.fillStyle = v < .5 ? `rgb(0 0 0/${v * .7})` : `rgb(255 235 200/${(v - .5) * .45})`; q.fillRect(a, b, cell - 3, 6); } }
-    const s = Math.min(44, w0 / name.length * 1.45); q.font = `600 ${s}px "Plex Mono", monospace`; const tw = q.measureText(name).width; q.fillStyle = lit ? "#000" : "#070908"; q.fillRect(X0 + 12, Y0 + 12, tw + 20, s + 14); q.fillStyle = lit ? "#8d8d80" : "#f3ead2"; q.textBaseline = "top"; q.fillText(name, X0 + 22, Y0 + 20); } });
+    const s = Math.min(44, w0 / name.length * 1.45); q.font = `600 ${s}px "JetBrains Mono", monospace`; const tw = q.measureText(name).width; q.fillStyle = lit ? "#000" : "#070908"; q.fillRect(X0 + 12, Y0 + 12, tw + 20, s + 14); q.fillStyle = lit ? "#8d8d80" : "#f3ead2"; q.textBaseline = "top"; q.fillText(name, X0 + 22, Y0 + 20); } });
   const dieMat = new T.MeshStandardMaterial({ map: plan(false), emissiveMap: plan(true), emissive: 0xffffff, emissiveIntensity: 1, roughness: .28, metalness: .55 });
   add(new T.BoxGeometry(5.4, .22, 5.4), [black, black, dieMat, black, black, black], 0, .93, 0, cpu);
   // The lid, engraved. The dot pattern in the corner is "Dima Livak" in ASCII.
-  const lid = new T.Group(); cpu.add(lid); const o = new T.Shape(), R = 3.65; o.moveTo(-R + .5, -R); o.lineTo(R - .5, -R); o.lineTo(R - .5, -R + .5); o.lineTo(R, -R + .5); o.lineTo(R, R - .5); o.lineTo(R - .5, R - .5); o.lineTo(R - .5, R); o.lineTo(-R + .5, R); o.lineTo(-R + .5, R - .5); o.lineTo(-R, R - .5); o.lineTo(-R, -R + .5); o.lineTo(-R + .5, -R + .5);
-  const shell = add(new T.ExtrudeGeometry(o, { depth: .34, bevelEnabled: true, bevelThickness: .1, bevelSize: .1, bevelSegments: 4 }), mat(0xb4b8b6, .34, 1), 0, .1, 0, lid); shell.rotation.x = -Math.PI / 2;
-  const mark = add(new T.PlaneGeometry(6.6, 6.6), new T.MeshBasicMaterial({ transparent: true, depthWrite: false, map: paint(1024, 1024, (q, W) => { q.fillStyle = "#161918"; q.textBaseline = "alphabetic"; q.font = '700 262px "Plex Cond", sans-serif'; q.fillText("DIMA", 60, 330); q.fillText("LIVAK", 60, 562); q.font = '600 47px "Plex Mono", monospace'; ["CS + AI  UNIV. OF KENT", "PLACEMENT 2027/28", "MADE IN UKRAINE"].forEach((t, i) => q.fillText(t, 64, 690 + i * 68)); [..."Dima Livak"].forEach((c, x) => { for (let b = 0; b < 8; b++) if (c.charCodeAt(0) >> (7 - b) & 1) q.fillRect(760 + x * 20, 700 + b * 20, 16, 16); }); q.beginPath(); q.moveTo(60, 960); q.lineTo(60, 915); q.lineTo(105, 960); q.fill(); }) }), 0, .56, 0, lid); mark.rotation.x = -Math.PI / 2;
+  const lid = new T.Group(); cpu.add(lid); const shell = add(slab(7.5, 7.5, .54, .85, .12, 14), mat(0xb4b8b6, .34, 1), 0, .27, 0, lid); shell.rotation.x = -Math.PI / 2;
+  const mark = add(new T.PlaneGeometry(6.6, 6.6), new T.MeshBasicMaterial({ transparent: true, depthWrite: false, map: paint(1024, 1024, (q, W) => { q.fillStyle = "#161918"; q.textBaseline = "alphabetic"; q.font = '700 262px "Rubik", sans-serif'; q.fillText("DIMA", 60, 330); q.fillText("LIVAK", 60, 562); q.font = '600 47px "JetBrains Mono", monospace'; ["CS + AI  UNIV. OF KENT", "PLACEMENT 2027/28", "MADE IN UKRAINE"].forEach((t, i) => q.fillText(t, 64, 690 + i * 68)); [..."Dima Livak"].forEach((c, x) => { for (let b = 0; b < 8; b++) if (c.charCodeAt(0) >> (7 - b) & 1) q.fillRect(760 + x * 20, 700 + b * 20, 16, 16); }); q.beginPath(); q.moveTo(60, 960); q.lineTo(60, 915); q.lineTo(105, 960); q.fill(); }) }), 0, .56, 0, lid); mark.rotation.x = -Math.PI / 2;
 
   /* A screen per project */
+  const pane = new T.ShapeGeometry(round(8.16, 5.1, .34), 10), uv = pane.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 8.16 + .5, uv.getY(i) / 5.1 + .5);
   const loader = new T.TextureLoader(), screens = projects.map((p, i) => {
     const s = new T.Group(), x = X(i), z = Z(i); s.position.set(x, 0, z); scene.add(s);
     const stand = new T.Group(); stand.position.set(0, .35, 0); stand.rotation.x = -.42; s.add(stand);
-    add(new T.BoxGeometry(8.9, 6.1, .22), mat(0x10231c, .55), 0, 3.2, -.14, stand); add(new T.BoxGeometry(8.5, 5.4, .2), dark, 0, 3.35, .02, stand);
-    const glass = add(new T.PlaneGeometry(8.16, 5.1), new T.MeshBasicMaterial({ color: 0x0a0d0c, toneMapped: false }), 0, 3.35, .135, stand); glass.userData.project = p.id;
-    stand.add(instances(cube, gold, Array.from({ length: 18 }, (_, k) => [-3.4 + k * .4, .3, .02, .2, .3, .06]))); add(new T.BoxGeometry(8.4, .55, .9), black, 0, .28, 0, s);
-    for (const a of [-4.15, 4.15]) for (const b of [.42, 5.98]) { const screw = add(new T.CylinderGeometry(.13, .13, .1, 12), steel, a, b, 0, stand); screw.rotation.x = Math.PI / 2; }
+    add(slab(9, 6.2, .24, .55), mat(0x10231c, .55), 0, 3.2, -.14, stand); add(slab(8.6, 5.5, .22, .42), dark, 0, 3.35, .02, stand);
+    const glass = add(pane, new T.MeshBasicMaterial({ color: 0x0a0d0c, toneMapped: false }), 0, 3.35, .135, stand); glass.userData.project = p.id;
+    stand.add(instances(cube, gold, Array.from({ length: 18 }, (_, k) => [-3.4 + k * .4, .3, .02, .2, .3, .06]))); add(flat(8.4, .9, .55, .3), black, 0, .28, 0, s);
+    for (const a of [-4.12, 4.12]) for (const b of [.42, 5.98]) { const screw = add(new T.CylinderGeometry(.13, .13, .1, 12), steel, a, b, 0, stand); screw.rotation.x = Math.PI / 2; }
     const name = print(`J${i + 1} ${p.name.toUpperCase()}`, 1.1 + (p.name.length + 3) * .27, .8, .44, "#f2f4ee", "left", "#0b0e0d"); name.position.set(-4.1 + (1.1 + (p.name.length + 3) * .27) / 2, .05, 1.35); s.add(name);
-    const led = add(new T.BoxGeometry(.3, .16, .18), new T.MeshBasicMaterial({ color: 0x1d3a2b, toneMapped: false }), 3.9, .1, 1.15, s);
+    const led = add(new T.CylinderGeometry(.14, .14, .14, 20), new T.MeshBasicMaterial({ color: 0x1d3a2b, toneMapped: false }), 3.9, .1, 1.15, s);
     return { p, s, glass, led, video: null, asked: false };
   });
   const wake = (n) => screens.forEach((s, i) => {
