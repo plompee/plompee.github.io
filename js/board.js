@@ -1,10 +1,10 @@
 // Draws the two boards behind the page and flies the camera over them as you scroll.
 // The first one (diagram.js) shows how the projects work, the second (path.js) how Dima got here.
-import { T, V, ease } from "./parts.js?v=31";
-import { diagram } from "./diagram.js?v=31";
-import { pathBoard } from "./path.js?v=31";
-import { clamp, still } from "./common.js?v=31";
-const BG = 0x070908;
+import { T, V, ease } from "./parts.js?v=32";
+import { diagram } from "./diagram.js?v=32";
+import { pathBoard } from "./path.js?v=32";
+import { clamp, still } from "./common.js?v=32";
+const BG = 0x020303;
 
 export async function startBoard(canvas, { stops, ...rest }) {
   let gl; try { gl = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); } catch { return null; }
@@ -14,7 +14,7 @@ export async function startBoard(canvas, { stops, ...rest }) {
   const stage = (names, build) => {
     let made = null; const list = stops.filter((s) => names(s.dataset.stop));
     return { list, get made() { return made; }, make() {
-      if (made) return made; const scene = new T.Scene(), sun = new T.DirectionalLight(0xfff1d6, 2.1), lamp = new T.PointLight(0xffc979, 90, 26); scene.background = new T.Color(BG); scene.fog = new T.Fog(BG, 26, 74); scene.environment = env; scene.environmentIntensity = .42; scene.add(sun, sun.target, lamp);
+      if (made) return made; const scene = new T.Scene(), sun = new T.DirectionalLight(0xfff1d6, 1.35), lamp = new T.PointLight(0xffc27a, 110, 22); scene.background = new T.Color(BG); scene.fog = new T.Fog(BG, 26, 74); scene.environment = env; scene.environmentIntensity = .24; scene.add(sun, sun.target, lamp);
       made = { scene, sun, lamp, ...build(scene) }; if (Array.isArray(made.views)) made.views = Object.fromEntries(list.map((s, i) => [s.dataset.stop, made.views[i]])); return made;
     } };
   };
@@ -48,8 +48,9 @@ export async function startBoard(canvas, { stops, ...rest }) {
     now.f.lerp(want.f, e); for (const k of ["a", "e", "d"]) now[k] += (want[k] - now[k]) * e; p = first ? at.p : p + (at.p - p) * e; first = false;
     const intro = still ? 0 : Math.exp(-time * 1.6), a = now.a + (still ? 0 : Math.sin(time * .35) * .06) + mx * .2 + intro, up = clamp(now.e + my * .1, .1, 1.45), d = now.d * (1 + intro * .7);
     cam.position.set(now.f.x + Math.sin(a) * Math.cos(up) * d, now.f.y + Math.sin(up) * d, now.f.z + Math.cos(a) * Math.cos(up) * d); cam.lookAt(now.f); scene.fog.near = d + 8; scene.fog.far = d + 52;
-    sun.position.set(now.f.x - 8, now.f.y + 14, now.f.z + 6); sun.target.position.copy(now.f); lamp.position.set(now.f.x + 4 * Math.sin(time * .5), now.f.y + 6, now.f.z + 5);
-    live.tick(time, dt, { ...at, p }); gl.render(scene, cam);
+    sun.position.set(now.f.x - 8, now.f.y + 14, now.f.z + 6); sun.target.position.copy(now.f); live.tick(time, dt, { ...at, p });
+    // The light goes where the work is.
+    if (live.light) lamp.position.lerp(live.light, first ? 1 : Math.min(1, dt * 4)); else lamp.position.set(now.f.x + 4 * Math.sin(time * .5), now.f.y + 6, now.f.z + 5); gl.render(scene, cam);
   };
   stages[0].make(); requestAnimationFrame(frame); // building here lets main.js fall back to a flat page if it fails
   // Build the second board while nobody is waiting for it.

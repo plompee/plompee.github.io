@@ -1,13 +1,13 @@
 // The parts both boards are made of: materials, chips, copper, labels, the processor.
-import * as T from "./vendor/three.js?v=31";
-import { clamp } from "./common.js?v=31";
+import * as T from "./vendor/three.js?v=32";
+import { clamp } from "./common.js?v=32";
 export { T };
 export const ease = (k) => { k = clamp(k); return k * k * (3 - 2 * k); };
 export const V = (x, y, z) => new T.Vector3(x, y, z);
 let seed = 7; export const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, span = (a, b) => a + rnd() * (b - a), any = (l) => l[Math.floor(rnd() * l.length)];
 export const mat = (color, roughness = .5, metalness = 0, more = {}) => new T.MeshStandardMaterial({ color, roughness, metalness, ...more });
 export const glow = (color, more = {}) => new T.MeshBasicMaterial({ color, toneMapped: false, ...more });
-export const M = { black: mat(0x111413, .55), steel: mat(0xc9cccb, .3, 1), gold: mat(0xe0aa4a, .32, 1), dark: mat(0x060807, .8), green: mat(0x10231c, .55), lid: mat(0xb4b8b6, .34, 1) };
+export const M = { black: mat(0x0c0f0e, .5), steel: mat(0xc9cccb, .3, 1), gold: mat(0xe0aa4a, .32, 1), dark: mat(0x060807, .8), green: mat(0x10231c, .55), lid: mat(0xb4b8b6, .34, 1) };
 export const add = (to, geo, m, x = 0, y = 0, z = 0) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); to.add(o); return o; };
 const place = new T.Object3D();
 export const put = (m, i, x, y, z, sx = 1, sy = 1, sz = 1, ry = 0, rz = 0) => { place.position.set(x, y, z); place.scale.set(sx, sy, sz); place.rotation.set(0, ry, rz); place.updateMatrix(); m.setMatrixAt(i, place.matrix); };
@@ -39,9 +39,9 @@ export const copper = (lines, w = .1, y = .012, r = .55) => {
   const m = new T.Mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { lit: { value: 0 }, head: { value: -9 }, reach: { value: -99 }, time: { value: 0 } },
     vertexShader: "attribute vec2 along; varying vec2 a; varying float d; void main(){ a=along; vec4 v=modelViewMatrix*vec4(position,1.); d=-v.z; gl_Position=projectionMatrix*v; }",
     fragmentShader: `uniform float lit, head, reach, time; varying vec2 a; varying float d;
-      void main(){ vec3 c=vec3(.33,.215,.07); c+=vec3(.62,.36,.07)*lit; c+=vec3(1.,.95,.7)*exp(-abs(a.x-head)*7.)*1.7;
+      void main(){ vec3 c=vec3(.2,.128,.04); c+=vec3(.62,.36,.07)*lit; c+=vec3(1.,.95,.7)*exp(-abs(a.x-head)*7.)*1.7;
         float on=smoothstep(reach+.4,reach-.4,a.y); c+=on*(vec3(.6,.36,.08)+vec3(.5,.4,.2)*pow(fract(a.y*.09-time*.55),8.)); c+=vec3(1.,1.,.75)*exp(-abs(a.y-reach)*1.3)*1.6;
-        c=mix(c,vec3(.0275,.035,.031),smoothstep(26.,80.,d)); gl_FragColor=vec4(pow(c,vec3(.8)),1.); }` })); m.frustumCulled = false; m.u = m.material.uniforms; return m;
+        c=mix(c,vec3(.008,.011,.01),smoothstep(26.,80.,d)); gl_FragColor=vec4(pow(c,vec3(.8)),1.); }` })); m.frustumCulled = false; m.u = m.material.uniforms; return m;
 };
 export const bundle = (pts, n, gap) => Array.from({ length: n }, (_, i) => shift(pts, (i - (n - 1) / 2) * gap));
 
@@ -66,14 +66,16 @@ export const processor = (to, small = ["CS + AI  UNIV. OF KENT", "PLACEMENT 2027
   add(c, new T.BoxGeometry(5.4, .22, 5.4), [M.black, M.black, dieMat, M.black, M.black, M.black], 0, .93, 0);
   const lid = new T.Group(); lid.position.y = .94; c.add(lid); add(lid, flat(7.5, 7.5, .54, .85, .12, 14), M.lid, 0, .27, 0);
   const mark = add(lid, new T.PlaneGeometry(6.6, 6.6), new T.MeshBasicMaterial({ transparent: true, depthWrite: false, map: paint(1024, 1024, (q) => { q.fillStyle = "#161918"; q.font = rubik(262); q.fillText("DIMA", 60, 330); q.fillText("LIVAK", 60, 562); q.font = mono(47); small.forEach((t, i) => q.fillText(t, 64, 690 + i * 68)); [..."Dima Livak"].forEach((k, x) => { for (let b = 0; b < 8; b++) if (k.charCodeAt(0) >> (7 - b) & 1) q.fillRect(760 + x * 20, 700 + b * 20, 16, 16); }); }) }), 0, .56, 0); mark.rotation.x = -Math.PI / 2;
-  return { c, lid, die: dieMat };
+  // A lit frame that can walk from block to block.
+  const frame = new T.Group(), edge = glow(0xfff0b8); frame.position.y = 1.06; c.add(frame); for (const [x, z, a, b] of [[0, -.5, 1, .02], [0, .5, 1, .02], [-.5, 0, .02, 1], [.5, 0, .02, 1]]) add(frame, cube, edge, x, 0, z).scale.set(a, .05, b); frame.visible = false;
+  return { c, lid, die: dieMat, blocks, frame };
 };
 /* Bare board with tiny parts, kept away from the areas in `busy` ([x, z, half width, half depth]) */
-export const board = (scene, w, z0, z1, busy, tint = 0x0c100e, n = 700) => {
-  add(scene, flat(w, z1 - z0, .4, 1.4), mat(tint, .62, .15), 0, -.21, (z0 + z1) / 2); const free = (x, z, r = .4) => !busy.some(([a, b, p, q]) => Math.abs(x - a) < p + r && Math.abs(z - b) < q + r), smd = [], ends = [], vias = [], lines = [], W = w / 2 - 1.2;
+export const board = (scene, w, z0, z1, busy, tint = 0x050706, n = 700) => {
+  add(scene, flat(w, z1 - z0, .4, 1.4), mat(tint, .7, .1), 0, -.21, (z0 + z1) / 2); const free = (x, z, r = .4) => !busy.some(([a, b, p, q]) => Math.abs(x - a) < p + r && Math.abs(z - b) < q + r), smd = [], ends = [], vias = [], lines = [], W = w / 2 - 1.2;
   for (let i = 0; i < n * (z1 - z0) / 60; i++) { const x = span(-W, W), z = span(z0 + 1, z1 - 1), t = rnd() < .5; if (!free(x, z)) continue; smd.push([x, .1, z, t ? .2 : .34, .16, t ? .34 : .2]); for (const s of [-1, 1]) ends.push(t ? [x, .1, z + s * .2, .21, .17, .1] : [x + s * .2, .1, z, .1, .17, .21]); }
   for (let i = 0; i < n * (z1 - z0) / 110; i++) { const x = span(-W, W), z = span(z0 + 2, z1 - 2), s = any([-1, 1]), a = span(2, 6), b = span(.6, 2), l = rnd() < .6 ? [[x, z], [x, z - a], [x + s * b, z - a - b], [x + s * b, z - a - b - 2]] : [[x, z], [x + a, z], [x + a + b, z + s * b], [x + a + b + 2, z + s * b]]; if (l.some(([p, q]) => Math.abs(p) > W || q < z0 + 1 || q > z1 - 1)) continue; const mids = l.flatMap((p, k) => k ? [0, .25, .5, .75, 1].map((t) => [l[k - 1][0] + (p[0] - l[k - 1][0]) * t, l[k - 1][1] + (p[1] - l[k - 1][1]) * t]) : []); if (!mids.every(([p, q]) => free(p, q, .3))) continue; lines.push(...bundle(l, 3, .2)); vias.push(...[l[0], l[3]].flatMap((p) => [[p[0], .02, p[1]]])); }
-  scene.add(many(cube, mat(0x2b2521), smd), many(cube, M.steel, ends), many(new T.CylinderGeometry(.13, .13, .03, 12), M.gold, vias)); const c = copper(lines, .07); c.u.lit.value = -.28; scene.add(c);
+  scene.add(many(cube, mat(0x2b2521), smd), many(cube, M.steel, ends), many(new T.CylinderGeometry(.13, .13, .03, 12), M.gold, vias)); const c = copper(lines, .07); c.u.lit.value = -.14; scene.add(c);
 };
 /* A screen that shows a project's picture, and its video once that plays */
 const loader = new T.TextureLoader(), pics = {};

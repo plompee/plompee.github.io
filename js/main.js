@@ -1,11 +1,11 @@
-import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=31";
-import { maze, learner, sorter, source, run as runLive } from "./live.js?v=31";
-import { startBoard } from "./board.js?v=31";
-import { still, el, clamp } from "./common.js?v=31";
-import { openWindow } from "./windows.js?v=31";
-import { ask, highlight } from "./ask.js?v=31";
-import { matchAdvert, summary } from "./match.js?v=31";
-import { setupJack } from "./jack.js?v=31";
+import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=32";
+import { maze, learner, sorter, source, run as runLive } from "./live.js?v=32";
+import { startBoard } from "./board.js?v=32";
+import { still, el, clamp } from "./common.js?v=32";
+import { openWindow } from "./windows.js?v=32";
+import { ask, highlight } from "./ask.js?v=32";
+import { matchAdvert, summary } from "./match.js?v=32";
+import { setupJack } from "./jack.js?v=32";
 
 const $ = (id) => document.getElementById(id);
 const all = (s, r = document) => [...r.querySelectorAll(s)];
@@ -112,6 +112,11 @@ const watch = new IntersectionObserver((list) => { for (const { target: v, isInt
 all("video[data-src]").forEach((v) => watch.observe(v));
 const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -6%" });
 if (!still) { root.classList.add("anim"); all(".rise").forEach((h) => seen.observe(h)); }
+
+/* ---------- The current between the boards ---------- */
+const solid = document.querySelector(".solid"), secs = all(".sec", solid), wire = solid.querySelector(".wire i");
+let queued = false; const run = () => { queued = false; const top = solid.getBoundingClientRect().top, head = innerHeight * .62; if (top > innerHeight) return; wire.style.setProperty("--run", clamp((head - top) / solid.offsetHeight)); secs.forEach((s) => s.classList.toggle("powered", s.getBoundingClientRect().top + 90 < head)); };
+addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true }); run();
 
 /* ---------- The board ---------- */
 let board = null;

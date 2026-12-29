@@ -2,7 +2,7 @@
 // To add a project: copy one entry in `projects`, change the text, and put the
 // picture (800x500) and optional video in assets/video/. The page, the ⌘K search,
 // "Ask" and the job match all read from this file.
-// Projects appear on the board in this order. `run` lists the parts of the board a project uses, step by step (ids in js/diagram.js). `demo` is a page on this site that opens in a window. `links` go to other places.
+// Projects appear on the board in this order. `run` lists the parts of the board a project uses, step by step: [part id from js/diagram.js, what happens, the data that leaves it]. A "!" marks data that is held back. The data is an example. `demo` is a page on this site that opens in a window. `links` go to other places.
 
 export const EMAIL = "dimalivakd@gmail.com";
 
@@ -16,7 +16,7 @@ export const projects = [
       "It hasn't taken a real customer call yet. I'm looking for the first tradespeople to try it.",
     ],
     tech: ["JavaScript", "Node.js", "SQLite", "Vapi", "REST APIs"],
-    run: [["voice", "A missed call is forwarded"], ["rules", "Code finds a free time"], ["store", "The job is saved"], ["person", "A person confirms the visit"]],
+    run: [["voice", "A missed call is forwarded", "Leaking tap"], ["rules", "Code finds a free time", "Tue 10:00 free"], ["store", "The job is saved", "Job saved"], ["person", "A person confirms the visit", "Confirmed"]],
     media: "plomp-agent", caption: "Early version, made-up call",
     demo: "plomp-agent/index.html", demoLabel: "See the preview",
     how: [
@@ -37,7 +37,7 @@ export const projects = [
       "Speaks English, Ukrainian and Polish.",
     ],
     tech: ["JavaScript", "Node.js", "Claude API", "Vapi", "Tool calling"],
-    run: [["voice", "The caller speaks"], ["claude", "Claude picks a tool"], ["rules", "Code checks the rules"], ["claude", "Claude hears the result"], ["store", "The booking is saved"]],
+    run: [["voice", "The caller speaks", "Move to Friday?"], ["claude", "Claude picks a tool", "Check diary"], ["rules", "Code checks the rules", "Friday is free"], ["claude", "Claude hears the result", "Book it"], ["store", "The booking is saved", "Booked"]],
     media: "receptionist", caption: "Demo recording", call: true,
     how: [
       ["The caller speaks", "Speech becomes text, together with today's date and a two-week calendar, so \"next Tuesday\" means the right day.", "src/receptionist.js"],
@@ -56,7 +56,7 @@ export const projects = [
       "Falls back to simulated output when a live call fails.",
     ],
     tech: ["React", "Three.js", "Node.js", "Multi-agent"],
-    run: [["person", "You set a goal"], ["claude", "Claude plans and briefs"], ["models", "ChatGPT, Gemini and DeepSeek work"], ["claude", "Claude reviews and combines"]],
+    run: [["person", "You set a goal", "One goal"], ["claude", "Claude plans and briefs", "Three briefs"], ["models", "ChatGPT, Gemini and DeepSeek work", "Three reports"], ["claude", "Claude reviews and combines", "One result"]],
     media: "london-ops", still: true, caption: "Screenshot of the app",
     how: [
       ["You set a goal", "Describe what you want built.", ""],
@@ -76,7 +76,7 @@ export const projects = [
       "Reproduces known research on induction heads.",
     ],
     tech: ["Python", "PyTorch", "JavaScript"],
-    run: [["models", "A tiny model, trained in PyTorch"], ["web", "It runs in your browser"], ["person", "You switch its parts off"]],
+    run: [["models", "A tiny model, trained in PyTorch", "Trained weights"], ["web", "It runs in your browser", "Live model"], ["person", "You switch its parts off", "Head switched off"]],
     media: "glassbox", still: true, caption: "Screenshot of the live demo",
     demo: "projects/glassbox/index.html",
     links: [{ label: "Source code", href: "https://github.com/plompee/glassbox-transformer" }],
@@ -90,7 +90,7 @@ export const projects = [
       "The search runs live. The word vectors were computed beforehand with an open embedding model.",
     ],
     tech: ["TypeScript", "HNSW", "Embeddings"],
-    run: [["models", "A model turns words into vectors"], ["search", "It hops between neighbours"], ["web", "You watch it on a map"]],
+    run: [["models", "A model turns words into vectors", "Word vectors"], ["search", "It hops between neighbours", "3% compared"], ["web", "You watch it on a map", "Closest words"]],
     media: "smallworld", still: true, caption: "Screenshot of the live demo",
     demo: "projects/smallworld/index.html",
     links: [{ label: "Source code", href: "https://github.com/plompee/smallworld" }],
@@ -104,7 +104,7 @@ export const projects = [
       "18 tests. The demo replays recorded runs, and its office, people and money are invented.",
     ],
     tech: ["Python", "llama.cpp", "JavaScript", "Prompt injection"],
-    run: [["mail", "An email hides an order"], ["models", "The AI reads it, and may obey"], ["rules", "A check in code stops it"], ["person", "A person approves what was held"]],
+    run: [["mail", "An email hides an order", "Hidden order"], ["models", "The AI reads it, and may obey", "Pay a stranger"], ["rules", "A check in code stops it", "!On hold"], ["person", "What was held waits for a person", "A person decides"]],
     media: "hijack", still: true, caption: "Screenshot of the replay",
     demo: "projects/hijack/index.html", demoLabel: "Watch it",
     links: [{ label: "Source code", href: "https://github.com/plompee/hijack-bench" }],
@@ -117,7 +117,7 @@ export const projects = [
       "When nothing matches, the app says so without calling the model.",
     ],
     tech: ["Python", "FastAPI", "SQLite", "RAG", "BM25"],
-    run: [["files", "Files are cut into passages"], ["search", "Search picks the best eight"], ["claude", "Claude answers and cites"], ["files", "Every claim links to its page"]],
+    run: [["files", "Files are cut into passages", "Passages"], ["search", "Search picks the best eight", "Best 8"], ["claude", "Claude answers and cites", "Answer [1]"], ["files", "Every claim links to its page", "Page found"]],
     media: "handbook", caption: "Demo recording, the search is real",
     how: [
       ["Read the files", "PDFs are read page by page and Markdown is split by heading, then packed into passages of about 900 characters.", "app/ingest.py"],
@@ -135,7 +135,7 @@ export const projects = [
       "Each email is treated as untrusted data, to resist prompt injection.",
     ],
     tech: ["Python", "FastAPI", "SQLite", "Pydantic"],
-    run: [["mail", "An email arrives"], ["rules", "It is treated as untrusted"], ["claude", "Claude drafts a reply"], ["person", "A person approves it"]],
+    run: [["mail", "An email arrives", "New email"], ["rules", "It is treated as untrusted", "Just data"], ["claude", "Claude drafts a reply", "Draft reply"], ["person", "A person approves it", "Approved"]],
     media: "inbox", caption: "Demo recording, AI answers scripted",
     how: [
       ["An email arrives", "Paste it or upload an .eml file. HTML is turned into plain text.", "app/emails.py"],
@@ -154,7 +154,7 @@ export const projects = [
       "Backed by more than 120 automated tests.",
     ],
     tech: ["Python", "FastAPI", "Gmail API", "LLM fallback", "pytest"],
-    run: [["web", "It scans six job boards"], ["models", "AI ranks jobs against a CV"], ["models", "AI drafts a letter"], ["mail", "Gmail sends, with a daily limit"]],
+    run: [["web", "It scans six job boards", "Job adverts"], ["models", "AI ranks jobs against a CV", "Ranked list"], ["models", "AI drafts a letter", "Letter"], ["mail", "Gmail sends, with a daily limit", "Sent"]],
     media: "jobscout", caption: "Real recording with live AI answers",
     how: [
       ["Scan", "Collects roles from six job boards and removes duplicates.", ""],

@@ -1,7 +1,7 @@
 // Lets the installed app open offline. The network always comes first, so a new
 // version of the site is never hidden by an old copy.
-const CACHE = "dima-v31";
-const SHELL = ["/", "/site.css?v=31", "/js/main.js?v=31", "/js/content.js?v=31", "/js/common.js?v=31", "/js/live.js?v=31", "/js/board.js?v=31", "/js/parts.js?v=31", "/js/diagram.js?v=31", "/js/path.js?v=31", "/js/vendor/three.js?v=31", "/js/windows.js?v=31", "/js/ask.js?v=31", "/js/match.js?v=31", "/js/jack.js?v=31", "/assets/fonts/rubik.woff2", "/assets/fonts/rubik-cyr.woff2", "/assets/fonts/rubik-ext.woff2", "/assets/fonts/jetbrains.woff2", "/assets/fonts/jetbrains-cyr.woff2", "/assets/fonts/jetbrains-ext.woff2", "/Dima_Livak_CV.pdf"];
+const CACHE = "dima-v32";
+const SHELL = ["/", "/site.css?v=32", "/js/main.js?v=32", "/js/content.js?v=32", "/js/common.js?v=32", "/js/live.js?v=32", "/js/board.js?v=32", "/js/parts.js?v=32", "/js/diagram.js?v=32", "/js/packets.js?v=32", "/js/path.js?v=32", "/js/vendor/three.js?v=32", "/js/windows.js?v=32", "/js/ask.js?v=32", "/js/match.js?v=32", "/js/jack.js?v=32", "/assets/fonts/rubik.woff2", "/assets/fonts/rubik-cyr.woff2", "/assets/fonts/rubik-ext.woff2", "/assets/fonts/jetbrains.woff2", "/assets/fonts/jetbrains-cyr.woff2", "/assets/fonts/jetbrains-ext.woff2", "/Dima_Livak_CV.pdf"];
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith("dima-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
