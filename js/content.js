@@ -2,13 +2,13 @@
 // To add a project: copy one entry in `projects`, change the text, and put the
 // picture (800x500) and optional video in assets/video/. The page, the ⌘K search,
 // "Ask" and the job match all read from this file.
-// `color` fills the card. `demo` is a page on this site that opens in a window. `links` go to other places.
+// The first three projects are shown large. `demo` is a page on this site that opens in a window. `links` go to other places.
 
 export const EMAIL = "dimalivakd@gmail.com";
 
 export const projects = [
   {
-    id: "plomp-agent", color: "#dcff3c", name: "Plomp Agent", kind: "Phone agent for tradespeople",
+    id: "plomp-agent", name: "Plomp Agent", kind: "Phone agent for tradespeople",
     summary: "An AI agent that answers the phone when a tradesperson can't. It asks questions, pencils in a visit and sends a summary. Early version, no customers yet.",
     points: [
       "I came up with the idea and built it with the help of AI coding tools: the website, the tradesperson's app, the admin panel and the server.",
@@ -28,7 +28,7 @@ export const projects = [
     links: [{ label: "Full-screen preview", href: "plomp-agent/" }],
   },
   {
-    id: "receptionist", color: "#1f4fe0", name: "AI Receptionist", nick: "Jack", kind: "Voice AI", featured: true,
+    id: "receptionist", name: "AI Receptionist", nick: "Jack", kind: "Voice AI", featured: true,
     summary: "A receptionist you can actually call. He checks the diary, books, moves and cancels appointments, and takes messages.",
     points: [
       "Opening hours, appointment lengths and notice periods are enforced in code, so callers cannot talk the AI out of them.",
@@ -47,7 +47,7 @@ export const projects = [
     links: [{ label: "Full-screen demo", href: "jack/" }, { label: "Source code", href: "https://github.com/plompee/ai-receptionist" }],
   },
   {
-    id: "london-ops", color: "#b4481a", name: "London Ops", kind: "Multi-agent AI",
+    id: "london-ops", name: "London Ops", kind: "Multi-agent AI",
     summary: "Claude plans a goal, briefs ChatGPT, Gemini and DeepSeek, reviews their reports, asks for revisions and combines them into one result. You watch it happen in a 3D miniature London.",
     points: [
       "Streaming connections to four AI providers and local model servers, with retries, cancellation and cost estimates.",
@@ -65,7 +65,7 @@ export const projects = [
     links: [{ label: "Ask me for a demo", href: "#contact" }],
   },
   {
-    id: "glassbox", color: "#dfe7ea", name: "Glassbox Transformer", kind: "Inside a language model",
+    id: "glassbox", name: "Glassbox Transformer", kind: "Inside a language model",
     summary: "A tiny trained transformer you can take apart. See where attention looks, switch heads off and drag back through training.",
     points: [
       "Trained in PyTorch on random letters. With two layers it continues 96% of repeats, with one layer 21% (mean of 5 runs each).",
@@ -78,7 +78,7 @@ export const projects = [
     links: [],
   },
   {
-    id: "smallworld", color: "#0f4a3f", name: "Smallworld", kind: "Vector search",
+    id: "smallworld", name: "Smallworld", kind: "Vector search",
     summary: "Vector search written from scratch, with a map of words where you watch it find its way.",
     points: [
       "Finds 98.7% of the true nearest neighbours while comparing 3% of 19,500 vectors, about 10 times faster than checking them all.",
@@ -91,7 +91,7 @@ export const projects = [
     links: [],
   },
   {
-    id: "hijack", color: "#a3192f", name: "Hijack Bench", kind: "AI security",
+    id: "hijack", name: "Hijack Bench", kind: "AI security",
     summary: "Can an order hidden in an email take over an AI agent, and what stops it? A benchmark of 528 recorded runs with two real local models.",
     points: [
       "With no defence, 50% and 67% of 60 hand-written attacks worked. A warning in the prompt changed almost nothing: 53% and 68%.",
@@ -104,7 +104,7 @@ export const projects = [
     links: [],
   },
   {
-    id: "handbook", color: "#24308f", name: "Ask the Handbook", kind: "Document search",
+    id: "handbook", name: "Ask the Handbook", kind: "Document search",
     summary: "Question answering over PDF, Markdown and text files. Every claim links to the exact passage it came from.",
     points: [
       "The BM25 ranking and stemming are written by hand.",
@@ -121,7 +121,7 @@ export const projects = [
     links: [{ label: "Source code", href: "https://github.com/plompee/ask-the-handbook" }, { label: "Run it yourself", href: "https://github.com/plompee/ask-the-handbook#run-it" }],
   },
   {
-    id: "inbox", color: "#0b6687", name: "AI Inbox Assistant", kind: "Email automation",
+    id: "inbox", name: "AI Inbox Assistant", kind: "Email automation",
     summary: "Sorts business email, extracts the key details and drafts replies for a person to approve.",
     points: [
       "Model output is validated against Pydantic schemas.",
@@ -139,7 +139,7 @@ export const projects = [
     links: [{ label: "Source code", href: "https://github.com/plompee/ai-inbox" }, { label: "Run it yourself", href: "https://github.com/plompee/ai-inbox#run-it" }],
   },
   {
-    id: "jobscout", color: "#e9b52b", name: "JobScout AI", kind: "Autonomous agent",
+    id: "jobscout", name: "JobScout AI", kind: "Autonomous agent",
     summary: "A job-search agent that scans six job boards, ranks roles against a CV and drafts tailored letters.",
     points: [
       "Fallback between AI providers, daily sending limits and duplicate checks.",
@@ -159,11 +159,11 @@ export const projects = [
 
 // Small builds that open in a window on the page.
 export const demos = [
-  { id: "triage", color: "#1f4fe0", name: "AI call triage", text: "Pick a caller and watch the call get transcribed, scored and routed.", href: "projects/call-triage.html", media: "triage" },
-  { id: "neural", color: "#0f4a3f", name: "Neural net playground", text: "A small network learning live, with no machine learning libraries.", href: "projects/neural-net.html", media: "neuralnet", code: "https://github.com/plompee/neural-net-playground" },
-  { id: "paths", color: "#ffca33", name: "Pathfinding race", text: "BFS, Dijkstra, A* and greedy search race across one map.", href: "projects/pathfinding.html", media: "pathfinding" },
-  { id: "birds", color: "#b4481a", name: "Murmuration", text: "Thousands of starlings following three simple rules.", href: "projects/murmuration.html", media: "murmuration" },
-  { id: "estate", color: "#e9edf5", name: "Estate agency site", text: "Search, filters and listings on a snapshot of real API data.", href: "projects/estate-agency/index.html", media: "estate" },
+  { id: "triage", name: "AI call triage", text: "Pick a caller and watch the call get transcribed, scored and routed.", href: "projects/call-triage.html", media: "triage" },
+  { id: "neural", name: "Neural net playground", text: "A small network learning live, with no machine learning libraries.", href: "projects/neural-net.html", media: "neuralnet", code: "https://github.com/plompee/neural-net-playground" },
+  { id: "paths", name: "Pathfinding race", text: "BFS, Dijkstra, A* and greedy search race across one map.", href: "projects/pathfinding.html", media: "pathfinding" },
+  { id: "birds", name: "Murmuration", text: "Thousands of starlings following three simple rules.", href: "projects/murmuration.html", media: "murmuration" },
+  { id: "estate", name: "Estate agency site", text: "Search, filters and listings on a snapshot of real API data.", href: "projects/estate-agency/index.html", media: "estate" },
 ];
 
 export const history = [

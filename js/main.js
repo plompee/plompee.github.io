@@ -1,10 +1,9 @@
-import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=23";
-import { startParticles } from "./particles.js?v=23";
-import { openWindow } from "./windows.js?v=23";
-import { ask, highlight } from "./ask.js?v=23";
-import { matchAdvert, summary } from "./match.js?v=23";
-import { startPile } from "./pile.js?v=23";
-import { setupJack } from "./jack.js?v=23";
+import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=24";
+import { startSilk } from "./silk.js?v=24";
+import { openWindow } from "./windows.js?v=24";
+import { ask, highlight } from "./ask.js?v=24";
+import { matchAdvert, summary } from "./match.js?v=24";
+import { setupJack } from "./jack.js?v=24";
 
 const $ = (id) => document.getElementById(id);
 const all = (s, r = document) => [...r.querySelectorAll(s)];
@@ -77,7 +76,6 @@ for (const p of projects) if (p.demo) apps[p.id] = () => openWindow({ id: p.id, 
 document.addEventListener("click", (e) => { const o = e.target.closest("[data-open]"); if (o) apps[o.dataset.open]?.(); });
 
 /* ---------- Content ---------- */
-const isLight = (hex) => { const [r, g, b] = [1, 3, 5].map((n) => parseInt(hex.slice(n, n + 2), 16)); return r * .3 + g * .59 + b * .11 > 150; };
 projects.forEach((p, i) => {
   const pic = picture(p);
   pic.append(el("span", { textContent: p.caption }));
@@ -87,28 +85,22 @@ projects.forEach((p, i) => {
   acts.append(el("button", { type: "button", className: acts.children.length ? "btn" : "btn main", textContent: "Look inside", onclick: () => details(p) }));
   const code = p.links.find((l) => l.label === "Source code");
   if (code && !p.call) acts.append(el("a", { className: "btn", href: code.href, textContent: "Code", ...outside(code.href) }));
-  const card = el("article", { className: "proj" + (isLight(p.color) ? " light" : ""), id: p.id },
+  const card = el("article", { className: "proj " + (i < 3 ? "spread" : "row rise"), id: p.id },
     el("div", { className: "txt" }, el("p", { className: "kind", textContent: p.kind }), el("h3", { textContent: p.name }), el("p", { className: "sum", textContent: p.summary }), el("p", { className: "tech", textContent: p.tech.join(", ") }), acts), pic);
-  card.style.setProperty("--c", p.color); card.style.setProperty("--i", i);
   $("project-list").append(card);
 });
 for (const d of demos) {
-  const b = el("button", { type: "button", className: "demo" + (isLight(d.color) ? " light" : "") }, picture(d), el("b", { textContent: d.name }), el("small", { textContent: d.text }));
-  b.dataset.open = d.id; b.style.setProperty("--c", d.color);
+  const b = el("button", { type: "button", className: "demo" }, picture(d), el("b", { textContent: d.name }), el("small", { textContent: d.text }));
+  b.dataset.open = d.id;
   $("demo-list").append(b);
 }
-const shades = ["#0f4a3f", "#a3192f", "#1f4fe0", "#ffca33", "#24308f", "#b4481a", "#e9edf5"];
-// Oldest first: the path moves towards today.
-[...history].reverse().forEach((h, i) => {
-  const li = el("li", { className: isLight(shades[i]) ? "light" : "" }, el("div", {}, el("time", { textContent: h.when }), el("h3", { textContent: h.what }), el("p", { textContent: h.where }), el("p", { textContent: h.text })));
-  li.style.setProperty("--c", shades[i]); li.dataset.year = h.when.slice(3, 7); $("history-list").append(li);
-});
-const next = el("li", { className: "light next" }, el("div", {}, el("time", { textContent: "2027 to 2028" }), el("h3", { textContent: "Your team?" }), el("p", { textContent: "I'm looking for a 12-month placement in AI or software." }), el("a", { className: "btn main", href: "#contact", textContent: "Say hello" })));
-next.style.setProperty("--c", "#dcff3c"); next.dataset.year = "2027"; $("history-list").append(next);
+for (const h of history) {
+  const li = el("li", {}, el("div", {}, el("time", { textContent: h.when }), el("h3", { textContent: h.what }), el("p", { textContent: h.where }), el("p", { textContent: h.text })));
+  li.dataset.year = h.when.slice(3, 7); $("history-list").append(li);
+}
 const showSkill = (s, b) => { all("button", $("skill-list")).forEach((x) => x.setAttribute("aria-pressed", x === b)); $("skill-proof").textContent = s.proof; };
-for (const s of skills) { const b = el("button", { type: "button", textContent: s.name, onclick: () => showSkill(s, b) }); b.dataset.g = s.group; $("skill-list").append(b); }
+for (const s of skills) { const b = el("button", { type: "button", textContent: s.name, onclick: () => showSkill(s, b) }); $("skill-list").append(b, " "); }
 showSkill(skills[0], $("skill-list").firstChild);
-if (!still) document.fonts.ready.then(() => startPile($("skill-list"), all("button", $("skill-list"))));
 setupJack($("talk-jack"), $("talk-jack-status"));
 
 const watch = new IntersectionObserver((list) => { for (const { target: v, isIntersecting } of list) {
@@ -140,63 +132,52 @@ $("lit").replaceChildren(...$("lit").textContent.split(" ").flatMap((w) => [el("
 const litWords = all("span", $("lit"));
 
 /* ---------- Scroll motion ---------- */
-for (const h of all("[data-split]")) h.replaceChildren(...h.textContent.split(" ").flatMap((w, i) => { const inner = el("i", { textContent: w }); inner.style.setProperty("--d", i); return [el("span", { className: "w" }, inner), " "]; }));
+let count = 0;
+const split = (node) => [...node.childNodes].flatMap((c) => {
+  if (c.nodeType !== 3) { c.replaceChildren(...split(c)); return [c]; }
+  return c.textContent.split(/(\s+)/).filter(Boolean).map((w) => { if (!w.trim()) return " "; const inner = el("i", { textContent: w }); inner.style.setProperty("--d", count++); return el("span", { className: "w" }, inner); });
+});
+for (const h of all("[data-split]")) { count = 0; h.replaceChildren(...split(h)); }
 const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -12%" });
-if (!still) { root.classList.add("anim"); all("[data-split]").forEach((h) => seen.observe(h)); }
+if (!still) { root.classList.add("anim"); all("[data-split], .rise").forEach((h) => seen.observe(h)); }
 
-const scenes = all(".scene"), cards = all(".proj"), hist = $("history-list"), items = all("li", hist), path = $("path"), bar = document.querySelector(".bar");
-let lastY = scrollY, queued = false, travel = 0, lefts = [];
-const layPath = () => {
-  if (still) return;
-  travel = Math.max(0, hist.scrollWidth - root.clientWidth); lefts = items.map((li) => li.offsetLeft);
-  path.style.height = `calc(100svh + ${travel}px)`;
-};
-layPath();
+const scenes = all(".scene"), pics = all(".spread .pic"), years = all("li", $("history-list")), bar = document.querySelector(".bar"), after = document.querySelector(".after"), end = $("contact");
+let lastY = scrollY, queued = false;
 const onScroll = () => {
   queued = false;
   const y = scrollY, vh = innerHeight;
-  root.style.setProperty("--read", y / Math.max(1, root.scrollHeight - vh));
   if (Math.abs(y - lastY) > 6) { bar.classList.toggle("up", y > lastY && y > 200); lastY = y; }
   if (still) return;
-  // Scrolling down carries the path sideways.
-  const run = clamp(-path.getBoundingClientRect().top / Math.max(1, path.offsetHeight - vh)), wide = root.clientWidth;
-  hist.style.transform = `translate3d(${(-run * travel).toFixed(1)}px,0,0)`;
-  items.forEach((li, i) => li.style.setProperty("--p", clamp((lefts[i] - run * travel) / wide, -1, 1.2).toFixed(3)));
+  if (y < vh) { $("name").style.transform = `translate3d(0,${(y * .28).toFixed(1)}px,0) scale(${(1 + y / vh * .22).toFixed(4)})`; $("name").style.opacity = clamp(1.15 - y / vh * 1.3); }
   const lit = $("lit").getBoundingClientRect(), glow = clamp((vh * .85 - lit.top) / (lit.height + vh * .3)) * litWords.length;
   litWords.forEach((w, i) => w.classList.toggle("on", i < glow));
-  // Words fade in once the shape has formed, and leave before the next one starts.
-  for (const s of scenes) {
+  scenes.forEach((s, i) => {
     const r = s.getBoundingClientRect();
-    if (r.bottom < -vh || r.top > vh * 1.5) continue;
-    const enter = clamp((vh * .42 - r.top) / (vh * .3)), leave = clamp((r.bottom - vh * .80) / (vh * .24));
-    s.firstElementChild.style.setProperty("--show", Math.min(enter, leave).toFixed(3));
-    s.firstElementChild.style.setProperty("--shift", ((1 - enter) * 70 - (1 - leave) * 70).toFixed(1) + "px");
-    s.firstElementChild.style.pointerEvents = Math.min(enter, leave) < .3 ? "none" : "";
-  }
-  // A covered card shrinks a little as the next one slides over it.
-  const tops = cards.map((c) => c.getBoundingClientRect().top);
-  cards.forEach((c, i) => {
-    const next = tops[i + 1]; if (next === undefined) return;
-    const k = clamp(1 - (next - tops[i]) / c.offsetHeight);
-    c.style.setProperty("--s", (1 - k * .07).toFixed(4));
+    if (r.bottom < -vh || r.top > vh * 1.5) return;
+    const enter = clamp((vh * .75 - r.top) / (vh * .5)), leave = clamp((r.bottom - vh * .55) / (vh * .35)), box = s.firstElementChild;
+    box.style.setProperty("--show", Math.min(enter, leave).toFixed(3));
+    box.style.setProperty("--shift", ((1 - enter) * (i % 2 ? 1 : -1) * 16).toFixed(2) + "vw");
   });
+  for (const p of pics) { const r = p.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) p.style.setProperty("--y", (((r.top + r.height / 2) / vh - .5) * -9).toFixed(2) + "%"); }
+  for (const li of years) { const r = li.getBoundingClientRect(); if (r.bottom > -50 && r.top < vh + 50) li.style.setProperty("--heat", clamp(1.25 - Math.abs((r.top + r.height / 2) / vh - .5) * 2.6).toFixed(3)); }
 };
 const queue = () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } };
-addEventListener("scroll", queue, { passive: true }); addEventListener("resize", () => { layPath(); queue(); }); document.fonts.ready.then(() => { layPath(); queue(); }); onScroll();
+addEventListener("scroll", queue, { passive: true }); addEventListener("resize", queue); onScroll();
 
 if (matchMedia("(hover: hover) and (pointer: fine)").matches && !still) {
-  for (const c of cards) {
-    const pic = c.querySelector(".pic");
-    c.addEventListener("pointermove", (e) => { const r = c.getBoundingClientRect(); pic.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 12 + "deg"); pic.style.setProperty("--rx", (.5 - (e.clientY - r.top) / r.height) * 9 + "deg"); });
-    c.addEventListener("pointerleave", () => { pic.style.setProperty("--rx", "0deg"); pic.style.setProperty("--ry", "0deg"); });
-  }
   const reel = $("demo-list"); let from = null, moved = false;
   reel.addEventListener("pointerdown", (e) => { if (e.button === 0) { from = [e.clientX, reel.scrollLeft]; moved = false; } });
   addEventListener("pointermove", (e) => { if (!from) return; const d = e.clientX - from[0]; if (Math.abs(d) > 6) { moved = true; reel.classList.add("drag"); } if (moved) reel.scrollLeft = from[1] - d; });
   addEventListener("pointerup", () => { if (from) { from = null; setTimeout(() => reel.classList.remove("drag")); } });
   reel.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 }
-startParticles($("scene"), all("[data-stage]")).then((s) => { if (!s) $("scene").remove(); root.classList.toggle("flat", !s); }).catch((e) => { console.warn("Particle scene is off:", e); $("scene").remove(); root.classList.add("flat"); });
+// Bright on the cover and at the end, dimmer behind the story, off under the dark sections.
+const light = () => {
+  const vh = innerHeight, a = after.getBoundingClientRect().top, e = end.getBoundingClientRect().top;
+  if (e < vh * 1.6) return clamp((vh * 1.5 - e) / vh);
+  return a < 0 ? 0 : Math.min(1 - clamp(scrollY / vh) * .55, clamp(a / vh + .1));
+};
+if (!startSilk($("silk"), light)) root.classList.add("flat");
 
 const spy = new IntersectionObserver((list) => list.forEach((e) => document.querySelector(`.bar nav a[href="#${e.target.id}"]`)?.classList.toggle("on", e.isIntersecting)), { rootMargin: "-45% 0px -50%" });
 ["story", "about", "projects", "path", "contact"].forEach((id) => spy.observe($(id)));
