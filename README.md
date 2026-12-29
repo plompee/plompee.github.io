@@ -2,9 +2,9 @@
 
 The site behind [plompee.github.io](https://plompee.github.io/). Plain HTML, CSS and JavaScript, with no frameworks and no build step.
 
-The page is a motherboard. A processor with my name on it opens as you scroll, and the camera flies along the copper to a small screen for every project.
+The page is two motherboards. On the first, ten parts are wired together through a processor with my name on it, and every project lights up the parts it uses, step by step. The second is my path: scrolling carries the current from Ukraine to a socket that is still empty.
 
-- **The board**: `js/board.js`, built in code with Three.js (a trimmed copy in `js/vendor/three.js`, MIT licence next to it). Copper routes, chips and labels are generated, so there are no 3D model files. Tap the board to send a signal through it. It stops drawing when it is out of sight and lowers its resolution if a phone can't keep up. Without WebGL the page still works.
+- **The boards**: built in code with Three.js (a trimmed copy in `js/vendor/three.js`, MIT licence next to it), so there are no 3D model files. `js/board.js` moves the camera, `js/diagram.js` is the project board, `js/path.js` is the path and `js/parts.js` holds the chips, copper and screens both use. Tap a chip to see which projects use it. Drawing stops when a board is out of sight, and the resolution drops if a phone can't keep up. Without WebGL the page still works.
 - **Terminal**: commands and questions, in `js/main.js`. `help` lists them.
 - **Running code**: `js/live.js` has a quicksort that marks its own source as it runs, an A* search on a map you can edit, and a small network learning from scratch.
 - **Type**: Rubik for text and JetBrains Mono for code, served from `assets/fonts/`. The palette is at the top of `site.css`. With reduced motion turned on, everything holds still.
@@ -17,15 +17,16 @@ The page is a motherboard. A processor with my name on it opens as you scroll, a
 
 1. Copy one entry in the `projects` list in `js/content.js` and change the text.
 2. Put an 800x500 picture at `assets/video/<media>.webp`, and optionally a video at `assets/video/<media>.mp4`. With a picture only, set `still: true`.
-3. If it runs in the browser, put it in `projects/<name>/` and set `demo` to its page. It then opens in a window.
+3. In `run`, list the parts of the board it uses, in order. The part names are in `js/diagram.js`.
+4. If it runs in the browser, put it in `projects/<name>/` and set `demo` to its page. It then opens in a window.
 
 The page, the search, "Ask" and the job match read from that file.
 
-After changing any CSS or JavaScript, replace `v=29` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v29` in `sw.js`, so browsers never mix old and new files.
+After changing any CSS or JavaScript, replace `v=30` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v30` in `sw.js`, so browsers never mix old and new files.
 
 ## Go back to a previous design
 
-Older designs from December 2026 are kept as branches: `living` (a wall of running projects), `silk-purple` and `silk` (moving silk), `particles` (coloured dots), `wheat` (wheat field and desktop) and `classic` (dark and lime). To restore one: `git checkout wheat -- . && git commit -m "Restore the wheat design"`.
+Older designs from December 2026 are kept as branches: `motherboard` (the first board, a screen per project), `living` (a wall of running projects), `silk-purple` and `silk` (moving silk), `particles` (coloured dots), `wheat` (wheat field and desktop) and `classic` (dark and lime). To restore one: `git checkout wheat -- . && git commit -m "Restore the wheat design"`.
 
 ## Live demos
 

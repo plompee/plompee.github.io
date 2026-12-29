@@ -2,7 +2,7 @@
 // To add a project: copy one entry in `projects`, change the text, and put the
 // picture (800x500) and optional video in assets/video/. The page, the ⌘K search,
 // "Ask" and the job match all read from this file.
-// Projects appear on the board in this order. `demo` is a page on this site that opens in a window. `links` go to other places.
+// Projects appear on the board in this order. `run` lists the parts of the board a project uses, step by step (ids in js/diagram.js). `demo` is a page on this site that opens in a window. `links` go to other places.
 
 export const EMAIL = "dimalivakd@gmail.com";
 
@@ -16,6 +16,7 @@ export const projects = [
       "It hasn't taken a real customer call yet. I'm looking for the first tradespeople to try it.",
     ],
     tech: ["JavaScript", "Node.js", "SQLite", "Vapi", "REST APIs"],
+    run: [["voice", "A missed call is forwarded"], ["rules", "Code finds a free time"], ["store", "The job is saved"], ["person", "A person confirms the visit"]],
     media: "plomp-agent", caption: "Early version, made-up call",
     demo: "plomp-agent/index.html", demoLabel: "See the preview",
     how: [
@@ -36,6 +37,7 @@ export const projects = [
       "Speaks English, Ukrainian and Polish.",
     ],
     tech: ["JavaScript", "Node.js", "Claude API", "Vapi", "Tool calling"],
+    run: [["voice", "The caller speaks"], ["claude", "Claude picks a tool"], ["rules", "Code checks the rules"], ["claude", "Claude hears the result"], ["store", "The booking is saved"]],
     media: "receptionist", caption: "Demo recording", call: true,
     how: [
       ["The caller speaks", "Speech becomes text, together with today's date and a two-week calendar, so \"next Tuesday\" means the right day.", "src/receptionist.js"],
@@ -54,6 +56,7 @@ export const projects = [
       "Falls back to simulated output when a live call fails.",
     ],
     tech: ["React", "Three.js", "Node.js", "Multi-agent"],
+    run: [["person", "You set a goal"], ["claude", "Claude plans and briefs"], ["models", "ChatGPT, Gemini and DeepSeek work"], ["claude", "Claude reviews and combines"]],
     media: "london-ops", still: true, caption: "Screenshot of the app",
     how: [
       ["You set a goal", "Describe what you want built.", ""],
@@ -73,6 +76,7 @@ export const projects = [
       "Reproduces known research on induction heads.",
     ],
     tech: ["Python", "PyTorch", "JavaScript"],
+    run: [["models", "A tiny model, trained in PyTorch"], ["web", "It runs in your browser"], ["person", "You switch its parts off"]],
     media: "glassbox", still: true, caption: "Screenshot of the live demo",
     demo: "projects/glassbox/index.html",
     links: [],
@@ -86,6 +90,7 @@ export const projects = [
       "The search runs live. The word vectors were computed beforehand with an open embedding model.",
     ],
     tech: ["TypeScript", "HNSW", "Embeddings"],
+    run: [["models", "A model turns words into vectors"], ["search", "Search hops between neighbours"], ["web", "You watch it on a map"]],
     media: "smallworld", still: true, caption: "Screenshot of the live demo",
     demo: "projects/smallworld/index.html",
     links: [],
@@ -99,6 +104,7 @@ export const projects = [
       "18 tests. The demo replays recorded runs, and its office, people and money are invented.",
     ],
     tech: ["Python", "llama.cpp", "JavaScript", "Prompt injection"],
+    run: [["mail", "An email hides an order"], ["models", "The AI reads it, and may obey"], ["rules", "A check in code stops it"], ["person", "A person approves what was held"]],
     media: "hijack", still: true, caption: "Screenshot of the replay",
     demo: "projects/hijack/index.html", demoLabel: "Watch the attacks",
     links: [],
@@ -111,6 +117,7 @@ export const projects = [
       "When nothing matches, the app says so without calling the model.",
     ],
     tech: ["Python", "FastAPI", "SQLite", "RAG", "BM25"],
+    run: [["files", "Files are cut into passages"], ["search", "Search picks the best eight"], ["claude", "Claude answers and cites"], ["files", "Every claim links to its page"]],
     media: "handbook", caption: "Demo recording, the search is real",
     how: [
       ["Read the files", "PDFs are read page by page and Markdown is split by heading, then packed into passages of about 900 characters.", "app/ingest.py"],
@@ -128,6 +135,7 @@ export const projects = [
       "Each email is treated as untrusted data, to resist prompt injection.",
     ],
     tech: ["Python", "FastAPI", "SQLite", "Pydantic"],
+    run: [["mail", "An email arrives"], ["rules", "It is treated as untrusted"], ["claude", "Claude drafts a reply"], ["person", "A person approves it"]],
     media: "inbox", caption: "Demo recording, AI answers scripted",
     how: [
       ["An email arrives", "Paste it or upload an .eml file. HTML is turned into plain text.", "app/emails.py"],
@@ -146,6 +154,7 @@ export const projects = [
       "Backed by more than 120 automated tests.",
     ],
     tech: ["Python", "FastAPI", "Gmail API", "LLM fallback", "pytest"],
+    run: [["web", "It scans six job boards"], ["models", "AI ranks jobs against a CV"], ["models", "AI drafts a letter"], ["mail", "Gmail sends, with a daily limit"]],
     media: "jobscout", caption: "Real recording with live AI answers",
     how: [
       ["Scan", "Collects roles from six job boards and removes duplicates.", ""],
@@ -166,14 +175,15 @@ export const demos = [
   { id: "estate", name: "Estate agency site", text: "Search, filters and listings on a snapshot of real API data.", href: "projects/estate-agency/index.html", media: "estate" },
 ];
 
+// Newest first. `head` is the title on the path board, where each entry is a part (js/path.js).
 export const history = [
-  { when: "09/2025 to now", what: "BSc Computer Science and Artificial Intelligence", where: "University of Kent", text: "Now in Year 2. The degree includes an integrated Year in Industry." },
-  { when: "01/2024 to 06/2024", what: "AI Automation Assistant, part-time", where: "Apex27, real estate, remote", text: "Helped implement an AI system that drafts and sends replies to client enquiries. Set up and supported AI call answering that triaged calls, booked meetings or forwarded notifications." },
-  { when: "09/2023 to 06/2025", what: "T Level Digital Production, Design and Development", where: "South Essex College", text: "Software development, digital design, databases and project management. Achieved a Merit. Equivalent to three A Levels." },
-  { when: "09/2023 to 06/2026", what: "Crew Member, part-time", where: "Five Guys", text: "Grill, till and prep at peak times for almost three years, handling orders and payments." },
-  { when: "09/2022 to 06/2023", what: "English Language", where: "South Essex College", text: "One-year English course after moving to the UK." },
-  { when: "02/2022 to 06/2022", what: "Volunteer, Medical Supply Logistics", where: "Ukrainian Armed Forces", text: "Organised and dispensed essential medications for frontline supply and kept accurate stock records." },
-  { when: "09/2016 to 06/2023", what: "General Secondary Education", where: "Kytskiy Lyceum, Ukraine", text: "Grades of 10 to 11 out of 12 across subjects, including 11 in Mathematics." },
+  { head: "The processor: Kent", when: "09/2025 to now", what: "BSc Computer Science and Artificial Intelligence", where: "University of Kent", text: "Now in Year 2. The degree includes an integrated Year in Industry." },
+  { head: "First AI at work", when: "01/2024 to 06/2024", what: "AI Automation Assistant, part-time", where: "Apex27, real estate, remote", text: "Helped implement an AI system that drafts and sends replies to client enquiries. Set up and supported AI call answering that triaged calls, booked meetings or forwarded notifications." },
+  { head: "Built for heat", when: "09/2023 to 06/2026", what: "Crew Member, part-time", where: "Five Guys", text: "Grill, till and prep at peak times for almost three years, handling orders and payments." },
+  { head: "Memory", when: "09/2023 to 06/2025", what: "T Level Digital Production, Design and Development", where: "South Essex College", text: "Software development, digital design, databases and project management. Achieved a Merit. Equivalent to three A Levels." },
+  { head: "New board, new language", when: "09/2022 to 06/2023", what: "English Language", where: "South Essex College", text: "One-year English course after moving to the UK." },
+  { head: "Backup battery", when: "02/2022 to 06/2022", what: "Volunteer, Medical Supply Logistics", where: "Ukrainian Armed Forces", text: "Organised and dispensed essential medications for frontline supply and kept accurate stock records." },
+  { head: "Power on: Ukraine", when: "09/2016 to 06/2023", what: "General Secondary Education", where: "Kytskiy Lyceum, Ukraine", text: "Grades of 10 to 11 out of 12 across subjects, including 11 in Mathematics." },
 ];
 
 // `re` finds the skill in a job advert. `proof` says where Dima used it.

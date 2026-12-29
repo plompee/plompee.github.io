@@ -1,11 +1,11 @@
-import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=29";
-import { maze, learner, sorter, source, run as runLive } from "./live.js?v=29";
-import { startBoard } from "./board.js?v=29";
-import { still, el, clamp } from "./common.js?v=29";
-import { openWindow } from "./windows.js?v=29";
-import { ask, highlight } from "./ask.js?v=29";
-import { matchAdvert, summary } from "./match.js?v=29";
-import { setupJack } from "./jack.js?v=29";
+import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=30";
+import { maze, learner, sorter, source, run as runLive } from "./live.js?v=30";
+import { startBoard } from "./board.js?v=30";
+import { still, el, clamp } from "./common.js?v=30";
+import { openWindow } from "./windows.js?v=30";
+import { ask, highlight } from "./ask.js?v=30";
+import { matchAdvert, summary } from "./match.js?v=30";
+import { setupJack } from "./jack.js?v=30";
 
 const $ = (id) => document.getElementById(id);
 const all = (s, r = document) => [...r.querySelectorAll(s)];
@@ -82,7 +82,7 @@ projects.forEach((p, i) => {
   acts.append(el("button", { type: "button", className: acts.children.length ? "btn" : "btn main", textContent: "Look inside", onclick: () => details(p) }));
   const code = p.links.find((l) => l.label === "Source code");
   if (code && !p.call) acts.append(el("a", { className: "btn", href: code.href, textContent: "Code", ...outside(code.href) }));
-  const card = el("article", { className: "stop", id: p.id }, el("div", { className: "panel" }, el("p", { className: "kind", textContent: p.kind }), el("h3", { textContent: p.name }), el("p", { textContent: p.summary }), el("p", { className: "tech", textContent: p.tech.join(", ") }), acts));
+  const card = el("article", { className: "stop", id: p.id }, el("div", { className: "panel" }, el("p", { className: "kind", textContent: p.kind }), el("h3", { textContent: p.name }), el("p", { textContent: p.summary }), el("p", { className: "tech", textContent: p.tech.join(", ") }), el("p", { className: "step" }, el("i", { textContent: "1" }), el("span", { textContent: p.run[0][1] })), acts));
   card.dataset.stop = "p" + i; $("project-list").append(card);
 });
 for (const d of demos) {
@@ -90,13 +90,11 @@ for (const d of demos) {
   b.dataset.open = d.id; $("demo-list").append(b);
 }
 
-/* ---------- Path, drawn like a git graph: study on the trunk, work on branches ---------- */
-for (const h of history) {
-  const work = /part-time|Volunteer/.test(h.what), li = el("li", { className: "commit rise" + (work ? " work" : "") });
-  li.innerHTML = `<svg viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true"><path d="M16 0V100"/>${work ? '<path class="b" d="M16 100C16 78 42 84 42 60V40C42 16 16 22 16 0"/>' : ""}</svg><i aria-hidden="true"></i>`;
-  li.append(el("div", {}, el("time", { textContent: h.when }), el("h3", { textContent: h.what }), el("p", { className: "where", textContent: h.where }), el("p", { textContent: h.text })));
-  $("history-list").append(li);
-}
+/* ---------- Path: every entry is a part on the second board ---------- */
+[...history].reverse().forEach((h, i) => {
+  const s = el("article", { className: "stop" }, el("div", { className: "panel" }, el("p", { className: "kind", textContent: h.when }), el("h3", { textContent: h.head }), el("p", { className: "where", textContent: `${h.what}, ${h.where}` }), el("p", { textContent: h.text })));
+  s.dataset.stop = "s" + i; $("history-list").append(s);
+});
 const showSkill = (s, b) => { all("button", $("skill-list")).forEach((x) => x.setAttribute("aria-pressed", x === b)); $("skill-proof").textContent = s.proof; };
 for (const s of skills) $("skill-list").append(el("button", { type: "button", textContent: s.name, onclick: (e) => showSkill(s, e.currentTarget) }));
 showSkill(skills[0], $("skill-list").firstChild);
@@ -117,7 +115,8 @@ if (!still) { root.classList.add("anim"); all(".rise").forEach((h) => seen.obser
 
 /* ---------- The board ---------- */
 let board = null;
-startBoard($("board"), { projects, chips: skills.map((s) => s.name).filter((n) => n.length < 14), stops: all("[data-stop]"), open: (id) => (apps[id] ? apps[id]() : details(projects.find((p) => p.id === id))) })
+const onStep = (i, k) => { const s = $(projects[i].id).querySelector(".step"), n = el("span", { textContent: projects[i].run[k][1] }); s.firstChild.textContent = k + 1; s.lastChild.replaceWith(n); };
+startBoard($("board"), { projects, onStep, say: toast, stops: all("[data-stop]"), open: (id) => (apps[id] ? apps[id]() : details(projects.find((p) => p.id === id))) })
   .then((b) => { board = b; if (!b) root.classList.add("flat"); }).catch((e) => { console.error(e); root.classList.add("flat"); });
 
 const spy = new IntersectionObserver((list) => list.forEach((e) => document.querySelector(`.bar nav a[href="#${e.target.id}"]`)?.classList.toggle("on", e.isIntersecting)), { rootMargin: "-45% 0px -50%" });
@@ -142,7 +141,7 @@ const tools = {
   cv: ["open my CV", () => { put("Opening my CV"); apps.cv(); }],
   match: ["check a job advert against my CV", () => { put("Opening the advert check"); match(); }],
   email: ["copy my address", () => { put(EMAIL); copy(EMAIL, "Email copied"); }],
-  signal: ["light up the board", () => { put("Sent. Look at the top of the page."); goTo("top"); setTimeout(() => board?.signal(0, 0), 900); }],
+  signal: ["light up the board", () => { put("Sent. Look at the top of the page."); goTo("top"); setTimeout(() => board?.signal(), 900); }],
   clear: ["empty the screen", () => term.replaceChildren()],
   sudo: ["", (q) => (/hire/.test(q) ? put("Permission granted. ", el("a", { href: `mailto:${EMAIL}?subject=${encodeURIComponent("A role for you")}`, textContent: "Write to me" }), ".") : put("Nice try."))],
 };
