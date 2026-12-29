@@ -1,9 +1,10 @@
-import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=22";
-import { startParticles } from "./particles.js?v=22";
-import { openWindow } from "./windows.js?v=22";
-import { ask, highlight } from "./ask.js?v=22";
-import { matchAdvert, summary } from "./match.js?v=22";
-import { setupJack } from "./jack.js?v=22";
+import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=23";
+import { startParticles } from "./particles.js?v=23";
+import { openWindow } from "./windows.js?v=23";
+import { ask, highlight } from "./ask.js?v=23";
+import { matchAdvert, summary } from "./match.js?v=23";
+import { startPile } from "./pile.js?v=23";
+import { setupJack } from "./jack.js?v=23";
 
 const $ = (id) => document.getElementById(id);
 const all = (s, r = document) => [...r.querySelectorAll(s)];
@@ -76,6 +77,7 @@ for (const p of projects) if (p.demo) apps[p.id] = () => openWindow({ id: p.id, 
 document.addEventListener("click", (e) => { const o = e.target.closest("[data-open]"); if (o) apps[o.dataset.open]?.(); });
 
 /* ---------- Content ---------- */
+const isLight = (hex) => { const [r, g, b] = [1, 3, 5].map((n) => parseInt(hex.slice(n, n + 2), 16)); return r * .3 + g * .59 + b * .11 > 150; };
 projects.forEach((p, i) => {
   const pic = picture(p);
   pic.append(el("span", { textContent: p.caption }));
@@ -85,21 +87,28 @@ projects.forEach((p, i) => {
   acts.append(el("button", { type: "button", className: acts.children.length ? "btn" : "btn main", textContent: "Look inside", onclick: () => details(p) }));
   const code = p.links.find((l) => l.label === "Source code");
   if (code && !p.call) acts.append(el("a", { className: "btn", href: code.href, textContent: "Code", ...outside(code.href) }));
-  const [r, g, b] = [1, 3, 5].map((n) => parseInt(p.color.slice(n, n + 2), 16));
-  const card = el("article", { className: "proj" + (r * .3 + g * .59 + b * .11 > 150 ? " light" : ""), id: p.id },
+  const card = el("article", { className: "proj" + (isLight(p.color) ? " light" : ""), id: p.id },
     el("div", { className: "txt" }, el("p", { className: "kind", textContent: p.kind }), el("h3", { textContent: p.name }), el("p", { className: "sum", textContent: p.summary }), el("p", { className: "tech", textContent: p.tech.join(", ") }), acts), pic);
   card.style.setProperty("--c", p.color); card.style.setProperty("--i", i);
   $("project-list").append(card);
 });
 for (const d of demos) {
-  const b = el("button", { type: "button", className: "demo" }, picture(d), el("b", { textContent: d.name }), el("small", { textContent: d.text }));
-  b.dataset.open = d.id;
+  const b = el("button", { type: "button", className: "demo" + (isLight(d.color) ? " light" : "") }, picture(d), el("b", { textContent: d.name }), el("small", { textContent: d.text }));
+  b.dataset.open = d.id; b.style.setProperty("--c", d.color);
   $("demo-list").append(b);
 }
-for (const h of history) $("history-list").append(el("li", {}, el("time", { textContent: h.when }), el("h3", { textContent: h.what }), el("p", { textContent: h.where }), el("p", { textContent: h.text })));
+const shades = ["#0f4a3f", "#a3192f", "#1f4fe0", "#ffca33", "#24308f", "#b4481a", "#e9edf5"];
+// Oldest first: the path moves towards today.
+[...history].reverse().forEach((h, i) => {
+  const li = el("li", { className: isLight(shades[i]) ? "light" : "" }, el("div", {}, el("time", { textContent: h.when }), el("h3", { textContent: h.what }), el("p", { textContent: h.where }), el("p", { textContent: h.text })));
+  li.style.setProperty("--c", shades[i]); li.dataset.year = h.when.slice(3, 7); $("history-list").append(li);
+});
+const next = el("li", { className: "light next" }, el("div", {}, el("time", { textContent: "2027 to 2028" }), el("h3", { textContent: "Your team?" }), el("p", { textContent: "I'm looking for a 12-month placement in AI or software." }), el("a", { className: "btn main", href: "#contact", textContent: "Say hello" })));
+next.style.setProperty("--c", "#dcff3c"); next.dataset.year = "2027"; $("history-list").append(next);
 const showSkill = (s, b) => { all("button", $("skill-list")).forEach((x) => x.setAttribute("aria-pressed", x === b)); $("skill-proof").textContent = s.proof; };
-for (const s of skills) { const b = el("button", { type: "button", textContent: s.name, onclick: () => showSkill(s, b) }); $("skill-list").append(b); }
+for (const s of skills) { const b = el("button", { type: "button", textContent: s.name, onclick: () => showSkill(s, b) }); b.dataset.g = s.group; $("skill-list").append(b); }
 showSkill(skills[0], $("skill-list").firstChild);
+if (!still) document.fonts.ready.then(() => startPile($("skill-list"), all("button", $("skill-list"))));
 setupJack($("talk-jack"), $("talk-jack-status"));
 
 const watch = new IntersectionObserver((list) => { for (const { target: v, isIntersecting } of list) {
@@ -135,17 +144,24 @@ for (const h of all("[data-split]")) h.replaceChildren(...h.textContent.split(" 
 const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -12%" });
 if (!still) { root.classList.add("anim"); all("[data-split]").forEach((h) => seen.observe(h)); }
 
-const scenes = all(".scene"), cards = all(".proj"), hist = $("history-list"), items = all("li", hist), bar = document.querySelector(".bar");
-let lastY = scrollY, queued = false;
+const scenes = all(".scene"), cards = all(".proj"), hist = $("history-list"), items = all("li", hist), path = $("path"), bar = document.querySelector(".bar");
+let lastY = scrollY, queued = false, travel = 0, lefts = [];
+const layPath = () => {
+  if (still) return;
+  travel = Math.max(0, hist.scrollWidth - root.clientWidth); lefts = items.map((li) => li.offsetLeft);
+  path.style.height = `calc(100svh + ${travel}px)`;
+};
+layPath();
 const onScroll = () => {
   queued = false;
   const y = scrollY, vh = innerHeight;
   root.style.setProperty("--read", y / Math.max(1, root.scrollHeight - vh));
   if (Math.abs(y - lastY) > 6) { bar.classList.toggle("up", y > lastY && y > 200); lastY = y; }
-  const line = hist.getBoundingClientRect(), mark = vh * .62;
-  hist.style.setProperty("--draw", still ? 1 : clamp((mark - line.top) / line.height));
-  items.forEach((li) => li.classList.toggle("on", still || li.getBoundingClientRect().top < mark));
   if (still) return;
+  // Scrolling down carries the path sideways.
+  const run = clamp(-path.getBoundingClientRect().top / Math.max(1, path.offsetHeight - vh)), wide = root.clientWidth;
+  hist.style.transform = `translate3d(${(-run * travel).toFixed(1)}px,0,0)`;
+  items.forEach((li, i) => li.style.setProperty("--p", clamp((lefts[i] - run * travel) / wide, -1, 1.2).toFixed(3)));
   const lit = $("lit").getBoundingClientRect(), glow = clamp((vh * .85 - lit.top) / (lit.height + vh * .3)) * litWords.length;
   litWords.forEach((w, i) => w.classList.toggle("on", i < glow));
   // Words fade in once the shape has formed, and leave before the next one starts.
@@ -166,7 +182,7 @@ const onScroll = () => {
   });
 };
 const queue = () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } };
-addEventListener("scroll", queue, { passive: true }); addEventListener("resize", queue); onScroll();
+addEventListener("scroll", queue, { passive: true }); addEventListener("resize", () => { layPath(); queue(); }); document.fonts.ready.then(() => { layPath(); queue(); }); onScroll();
 
 if (matchMedia("(hover: hover) and (pointer: fine)").matches && !still) {
   for (const c of cards) {

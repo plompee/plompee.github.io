@@ -159,11 +159,11 @@ export const projects = [
 
 // Small builds that open in a window on the page.
 export const demos = [
-  { id: "triage", name: "AI call triage", text: "Pick a caller and watch the call get transcribed, scored and routed.", href: "projects/call-triage.html", media: "triage" },
-  { id: "neural", name: "Neural net playground", text: "A small network learning live, with no machine learning libraries.", href: "projects/neural-net.html", media: "neuralnet", code: "https://github.com/plompee/neural-net-playground" },
-  { id: "paths", name: "Pathfinding race", text: "BFS, Dijkstra, A* and greedy search race across one map.", href: "projects/pathfinding.html", media: "pathfinding" },
-  { id: "birds", name: "Murmuration", text: "Thousands of starlings following three simple rules.", href: "projects/murmuration.html", media: "murmuration" },
-  { id: "estate", name: "Estate agency site", text: "Search, filters and listings on a snapshot of real API data.", href: "projects/estate-agency/index.html", media: "estate" },
+  { id: "triage", color: "#1f4fe0", name: "AI call triage", text: "Pick a caller and watch the call get transcribed, scored and routed.", href: "projects/call-triage.html", media: "triage" },
+  { id: "neural", color: "#0f4a3f", name: "Neural net playground", text: "A small network learning live, with no machine learning libraries.", href: "projects/neural-net.html", media: "neuralnet", code: "https://github.com/plompee/neural-net-playground" },
+  { id: "paths", color: "#ffca33", name: "Pathfinding race", text: "BFS, Dijkstra, A* and greedy search race across one map.", href: "projects/pathfinding.html", media: "pathfinding" },
+  { id: "birds", color: "#b4481a", name: "Murmuration", text: "Thousands of starlings following three simple rules.", href: "projects/murmuration.html", media: "murmuration" },
+  { id: "estate", color: "#e9edf5", name: "Estate agency site", text: "Search, filters and listings on a snapshot of real API data.", href: "projects/estate-agency/index.html", media: "estate" },
 ];
 
 export const history = [

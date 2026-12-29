@@ -10,16 +10,16 @@
 <meta property="og:description" content="Computer Science and AI student at Kent, originally from Ukraine. My projects, my story and how to reach me.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://plompee.github.io/">
-<meta property="og:image" content="https://plompee.github.io/assets/og.jpg?v=22">
+<meta property="og:image" content="https://plompee.github.io/assets/og.jpg?v=23">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://plompee.github.io/">
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=22">
-<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=22">
-<link rel="manifest" href="manifest.webmanifest?v=22">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=23">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=23">
+<link rel="manifest" href="manifest.webmanifest?v=23">
 <meta name="apple-mobile-web-app-title" content="Dima Livak">
 <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=22">
+<link rel="stylesheet" href="site.css?v=23">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
@@ -43,7 +43,7 @@
   <section class="hero" id="top" data-stage>
     <h1 class="sr">Dima Livak</h1>
     <div class="hero-in">
-      <p class="hi">Hi, I'm Dima. I study Computer Science and AI, and I love building things that move, talk and think.</p>
+      <p class="hi">Hi, I'm Dima. I study Computer Science and AI, and I love building things that move, talk and think. <span>Looking for a 2027/28 placement.</span></p>
       <div class="acts"><a class="btn main" href="#story">My story</a><a class="btn" href="#projects">My projects</a></div>
     </div>
   </section>
@@ -95,20 +95,22 @@
       <div class="reel" id="demo-list" tabindex="0" aria-label="Small demos"></div>
     </section>
 
-    <section class="wrap" id="path">
-      <h2 class="big" data-split>My path so far</h2>
-      <ol class="history" id="history-list"></ol>
+    <section id="path">
+      <div class="track-in">
+        <h2 class="big" data-split>My path so far</h2>
+        <ol class="track" id="history-list"></ol>
+      </div>
     </section>
 
     <section class="wrap" id="skills">
       <h2 class="big" data-split>What I work with</h2>
-      <p class="lead">Tap a word to see where I used it.</p>
-      <div class="cloud" id="skill-list"></div>
       <p class="proof" id="skill-proof" aria-live="polite"></p>
+      <div class="pile" id="skill-list"></div>
+      <p class="lead under">Tap one to see where I used it. Or throw it.</p>
     </section>
 
-    <section class="wrap" id="ask">
-      <h2 class="big" data-split>Ask me something</h2>
+    <section class="wrap" id="ask"><div class="ask-panel">
+      <div><h2 class="big" data-split>Ask me something</h2><p>This is a real search running in your browser, not a chatbot. It only quotes my CV and this page.</p></div>
       <div class="ask">
         <div class="ask-out" id="ask-out" aria-live="polite" tabindex="0" role="region" aria-label="Answers"></div>
         <div class="ask-q" id="ask-q"></div>
@@ -116,9 +118,8 @@
           <input id="ask-in" type="text" maxlength="160" autocomplete="off" placeholder="Languages, projects, work…" aria-label="Your question">
           <button type="submit" aria-label="Ask"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button>
         </form>
-        <p class="note">A real search running in your browser, not a chatbot. It only quotes my CV and this page.</p>
       </div>
-    </section>
+    </div></section>
   </div>
 
   <section class="contact" id="contact" data-stage>
@@ -153,6 +154,6 @@
     <div id="match-out" aria-live="polite"></div>
   </div>
 </template>
-<script type="module" src="js/main.js?v=22"></script>
+<script type="module" src="js/main.js?v=23"></script>
 </body>
 </html>

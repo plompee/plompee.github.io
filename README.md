@@ -4,7 +4,9 @@ The site behind [plompee.github.io](https://plompee.github.io/). Plain HTML, CSS
 
 It is one long page about me: a story, an "about me" section, projects, path, skills and contact.
 
-- **Particle scene**: WebGL2 written from scratch in `js/particles.js`. The same dots become my name, a map of Ukraine, the UK, a neural network and a voice as you scroll. The outlines in `js/maps.js` come from Natural Earth. With reduced motion turned on, the shapes hold still.
+- **Particle scene**: WebGL2 written from scratch in `js/particles.js`. The same dots become my name, a map of Ukraine, the UK, a neural network and a voice as you scroll. The outlines in `js/maps.js` come from Natural Earth. The ground colour changes with the story, and a tap sends a ripple through the dots. With reduced motion turned on, the shapes hold still.
+- **Skills you can throw**: a small physics solver in `js/pile.js`. Every label is a rod with round ends.
+- **Path**: scrolling down moves the years sideways. The cards come from `history` in `js/content.js`.
 - **Ask about Dima**: BM25 search over the CV and the page, in `js/ask.js`. No model, server or API key. It quotes passages and says so when nothing matches.
 - **Job match**: compares a pasted advert with the CV, in `js/match.js`. Keyword matching that also lists what is missing. The advert never leaves the browser.
 - **Talk to Jack**: a live voice call to the AI receptionist through Vapi, using a browser-safe public key restricted to this site.
@@ -18,7 +20,7 @@ It is one long page about me: a story, an "about me" section, projects, path, sk
 
 The page, the search, "Ask" and the job match read from that file.
 
-After changing any CSS or JavaScript, replace `v=22` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v22` in `sw.js`, so browsers never mix old and new files.
+After changing any CSS or JavaScript, replace `v=23` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v23` in `sw.js`, so browsers never mix old and new files.
 
 ## Go back to a previous design
 
