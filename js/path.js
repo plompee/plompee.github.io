@@ -1,7 +1,7 @@
 // Dima's path as a board: scrolling carries the current from the start to an empty socket.
 // Each stage is a part, in the order of `stages` in content.js.
-import { T, V, M, add, flat, slab, print, lay, chip, processor, board, copper, bundle, screen, paint, pane, rubik, glow, mat, many, cube, ease } from "./parts.js?v=30";
-import { clamp } from "./common.js?v=30";
+import { T, V, M, add, flat, slab, print, lay, chip, processor, board, copper, bundle, screen, paint, pane, rubik, glow, mat, many, cube, ease } from "./parts.js?v=31";
+import { clamp } from "./common.js?v=31";
 const NAMES = ["POWER INPUT", "BATTERY", "RIBBON CABLE", "MEMORY STICKS", "COOLER", "SIGNAL CHIP", "PROCESSOR", "SCREENS"];
 const PICS = ["plomp-agent", "receptionist", "london-ops", "glassbox", "smallworld", "hijack", "handbook", "inbox", "jobscout"];
 

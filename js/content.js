@@ -79,7 +79,7 @@ export const projects = [
     run: [["models", "A tiny model, trained in PyTorch"], ["web", "It runs in your browser"], ["person", "You switch its parts off"]],
     media: "glassbox", still: true, caption: "Screenshot of the live demo",
     demo: "projects/glassbox/index.html",
-    links: [],
+    links: [{ label: "Source code", href: "https://github.com/plompee/glassbox-transformer" }],
   },
   {
     id: "smallworld", name: "Smallworld", kind: "Vector search",
@@ -90,10 +90,10 @@ export const projects = [
       "The search runs live. The word vectors were computed beforehand with an open embedding model.",
     ],
     tech: ["TypeScript", "HNSW", "Embeddings"],
-    run: [["models", "A model turns words into vectors"], ["search", "Search hops between neighbours"], ["web", "You watch it on a map"]],
+    run: [["models", "A model turns words into vectors"], ["search", "It hops between neighbours"], ["web", "You watch it on a map"]],
     media: "smallworld", still: true, caption: "Screenshot of the live demo",
     demo: "projects/smallworld/index.html",
-    links: [],
+    links: [{ label: "Source code", href: "https://github.com/plompee/smallworld" }],
   },
   {
     id: "hijack", name: "Hijack Bench", kind: "AI security",
@@ -106,8 +106,8 @@ export const projects = [
     tech: ["Python", "llama.cpp", "JavaScript", "Prompt injection"],
     run: [["mail", "An email hides an order"], ["models", "The AI reads it, and may obey"], ["rules", "A check in code stops it"], ["person", "A person approves what was held"]],
     media: "hijack", still: true, caption: "Screenshot of the replay",
-    demo: "projects/hijack/index.html", demoLabel: "Watch the attacks",
-    links: [],
+    demo: "projects/hijack/index.html", demoLabel: "Watch it",
+    links: [{ label: "Source code", href: "https://github.com/plompee/hijack-bench" }],
   },
   {
     id: "handbook", name: "Ask the Handbook", kind: "Document search",

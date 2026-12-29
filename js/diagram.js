@@ -1,7 +1,7 @@
 // The board as a working diagram: ten parts, wired together through the processor.
 // Every project lights the parts it uses, in order. The steps are `run` in content.js.
-import { T, V, add, chip, processor, board, copper, bundle, screen, paint, pane, rubik, glow } from "./parts.js?v=30";
-import { clamp, still } from "./common.js?v=30";
+import { T, V, add, chip, processor, board, copper, bundle, screen, paint, pane, rubik, glow } from "./parts.js?v=31";
+import { clamp, still } from "./common.js?v=31";
 const P = [
   { id: "voice", n: "VOICE", s: "phone calls", x: -7.5, z: -7.4, i: "M6 3h3l2 5-2.5 1.500a11 11 0 0 0 5 5L15 12l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3" },
   { id: "claude", n: "CLAUDE", s: "language model", x: 0, z: -7.4, i: "M12 3v18M3 12h18M5.600 5.600l12.800 12.800M18.400 5.600L5.600 18.400" },
