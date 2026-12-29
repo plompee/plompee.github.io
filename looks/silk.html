@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dima Livak, style 2</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0d0206">
+<style>
+@font-face{font-family:Bodoni;src:url(fonts/bodoni.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}@font-face{font-family:Bodoni;src:url(fonts/bodoni-i.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}@font-face{font-family:Hanken;src:url(fonts/hanken.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+*{box-sizing:border-box;min-width:0;margin:0}html{background:#0d0206;-webkit-text-size-adjust:100%}
+body{color:#fbdcd4;-webkit-font-smoothing:antialiased;overflow-x:clip}a{color:inherit;text-decoration:none}img{display:block;width:100%;height:auto}canvas{display:block}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pick{position:fixed;z-index:9;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));translate:-50%;display:flex;gap:4px;padding:5px;border-radius:99px;background:rgb(20 20 22/.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font:600 15px system-ui;color:#fff}
+.pick a{width:44px;height:40px;display:grid;place-items:center;border-radius:99px}.pick [aria-current]{background:#fff;color:#000}
+.rise{opacity:0;translate:0 50px;transition:opacity 1.2s cubic-bezier(.16,1,.3,1),translate 1.2s cubic-bezier(.16,1,.3,1)}.rise.in{opacity:1;translate:0}
+@media(prefers-reduced-motion:reduce){.rise{opacity:1;translate:0;transition:none}}
+
+body{font:400 17px/1.55 Hanken,system-ui,sans-serif}
+.cover{position:relative;height:100svh;overflow:hidden}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%}
+.cover::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,#0d0206)}
+.top{position:absolute;z-index:2;inset:calc(22px + env(safe-area-inset-top)) max(22px,4vw) auto;display:flex;justify-content:space-between;font-size:16px}
+h1{position:absolute;z-index:2;left:0;right:0;top:50%;translate:0 -54%;text-align:center;font:italic 400 clamp(150px,34vw,600px)/.8 Bodoni,serif;letter-spacing:-.055em;color:#fff2ea;padding-right:.06em}
+.sub{position:absolute;z-index:2;left:max(22px,4vw);right:max(22px,4vw);bottom:calc(84px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 40px;font-size:clamp(18px,1.6vw,23px);line-height:1.35}
+.sub p{max-width:21em}
+.say{padding:20vh max(22px,9vw) 16vh;font:400 clamp(38px,6.6vw,112px)/1.02 Bodoni,serif;letter-spacing:-.035em;color:#fff2ea}
+.say em{color:#ff5a6e}
+.item{display:grid;gap:20px;padding:0 max(22px,4vw) 17vh}
+.item img{aspect-ratio:4/3;object-fit:cover;object-position:left top}
+.item h2{font:italic 400 clamp(56px,11vw,190px)/.86 Bodoni,serif;letter-spacing:-.05em;color:#fff2ea;margin-top:-.52em;position:relative;padding-left:.12em}
+.item p{max-width:25em;font-size:clamp(18px,1.5vw,22px);color:#e8c3bd}
+.frame{overflow:hidden;position:relative}.frame::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0d0206 92%)}.frame img{scale:1.12;transition:scale 2s cubic-bezier(.16,1,.3,1)}.in .frame img{scale:1}
+@media(min-width:900px){.item{width:72vw}.item:nth-child(even){margin-left:auto}}
+
+</style></head><body>
+<section class="cover"><canvas></canvas><div class="top"><span>Dima Livak</span><a href="mailto:dimalivakd@gmail.com">Write to me</a></div><h1>Dima</h1>
+<div class="sub"><p>Computer Science and AI at Kent.</p><p>Looking for a 2027/28 placement.</p></div></section>
+<p class="say rise">I grew up in Ukraine and live in Canterbury, <em>always</em> taking things apart to see how they work.</p>
+<section id="work"></section>
+<nav class="pick" aria-label="Style"><a href="chrome.html">1</a><a href="silk.html" aria-current=page>2</a><a href="glass.html">3</a></nav>
+<script type="module">
+import { shade, work, rise } from "./gl.js";
+
+document.getElementById("work").innerHTML = work.map(([n, t, i, h]) => `<a class="item rise" href="${h}"><div class="frame"><img src="../assets/video/${i}.webp" alt="" loading="lazy" width="800" height="600"></div><h2>${n}</h2><p>${t}</p></a>`).join("");
+shade(document.querySelector("canvas"), `
+mat2 r2(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
+float H(vec2 p){
+  float t=T*.16; p*=r2(-.62);
+  p+=.30*vec2(sin(p.y*1.3+t*2.),cos(p.x*1.1-t*1.6));
+  p+=.17*vec2(sin(p.y*2.7-t*2.3+p.x),cos(p.x*2.3+t*1.8));
+  float d=length(p-(M*r2(-.62))*1.); p+=normalize(p-M+.001)*.10*exp(-d*d*2.5);
+  float h=sin(p.x*2.6+1.1*sin(p.y*.8+t))*.52;
+  h+=.23*sin(p.x*5.7+p.y*1.4-t*2.+1.6*sin(p.y*1.1));
+  h+=.085*sin(p.x*12.+p.y*3.1+2.*sin(p.y*1.7+t));
+  h+=.028*sin(p.x*25.-p.y*5.+3.*sin(p.y*2.2-t));
+  return h;
+}
+void main(){
+  vec2 p=(gl_FragCoord.xy*2.-R)/R.y; if(R.x<R.y)p*=.92; p.y-=S*.5;
+  vec2 e=vec2(.006,0.); float h=H(p);
+  vec3 n=normalize(vec3(-(H(p+e)-H(p-e))/(2.*e.x)*.42,-(H(p+e.yx)-H(p-e.yx))/(2.*e.x)*.42,1.));
+  vec3 l=normalize(vec3(-.55+M.x*.25,.65+M.y*.2,.62)),l2=normalize(vec3(.8,-.35,.45)),v=vec3(0.,0.,1.);
+  float dif=max(dot(n,l),0.),s1=pow(max(dot(n,normalize(l+v)),0.),22.),s2=pow(max(dot(n,normalize(l2+v)),0.),34.),fr=pow(1.-n.z,1.6);
+  vec3 c=mix(vec3(.050,.002,.012),vec3(.50,.012,.055),dif*dif*1.15);
+  c+=vec3(1.,.30,.28)*s1*.62+vec3(1.,.72,.62)*pow(s1,4.)*.45+vec3(.75,.06,.24)*s2*.55+vec3(.42,.02,.10)*fr*.5;
+  c*=.42+.78*smoothstep(-.75,.55,h); c*=1.-.28*dot(p*.55,p*.55);
+  c*=I; c=pow(max(c,0.),vec3(.90)); c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.23)))*43758.5)-.5)*.022;
+  O=vec4(c,1.);
+}`, { scale: .8, max: 1.8 });
+rise();
+</script></body></html>
