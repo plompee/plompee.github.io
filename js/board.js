@@ -1,7 +1,7 @@
 // The motherboard behind the page. A camera flies over it as you scroll:
 // the processor opens, then every project is a small screen wired to it.
-import * as T from "./vendor/three.js?v=28";
-import { clamp, still } from "./common.js?v=28";
+import * as T from "./vendor/three.js?v=29";
+import { clamp, still } from "./common.js?v=29";
 
 const BG = 0x070908, GOLD = "#d9a441";
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, span = (a, b) => a + rnd() * (b - a), any = (l) => l[Math.floor(rnd() * l.length)];

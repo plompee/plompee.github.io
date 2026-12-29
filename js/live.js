@@ -1,6 +1,6 @@
 // The live panels: a sort whose source code lights up as it runs, a route
 // search on a map you can edit, and a small network learning from scratch.
-import { el, clamp, still } from "./common.js?v=28";
+import { el, clamp, still } from "./common.js?v=29";
 const loops = [];
 const loop = (box, draw) => { let on = false; new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(box); loops.push((t) => on && draw(t)); draw(0); };
 export const run = () => { if (!still) requestAnimationFrame(function f(t) { loops.forEach((x) => x(t)); requestAnimationFrame(f); }); };

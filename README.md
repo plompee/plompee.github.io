@@ -21,7 +21,7 @@ The page is a motherboard. A processor with my name on it opens as you scroll, a
 
 The page, the search, "Ask" and the job match read from that file.
 
-After changing any CSS or JavaScript, replace `v=28` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v28` in `sw.js`, so browsers never mix old and new files.
+After changing any CSS or JavaScript, replace `v=29` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v29` in `sw.js`, so browsers never mix old and new files.
 
 ## Go back to a previous design
 
