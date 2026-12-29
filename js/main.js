@@ -1,9 +1,9 @@
-import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=24";
-import { startSilk } from "./silk.js?v=24";
-import { openWindow } from "./windows.js?v=24";
-import { ask, highlight } from "./ask.js?v=24";
-import { matchAdvert, summary } from "./match.js?v=24";
-import { setupJack } from "./jack.js?v=24";
+import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=25";
+import { startSilk } from "./silk.js?v=25";
+import { openWindow } from "./windows.js?v=25";
+import { ask, highlight } from "./ask.js?v=25";
+import { matchAdvert, summary } from "./match.js?v=25";
+import { setupJack } from "./jack.js?v=25";
 
 const $ = (id) => document.getElementById(id);
 const all = (s, r = document) => [...r.querySelectorAll(s)];

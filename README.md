@@ -4,7 +4,7 @@ The site behind [plompee.github.io](https://plompee.github.io/). Plain HTML, CSS
 
 It is one long page about me, set like a magazine: a cover, a story, "about me", projects, path, skills and contact.
 
-- **Silk**: the moving cloth is one WebGL2 fragment shader in `js/silk.js`. It leans towards the pointer, dims behind text and stops drawing when it is out of sight. With reduced motion turned on it holds still.
+- **Silk**: the moving cloth is one WebGL2 fragment shader in `js/silk.js`. It leans towards the pointer, dims behind text and stops drawing when it is out of sight. With reduced motion turned on it holds still. Its colours are in `COLOURS`.
 - **Type**: Bodoni Moda and Hanken Grotesk, with Playfair Display for Cyrillic. All fonts are served from `assets/fonts/`.
 - **Ask about Dima**: BM25 search over the CV and the page, in `js/ask.js`. No model, server or API key. It quotes passages and says so when nothing matches.
 - **Job match**: compares a pasted advert with the CV, in `js/match.js`. Keyword matching that also lists what is missing. The advert never leaves the browser.
@@ -19,7 +19,7 @@ It is one long page about me, set like a magazine: a cover, a story, "about me",
 
 The page, the search, "Ask" and the job match read from that file.
 
-After changing any CSS or JavaScript, replace `v=24` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v24` in `sw.js`, so browsers never mix old and new files.
+After changing any CSS or JavaScript, replace `v=25` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v25` in `sw.js`, so browsers never mix old and new files.
 
 ## Go back to a previous design
 

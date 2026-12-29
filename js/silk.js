@@ -1,5 +1,7 @@
 // Moving silk, drawn by one WebGL2 fragment shader with no libraries.
 // `light()` says how bright it is right now, 0 to 1. At 0 it stops drawing. Quality drops if a device is slow.
+// Shadow, cloth, sheen, brightest sheen, light from the other side, edges.
+const COLOURS = [.007, .003, .013, .155, .022, .330, .70, .42, 1, .94, .84, 1, .46, .10, .72, .22, .05, .42];
 const SILK = `
 mat2 r2(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
 float H(vec2 p){ // height of the cloth
@@ -19,8 +21,8 @@ void main(){
   vec3 n=normalize(vec3(-(H(p+e)-H(p-e))/(2.*e.x)*.42,-(H(p+e.yx)-H(p-e.yx))/(2.*e.x)*.42,1.));
   vec3 l=normalize(vec3(-.55+M.x*.25,.65+M.y*.2,.62)),l2=normalize(vec3(.8,-.35,.45)),v=vec3(0.,0.,1.);
   float dif=max(dot(n,l),0.),s1=pow(max(dot(n,normalize(l+v)),0.),22.),s2=pow(max(dot(n,normalize(l2+v)),0.),34.),fr=pow(1.-n.z,1.6);
-  vec3 c=mix(vec3(.050,.002,.012),vec3(.50,.012,.055),dif*dif*1.15);
-  c+=vec3(1.,.30,.28)*s1*.62+vec3(1.,.72,.62)*pow(s1,4.)*.45+vec3(.75,.06,.24)*s2*.55+vec3(.42,.02,.10)*fr*.5;
+  vec3 c=mix(C[0],C[1],dif*dif*1.15);
+  c+=C[2]*s1*.62+C[3]*pow(s1,4.)*.45+C[4]*s2*.55+C[5]*fr*.5;
   c*=.42+.78*smoothstep(-.75,.55,h); c*=1.-.28*dot(q*.55,q*.55);
   c*=I; c=pow(max(c,0.),vec3(.90)); c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.23)))*43758.5)-.5)*.022;
   O=vec4(c,1.);
@@ -30,12 +32,13 @@ export function startSilk(canvas, light, scale = .8, max = 1.8) {
   const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" });
   if (!gl) { canvas.remove(); return false; }
   const p = gl.createProgram();
-  for (const [t, s] of [[gl.VERTEX_SHADER, "#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;gl_Position=vec4(p,0,1);}"], [gl.FRAGMENT_SHADER, "#version 300 es\nprecision highp float;uniform vec2 R,M;uniform float T,S,I;out vec4 O;\n" + SILK]]) {
+  for (const [t, s] of [[gl.VERTEX_SHADER, "#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;gl_Position=vec4(p,0,1);}"], [gl.FRAGMENT_SHADER, "#version 300 es\nprecision highp float;uniform vec2 R,M;uniform float T,S,I;uniform vec3 C[6];out vec4 O;\n" + SILK]]) {
     const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
     if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(o));
     gl.attachShader(p, o);
   }
   gl.linkProgram(p); gl.useProgram(p); gl.bindVertexArray(gl.createVertexArray());
+  gl.uniform3fv(gl.getUniformLocation(p, "C"), COLOURS);
   const u = Object.fromEntries(["R", "M", "T", "S", "I"].map((n) => [n, gl.getUniformLocation(p, n)]));
   let W = 0, H = 0, q = 1, slow = 0, last = performance.now(), T = 0, raf = 0, on = true, B = light();
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches, m = [0, 0], to = [0, 0];
