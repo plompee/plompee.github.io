@@ -71,12 +71,12 @@ export const projects = [
     id: "usedto", name: "usedto", kind: "Developer tool",
     summary: "A git diff that shows what your Python code used to do, and what it does now. Made for reviewing code you didn't write yourself, like code from an AI.",
     points: [
-      "It runs the old and the new version on the same inputs and shows the simplest one where they disagree.",
-      "Measured on Python's standard library: of 163 small breaks it showed 80 with an example, said it couldn't test 72 and missed 11. No false alarms in 38 harmless renames.",
+      "It runs the old and the new version on the same inputs and shows the simplest one where they disagree, and the edit that caused it.",
+      "Measured on Python's standard library: of 163 small breaks it showed 82 with an example, said it couldn't test 71 and missed 10. No false alarms in 38 harmless renames.",
       "Runs on the command line, on pull requests and in the browser, with no dependencies.",
     ],
     tech: ["Python", "Fuzzing", "Pyodide", "GitHub Actions"],
-    run: [["files", "It takes the old and new code", "Old and new"], ["search", "It tries thousands of inputs", "price(0.1, 10)"], ["rules", "It compares both results", "0.09 or 0.1?"], ["person", "You see what changed", "What broke"]],
+    run: [["files", "It takes the old and new code", "Old and new"], ["search", "It tries thousands of inputs", "price(0.1, 10)"], ["rules", "It compares both results", "0.09 or 0.1?"], ["person", "You see which edit did it", "What broke"]],
     media: "usedto", still: true, caption: "Screenshot of the live demo",
     demo: "projects/usedto/index.html",
     how: [
@@ -85,6 +85,7 @@ export const projects = [
       ["Search", "Inputs that reach new lines are kept and changed a little to make the next ones.", "explore.py"],
       ["Compare", "Return values, errors, printed text and changed arguments all count. Every difference is run again.", "runner.py"],
       ["Boil down", "Each difference is shrunk to the simplest input that still shows it.", "guess.py"],
+      ["Name the edit", "Each edit is undone on its own. If the old result comes back, that edit is the reason.", "blame.py"],
     ],
     links: [{ label: "Source code", href: "https://github.com/plompee/usedto" }],
   },

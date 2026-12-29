@@ -51,6 +51,9 @@
     return node;
   }
 
+  // Text between backticks is code.
+  const reason = (text) => text.split("`").map((part, i) => (i % 2 ? el("code", "", part) : part));
+
   function show(found) {
     const box = $("results");
     if (found.error) return box.replaceChildren(el("div", "result", el("h3", "", "This code does not run"), el("p", "", found.error)));
@@ -69,7 +72,8 @@
       return el("div", "result", el("h3", "", `${r.name} behaves differently in ${many}`), ...r.examples.map((e) =>
         el("div", "example", el("div", "call", el("code", "", e.call)), el("dl", "",
           el("dt", "", "used to"), el("dd", "", el("code", "was", e.used_to)),
-          el("dt", "", "now"), el("dd", "", el("code", "now", e.now))))));
+          el("dt", "", "now"), el("dd", "", el("code", "now", e.now)),
+          ...(e.why ? [el("dt", "", "because"), el("dd", "why", ...reason(e.why))] : [])))));
     }));
   }
 

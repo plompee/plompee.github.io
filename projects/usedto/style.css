@@ -37,12 +37,14 @@ nav button[aria-pressed="true"] { background: var(--ink); color: var(--bg); bord
 .example { margin: 0 0 18px; font: 15px/1.55 var(--mono); }
 .example code { font: inherit; overflow-wrap: anywhere; }
 .call { font-weight: 600; margin-bottom: 6px; }
-.example dl { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 4px 0; margin: 0; }
+.example dl { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 4px 0; margin: 0; }
 .example dt { color: var(--dim); }
 .example dd { margin: 0; }
 .example dd code { padding: 1px 7px; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .was { background: var(--was-bg); color: var(--was); }
 .now { background: var(--now-bg); color: var(--now); }
+dd.why { color: var(--dim); padding-left: 7px; }
+.example dd.why code { color: var(--ink); padding: 0; }
 footer { margin-top: 48px; color: var(--dim); }
 footer h2 { color: var(--ink); font-size: 1.2rem; }
 .install { font: 15px/1.7 var(--mono); background: var(--panel); border-radius: 14px; padding: 14px 18px; overflow-x: auto; color: var(--ink); margin: 0 0 14px; }
