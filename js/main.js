@@ -1,11 +1,11 @@
-import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=35";
-import { maze, learner, sorter, source, run as runLive } from "./live.js?v=35";
-import { startBoard } from "./board.js?v=35";
-import { still, el, clamp } from "./common.js?v=35";
-import { openWindow } from "./windows.js?v=35";
-import { ask, highlight } from "./ask.js?v=35";
-import { matchAdvert, summary } from "./match.js?v=35";
-import { setupJack } from "./jack.js?v=35";
+import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=36";
+import { maze, learner, sorter, source, run as runLive } from "./live.js?v=36";
+import { startBoard } from "./board.js?v=36";
+import { still, el, clamp } from "./common.js?v=36";
+import { openWindow } from "./windows.js?v=36";
+import { ask, highlight } from "./ask.js?v=36";
+import { matchAdvert, summary } from "./match.js?v=36";
+import { setupJack } from "./jack.js?v=36";
 
 const $ = (id) => document.getElementById(id);
 const all = (s, r = document) => [...r.querySelectorAll(s)];

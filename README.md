@@ -22,7 +22,7 @@ The page is two motherboards. On the first, ten parts are wired together through
 
 The page, the search, "Ask" and the job match read from that file.
 
-After changing any CSS or JavaScript, replace `v=35` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v35` in `sw.js`, so browsers never mix old and new files.
+After changing any CSS or JavaScript, replace `v=36` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v36` in `sw.js`, so browsers never mix old and new files.
 
 ## Go back to a previous design
 
