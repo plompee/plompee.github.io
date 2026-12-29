@@ -2,11 +2,10 @@
 
 The site behind [plompee.github.io](https://plompee.github.io/). Plain HTML, CSS and JavaScript, with no frameworks and no build step.
 
-It is one long page about me: a story, an "about me" section, projects, path, skills and contact.
+It is one long page about me, set like a magazine: a cover, a story, "about me", projects, path, skills and contact.
 
-- **Particle scene**: WebGL2 written from scratch in `js/particles.js`. The same dots become my name, a map of Ukraine, the UK, a neural network and a voice as you scroll. The outlines in `js/maps.js` come from Natural Earth. The ground colour changes with the story, and a tap sends a ripple through the dots. With reduced motion turned on, the shapes hold still.
-- **Skills you can throw**: a small physics solver in `js/pile.js`. Every label is a rod with round ends.
-- **Path**: scrolling down moves the years sideways. The cards come from `history` in `js/content.js`.
+- **Silk**: the moving cloth is one WebGL2 fragment shader in `js/silk.js`. It leans towards the pointer, dims behind text and stops drawing when it is out of sight. With reduced motion turned on it holds still.
+- **Type**: Bodoni Moda and Hanken Grotesk, with Playfair Display for Cyrillic. All fonts are served from `assets/fonts/`.
 - **Ask about Dima**: BM25 search over the CV and the page, in `js/ask.js`. No model, server or API key. It quotes passages and says so when nothing matches.
 - **Job match**: compares a pasted advert with the CV, in `js/match.js`. Keyword matching that also lists what is missing. The advert never leaves the browser.
 - **Talk to Jack**: a live voice call to the AI receptionist through Vapi, using a browser-safe public key restricted to this site.
@@ -14,17 +13,17 @@ It is one long page about me: a story, an "about me" section, projects, path, sk
 
 ## Add a project
 
-1. Copy one entry in the `projects` list in `js/content.js` and change the text. `color` fills its card.
+1. Copy one entry in the `projects` list in `js/content.js` and change the text.
 2. Put an 800x500 picture at `assets/video/<media>.webp`, and optionally a video at `assets/video/<media>.mp4`. With a picture only, set `still: true`.
 3. If it runs in the browser, put it in `projects/<name>/` and set `demo` to its page. It then opens in a window.
 
 The page, the search, "Ask" and the job match read from that file.
 
-After changing any CSS or JavaScript, replace `v=23` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v23` in `sw.js`, so browsers never mix old and new files.
+After changing any CSS or JavaScript, replace `v=24` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v24` in `sw.js`, so browsers never mix old and new files.
 
 ## Go back to a previous design
 
-Two older designs from December 2026 are kept as branches: `wheat` (wheat field and desktop) and `classic` (dark and lime). To restore one: `git checkout wheat -- . && git commit -m "Restore the wheat design"`.
+Older designs from December 2026 are kept as branches: `particles` (coloured dots), `wheat` (wheat field and desktop) and `classic` (dark and lime). To restore one: `git checkout wheat -- . && git commit -m "Restore the wheat design"`.
 
 ## Live demos
 
