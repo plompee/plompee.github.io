@@ -1,4 +1,5 @@
-import { TAPE, BITS, CELLS } from "./data.js?v=1";
+import { TAPE, BITS, CELLS } from "./data.js?v=2";
+import { RELEASES } from "./releases.js?v=2";
 const $ = (id) => document.getElementById(id), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const el = (tag, className, ...kids) => { const n = document.createElement(tag); if (className) n.className = className; n.append(...kids); return n; };
 const WAS = "#ffb27d", NOW = "#6fe6bd", INK = "#eef3f6";
@@ -83,29 +84,38 @@ const fit = (c, draw) => {
   c.start = () => { if (shown) return; const step = () => { shown = Math.min(n, shown + 26); paint(); if (shown < n) requestAnimationFrame(step); }; step(); };
 }
 
-/* ---------- 335 planted mistakes ---------- */
-{
-  const c = $("field"), KIND = [[2, "Shown, with an example", NOW], [1, "Said it couldn't test it", "#5b6f84"], [0, "Missed", WAS]];
-  const cells = [...CELLS].sort((a, b) => b[2] - a[2]); let cols = 1, size = 1, at = 4, only = null;
-  const colour = (k) => KIND.find((x) => x[0] === k)[2];
+/* ---------- Fields of squares: one square is one function ---------- */
+const field = ({ canvas, legend, card, cells, kinds, cols: [narrow, wide], start, about }) => {
+  const c = $(canvas), box = $(card); let cols = 1, size = 1, at = start, only = null;
+  const colour = (k) => kinds.find((x) => x[0] === k)[2];
   const paint = () => { g.clearRect(0, 0, c.clientWidth, c.clientHeight); cells.forEach((q, i) => { g.globalAlpha = only === null || q[2] === only ? 1 : .16; g.fillStyle = colour(q[2]); const p = size * .08; g.beginPath(); g.roundRect(i % cols * size + p, Math.floor(i / cols) * size + p, size - 2 * p, size - 2 * p, size * .18); g.fill(); if (i === at) { g.globalAlpha = 1; g.lineWidth = 3; g.strokeStyle = INK; g.stroke(); } }); g.globalAlpha = 1; };
-  const lay = () => { const w = c.clientWidth; cols = w < 500 ? 16 : 25; size = w / cols; c.style.height = Math.ceil(cells.length / cols) * size + "px"; };
+  const lay = () => { const w = c.clientWidth; cols = w < 500 ? narrow : wide; size = w / cols; c.style.height = Math.ceil(cells.length / cols) * size + "px"; };
   lay(); new ResizeObserver(lay).observe(c.parentElement); const g = fit(c, paint);
-  const pick = (i) => { if (i < 0 || i >= cells.length) return; at = i; const [name, kind, k, a, b, d] = cells[i], box = $("cell"), dl = el("dl");
-    if (k === 2) dl.append(el("dt", "", "Found with"), el("dd", "", a), el("dt", "", "used to"), el("dd", "was", b), el("dt", "", "now"), el("dd", "now", d));
-    box.replaceChildren(el("h3", "", name), el("p", "", `Planted: ${kind}.`), k === 2 ? dl : el("p", "", k === 1 ? `Couldn't test it: ${a || "no reason given"}.` : `Missed it. It said "no difference found".${a ? ` It noted: ${a}.` : ""}`)); paint(); };
-  const hit = (e) => { const r = c.getBoundingClientRect(); const x = Math.floor((e.clientX - r.left) / size), y = Math.floor((e.clientY - r.top) / size), i = y * cols + x; if (i !== at) pick(i); };
+  const pick = (i) => { if (i < 0 || i >= cells.length) return; at = i; box.replaceChildren(...about(cells[i])); paint(); };
+  const hit = (e) => { const r = c.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / size), y = Math.floor((e.clientY - r.top) / size), i = y * cols + x; if (i !== at && x >= 0 && x < cols) pick(i); };
   c.addEventListener("pointermove", (e) => e.pointerType === "mouse" && hit(e)); c.addEventListener("click", hit);
   c.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key]; if (d) { e.preventDefault(); pick(at + d); } });
-  for (const [k, text, col] of KIND) { const i = el("i"); i.style.background = col; const b = el("button", "", i, `${cells.filter((q) => q[2] === k).length} ${text[0].toLowerCase() + text.slice(1)}`); b.type = "button"; b.setAttribute("aria-pressed", false);
-    b.onclick = () => { only = only === k ? null : k; for (const x of $("legend").children) x.setAttribute("aria-pressed", x === b && only !== null); if (only !== null) pick(cells.findIndex((q) => q[2] === k)); else paint(); }; $("legend").append(b); }
+  for (const [k, text, col] of kinds) { const i = el("i"); i.style.background = col; const b = el("button", "", i, `${cells.filter((q) => q[2] === k).length} ${text}`); b.type = "button"; b.setAttribute("aria-pressed", false);
+    b.onclick = () => { only = only === k ? null : k; for (const x of $(legend).children) x.setAttribute("aria-pressed", x === b && only !== null); if (only !== null) pick(cells.findIndex((q) => q[2] === k)); else paint(); }; $(legend).append(b); }
   pick(at);
+};
+const example = (call, was, now) => el("dl", "", el("dt", "", "Found with"), el("dd", "", call), el("dt", "", "used to"), el("dd", "was", was), el("dt", "", "now"), el("dd", "now", now));
+const GREY = "#5b6f84";
+field({ canvas: "field", legend: "legend", card: "cell", cells: [...CELLS].sort((a, b) => b[2] - a[2]), cols: [16, 25], start: 4,
+  kinds: [[2, "shown, with an example", NOW], [1, "said it couldn't test it", GREY], [0, "missed", WAS]],
+  about: ([name, kind, k, a, b, d]) => [el("h3", "", name), el("p", "", `Planted: ${kind}.`), k === 2 ? example(a, b, d) : el("p", "", k === 1 ? `Couldn't test it: ${a || "no reason given"}.` : `Missed it. It said "no difference found".${a ? ` It noted: ${a}.` : ""}`)] });
+{
+  const cells = RELEASES.flatMap(([pack, from, to, list]) => list.map(([name, k, ...rest]) => [name, `${pack} ${from} to ${to}`, k, ...rest]));
+  field({ canvas: "real-field", legend: "real-legend", card: "real-cell", cells, cols: [28, 50], start: cells.findIndex((q) => q[3] === "fractional(-2.8)"),
+    kinds: [[2, "behave differently", NOW], [0, "no difference found", "#2f3d4c"], [1, "couldn't be tested", GREY]],
+    about: ([name, pack, k, a, b, d]) => [el("h3", "", name), el("p", "", pack), k === 2 ? example(a, b, d) : el("p", "", k === 1 ? `Couldn't be tested: ${a || "no reason given"}.` : "Its code changed, but no difference was found.")] });
 }
 
 /* ---------- Ways to use it ---------- */
 {
   const ways = [
     ["Your changes", "Run it in the project's folder, before you commit or approve anything.", "usedto                       # your uncommitted changes\nusedto main                  # your working copy against main\nusedto main...my-branch      # what a branch changes\nusedto --tests \"pytest -q\"   # also use the inputs your tests send"],
+    ["With an AI assistant", "After each turn, the assistant hears which calls now behave differently. It has to fix the code or tell you what changed. This is new in version 0.5.0. So far I have run it in Claude Code, with a stand-in for the model. The Codex and Cursor versions follow their documentation and haven't been tried yet.", "pip install git+https://github.com/plompee/usedto\n\n# then one of these, in your project's folder\nusedto agent install claude   # Claude Code\nusedto agent install codex    # Codex, then approve it there with /hooks\nusedto agent install cursor   # Cursor"],
     ["Write tests", "It turns the examples into ordinary pytest tests. They pass on the old version and fail on the new one until the difference is gone.", "usedto --write-tests tests/test_before.py"],
     ["Before every commit", "With pre-commit, add this to .pre-commit-config.yaml. It shows the findings and doesn't block the commit.", "repos:\n  - repo: https://github.com/plompee/usedto\n    rev: a2750f36246b3502e4db2827fca77a0626580fb3\n    hooks:\n      - id: usedto"],
     ["Pull requests", "The findings appear as one comment, updated on every push.", "on: pull_request\npermissions: { contents: read, pull-requests: write }\njobs:\n  usedto:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n      - uses: actions/setup-python@v6\n        with: { python-version: \"3.13\" }\n      - run: pip install -e .       # whatever your code needs to be imported\n      - uses: plompee/usedto@main\n        with: { tests: \"pytest -q\" }"],

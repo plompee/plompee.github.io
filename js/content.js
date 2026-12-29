@@ -12,7 +12,8 @@ export const projects = [
     summary: "A git diff that shows what your Python code used to do, and what it does now. Made for reviewing code you didn't write yourself, like code from an AI.",
     points: [
       "It runs the old and the new version on the same inputs and shows the simplest one where they disagree, and the edit that caused it.",
-      "Measured on Python's standard library: of 335 planted mistakes it showed 213 with an example, said it couldn't test 88 and missed 34. No false alarms in 95 harmless renames.",
+      "Measured on Python's standard library: of 335 planted mistakes it showed 212 with an example, said it couldn't test 90 and missed 33. No false alarms in 95 harmless renames.",
+      "Tried on 50 real updates of 25 well-known Python packages: it showed a changed result in 352 of 996 changed functions.",
       "Understands projects of several files and can turn what it finds into pytest tests. Runs on the command line, on pull requests and in the browser.",
     ],
     tech: ["Python", "Fuzzing", "Pyodide", "GitHub Actions"],

@@ -1,9 +1,9 @@
 // Draws the two boards behind the page and flies the camera over them as you scroll.
 // The first one (diagram.js) shows how the projects work, the second (path.js) how Dima got here.
-import { T, V, ease } from "./parts.js?v=38";
-import { diagram } from "./diagram.js?v=38";
-import { pathBoard } from "./path.js?v=38";
-import { clamp, still } from "./common.js?v=38";
+import { T, V, ease } from "./parts.js?v=39";
+import { diagram } from "./diagram.js?v=39";
+import { pathBoard } from "./path.js?v=39";
+import { clamp, still } from "./common.js?v=39";
 const BG = 0x020303;
 
 export async function startBoard(canvas, { stops, ...rest }) {

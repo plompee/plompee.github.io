@@ -15,13 +15,13 @@
 <link rel="canonical" href="https://plompee.github.io/usedto/">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
   <a class="logo" href="#main" aria-label="usedto, to the top"><img src="mark.svg" alt="" width="30" height="30">usedto</a>
-  <nav aria-label="Main"><a href="#try">Try it</a><a href="#how">How it works</a><a href="#results-measured">Results</a><a href="#use">Use it</a></nav>
+  <nav aria-label="Main"><a href="#try">Try it</a><a href="#how">How it works</a><a href="#real">Results</a><a href="#use">Use it</a></nav>
   <a class="gh" href="https://github.com/plompee/usedto" target="_blank" rel="noopener">GitHub</a>
 </header>
 <main id="main">
@@ -71,19 +71,34 @@
       <li><div><h3>Search</h3><p>An input that reaches new lines is kept and changed a little to make the next ones. Every dot here is one input.</p></div>
         <div class="art"><canvas id="dots" role="img" aria-label="2,195 dots, one for each input. 918 are lit because the results differed."></canvas><p class="note">2,195 inputs tried. The <b class="now">918 lit ones</b> gave a different result.</p></div></li>
       <li><div><h3>Boil it down</h3><p>Nobody wants to read 918 examples. Differences of the same kind are grouped, and each one is shrunk to the simplest input that still shows it.</p></div>
-        <div class="art shrink"><code>price(1.5, 'SAVE10', 0)</code><code>price(1.5, 'SAVE10')</code><code>price(0.0, 'SAVE10')</code></div></li>
+        <div class="art shrink"><code>price(2.0, 'SAVE10', 2)</code><code>price(2.0, 'SAVE10')</code><code>price(0.0, 'SAVE10')</code></div></li>
       <li><div><h3>Name the edit</h3><p>Each edit is undone on its own. If the old result comes back and the other results stay as they were, that edit is the reason.</p></div>
         <div class="art undo"><p><code><s>code.upper()</s> <u>code</u></code> put back</p><p><code>price(0.0, 'save10')</code> <span class="flip"><b class="new">-10.0</b><b class="was">0.0</b></span></p></div></li>
     </ol>
+  </section>
+
+  <section class="wrap" id="real">
+    <h2>What changed in packages you know</h2>
+    <p class="sub">I ran it on 50 real updates of 25 well-known Python packages. A change in behaviour is not the same as a bug, and many of these were probably made on purpose.</p>
+    <ul class="known">
+      <li><h3>humanize <span>4.15 to 4.16</span></h3><code>fractional(-2.8)</code><p><b class="was">'-2 -4/5'</b> <b class="now">'-2 4/5'</b></p></li>
+      <li><h3>boltons <span>26.1 to 26.2</span></h3><code>pluralize('x')</code><p><b class="was">'xs'</b> <b class="now">'xes'</b></p></li>
+      <li><h3>boltons <span>26.1 to 26.2</span></h3><code>xfrange(1, step=0.1)</code><p><b class="was">11 numbers</b> <b class="now">10 numbers</b></p></li>
+      <li><h3>Jinja <span>3.1.4 to 3.1.5</span></h3><code>urlize('@@c.d', extra_schemes=[])</code><p><b class="was">a mail link</b> <b class="now">plain text</b></p></li>
+    </ul>
+    <p class="after wide">All 996 functions that changed in those updates are below. Pick one to see the call.</p>
+    <div class="legend" id="real-legend" role="group" aria-label="Show one group"></div>
+    <div class="field"><canvas id="real-field" tabindex="0" role="img" aria-label="996 squares: 352 behave differently, 396 no difference found, 248 could not be tested. Use the arrow keys to look at each one."></canvas><div class="card" id="real-cell" aria-live="polite"></div></div>
+    <p class="after">To check the 352, I ran those calls again in plain Python, without usedto. 327 gave different answers there too. The other 25 are mostly differences that a simple check can't see, such as a renamed class.</p>
   </section>
 
   <section class="wrap" id="results-measured">
     <h2>335 planted mistakes, and how many it caught</h2>
     <p class="sub">I put one mistake each into 335 functions of Python's standard library: a forgotten line, a missing <code>else</code>, swapped arguments. Every square is one of them.</p>
     <div class="legend" id="legend" role="group" aria-label="Show one group"></div>
-    <div class="field"><canvas id="field" tabindex="0" role="img" aria-label="335 squares: 213 shown with an example, 88 it said it could not test, 34 missed. Use the arrow keys to look at each one."></canvas><div class="card" id="cell" aria-live="polite"></div></div>
+    <div class="field"><canvas id="field" tabindex="0" role="img" aria-label="335 squares: 212 shown with an example, 90 it said it could not test, 33 missed. Use the arrow keys to look at each one."></canvas><div class="card" id="cell" aria-live="polite"></div></div>
     <p class="after">To check for false alarms, I also renamed variables in 95 functions, which changes nothing. It reported 0 differences: 84 came back as the same, and it said it couldn't test 11.</p>
-    <p class="after">The numbers aren't fully blind, because I looked at the misses and then improved the search in general ways. On <a href="https://github.com/plompee/hijack-bench" target="_blank" rel="noopener">Hijack Bench</a>, a small project of mine, it showed 27 of 60 mistakes on its own and 34 with help from the project's tests. <a href="https://github.com/plompee/usedto/tree/main/results" target="_blank" rel="noopener">Every case is public</a>.</p>
+    <p class="after">The numbers aren't fully blind, because I looked at the misses and then improved the search in general ways. On <a href="https://github.com/plompee/hijack-bench" target="_blank" rel="noopener">Hijack Bench</a>, a small project of mine, it showed 27 of 60 mistakes on its own and 34 with help from the project's tests. <a href="https://github.com/plompee/usedto/tree/main/results" target="_blank" rel="noopener">Every case is public</a>. All results here were measured with version 0.5.0.</p>
   </section>
 
   <section class="wrap" id="use">
@@ -110,8 +125,8 @@
 </main>
 <footer class="wrap"><p>Made by <a href="https://plompee.github.io/" target="_top">Dima Livak</a>, a Computer Science and AI student at the University of Kent. MIT licence.</p></footer>
 <div id="toast" role="status"></div>
-<script src="../projects/usedto/bundle.js?v=4" defer></script>
-<script src="../projects/usedto/app.js?v=4" defer></script>
-<script type="module" src="site.js?v=1"></script>
+<script src="../projects/usedto/bundle.js?v=5" defer></script>
+<script src="../projects/usedto/app.js?v=5" defer></script>
+<script type="module" src="site.js?v=2"></script>
 </body>
 </html>
