@@ -124,6 +124,7 @@ pre,.term,code{font-variant-ligatures:none}.want{text-wrap:balance}
 .win .btn:not(.main), .win .btn.main { font-size: 16px; }
 
 @media(max-width:1330px){.wire{left:5px}.solid .sec::before{width:11px;height:11px;border-width:2px;left:1px}}
+.btn.cmd{font:500 14.5px/1 "JetBrains Mono",monospace;border-style:dashed}.btn.cmd::before{content:"$";color:var(--accent);margin-right:9px}.help .btn.cmd{margin-top:14px}
 @media(max-width:900px){.bar nav,.bar kbd{display:none}.bar{gap:8px}.bar .to-contact{display:inline-flex}.match,.me-grid,.lab,.sort{grid-template-columns:minmax(0,1fr)}.sort .view{height:180px;min-height:0;margin-top:14px}.cell{padding:15px}pre{font-size:13.5px}.panel .btn{padding:0 15px;font-size:16px}#project-list .acts{gap:8px}.more{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.term{margin:0 -6px;font-size:15px}.view{height:230px}}
 @media(max-width:340px){.bar{gap:4px}.bar .btn{padding:0 11px}pre{font-size:12px}.panel .tech{display:none}}
 @media(max-width:760px){.win{inset:0!important;width:auto!important;height:auto!important;border-radius:0}.win-top{height:calc(54px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}.win .max,.win-grip{display:none}.lights button{width:44px;height:44px}.lights i{width:24px;height:24px}.lights .cls i{font-size:20px}}

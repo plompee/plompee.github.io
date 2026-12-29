@@ -1,7 +1,7 @@
 // What makes the project board readable: the data that travels between the parts,
 // and a small mechanism on every part that shows its job.
-import { T, V, add, slab, flat, print, rubik, mat, glow, many, put, cube, ease } from "./parts.js?v=36";
-import { clamp } from "./common.js?v=36";
+import { T, V, add, slab, flat, print, rubik, mat, glow, many, put, cube, ease } from "./parts.js?v=37";
+import { clamp } from "./common.js?v=37";
 
 // A label that rides the copper. One mesh per text, made when it is first needed.
 export const packets = (scene) => {

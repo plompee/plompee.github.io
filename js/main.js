@@ -1,11 +1,11 @@
-import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=36";
-import { maze, learner, sorter, source, run as runLive } from "./live.js?v=36";
-import { startBoard } from "./board.js?v=36";
-import { still, el, clamp } from "./common.js?v=36";
-import { openWindow } from "./windows.js?v=36";
-import { ask, highlight } from "./ask.js?v=36";
-import { matchAdvert, summary } from "./match.js?v=36";
-import { setupJack } from "./jack.js?v=36";
+import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=37";
+import { maze, learner, sorter, source, run as runLive } from "./live.js?v=37";
+import { startBoard } from "./board.js?v=37";
+import { still, el, clamp } from "./common.js?v=37";
+import { openWindow } from "./windows.js?v=37";
+import { ask, highlight } from "./ask.js?v=37";
+import { matchAdvert, summary } from "./match.js?v=37";
+import { setupJack } from "./jack.js?v=37";
 
 const $ = (id) => document.getElementById(id);
 const all = (s, r = document) => [...r.querySelectorAll(s)];
@@ -16,6 +16,7 @@ const outside = (href) => (href.startsWith("http") ? { target: "_blank", rel: "n
 let toastTimer;
 const toast = (text) => { $("toast").textContent = text; $("toast").classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("on"), 2600); };
 const copy = async (text, done) => { try { await navigator.clipboard.writeText(text); toast(done); } catch { toast("Copying is blocked here. Please select the text instead."); } };
+const installer = (p) => (p.install ? [el("button", { type: "button", className: "btn cmd", title: "Copy this command", textContent: p.install, onclick: () => copy(p.install, "Command copied") })] : []);
 const goTo = (id) => $(id).scrollIntoView({ behavior: still ? "auto" : "smooth" });
 
 /* ---------- Windows ---------- */
@@ -35,6 +36,7 @@ const details = (p) => {
     el("h3", { textContent: p.name }), el("p", { textContent: p.summary }), el("p", { className: "note", textContent: "Built with " + p.tech.join(", ") }),
     el("ul", { className: "pts" }, ...p.points.map((t) => el("li", { textContent: t }))),
     ...(steps ? [el("h3", { textContent: "How it works" }), steps] : []),
+    ...installer(p),
     ...(links.length ? [el("p", { className: "links" }, ...links.map((l) => el("a", { href: l.href, textContent: l.label, ...outside(l.href) })))] : [])) });
 };
 const install = () => {
@@ -82,6 +84,7 @@ projects.forEach((p, i) => {
   acts.append(el("button", { type: "button", className: acts.children.length ? "btn" : "btn main", textContent: "Look inside", onclick: () => details(p) }));
   const code = p.links.find((l) => l.label === "Source code");
   if (code && !p.call) acts.append(el("a", { className: "btn", href: code.href, textContent: "Code", ...outside(code.href) }));
+  acts.append(...installer(p));
   const card = el("article", { className: "stop", id: p.id }, el("div", { className: "panel" }, el("p", { className: "kind", textContent: p.kind }), el("h3", { textContent: p.name }), el("p", { textContent: p.summary }), el("p", { className: "tech", textContent: p.tech.join(", ") }), el("p", { className: "step" }, el("i", { textContent: "1" }), el("span", { textContent: p.run[0][1] })), acts));
   card.dataset.stop = "p" + i; $("project-list").append(card);
 });

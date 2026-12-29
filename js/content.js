@@ -8,6 +8,29 @@ export const EMAIL = "dimalivakd@gmail.com";
 
 export const projects = [
   {
+    id: "usedto", name: "usedto", kind: "Developer tool",
+    summary: "A git diff that shows what your Python code used to do, and what it does now. Made for reviewing code you didn't write yourself, like code from an AI.",
+    points: [
+      "It runs the old and the new version on the same inputs and shows the simplest one where they disagree, and the edit that caused it.",
+      "Measured on Python's standard library: of 335 planted mistakes it showed 213 with an example, said it couldn't test 88 and missed 34. No false alarms in 95 harmless renames.",
+      "Understands projects of several files and can turn what it finds into pytest tests. Runs on the command line, on pull requests and in the browser.",
+    ],
+    tech: ["Python", "Fuzzing", "Pyodide", "GitHub Actions"],
+    run: [["files", "It takes the old and new code", "Old and new"], ["search", "It tries thousands of inputs", "price(0.1, 10)"], ["rules", "It compares both results", "0.09 or 0.1?"], ["person", "You see which edit did it", "What broke"]],
+    media: "usedto", still: true, caption: "Screenshot of the live demo",
+    demo: "projects/usedto/index.html",
+    how: [
+      ["Find the changes", "Both versions are parsed. Comments, layout and docstrings do not count.", "source.py"],
+      ["Make inputs", "They come from type hints, from how the code uses each value and from numbers written in the code.", "guess.py"],
+      ["Search", "Inputs that reach new lines are kept and changed a little to make the next ones.", "explore.py"],
+      ["Compare", "Return values, errors, printed text and changed arguments all count. Every difference is run again.", "runner.py"],
+      ["Boil down", "Each difference is shrunk to the simplest input that still shows it.", "guess.py"],
+      ["Name the edit", "Each edit is undone on its own. If the old result comes back, that edit is the reason.", "blame.py"],
+    ],
+    install: "pip install usedto",
+    links: [{ label: "Source code", href: "https://github.com/plompee/usedto" }, { label: "Python package on PyPI", href: "https://pypi.org/project/usedto/" }],
+  },
+  {
     id: "plomp-agent", name: "Plomp Agent", kind: "Phone agent for tradespeople",
     summary: "An AI agent that answers the phone when a tradesperson can't. It asks questions, pencils in a visit and sends a summary. Early version, no customers yet.",
     points: [
@@ -66,28 +89,6 @@ export const projects = [
       ["One result", "The approved work is combined into a single dossier.", "src/engine.js"],
     ],
     links: [{ label: "Ask me for a demo", href: "#contact" }],
-  },
-  {
-    id: "usedto", name: "usedto", kind: "Developer tool",
-    summary: "A git diff that shows what your Python code used to do, and what it does now. Made for reviewing code you didn't write yourself, like code from an AI.",
-    points: [
-      "It runs the old and the new version on the same inputs and shows the simplest one where they disagree, and the edit that caused it.",
-      "Measured on Python's standard library: of 335 planted mistakes it showed 213 with an example, said it couldn't test 88 and missed 34. No false alarms in 95 harmless renames.",
-      "Understands projects of several files and can turn what it finds into pytest tests. Runs on the command line, on pull requests and in the browser.",
-    ],
-    tech: ["Python", "Fuzzing", "Pyodide", "GitHub Actions"],
-    run: [["files", "It takes the old and new code", "Old and new"], ["search", "It tries thousands of inputs", "price(0.1, 10)"], ["rules", "It compares both results", "0.09 or 0.1?"], ["person", "You see which edit did it", "What broke"]],
-    media: "usedto", still: true, caption: "Screenshot of the live demo",
-    demo: "projects/usedto/index.html",
-    how: [
-      ["Find the changes", "Both versions are parsed. Comments, layout and docstrings do not count.", "source.py"],
-      ["Make inputs", "They come from type hints, from how the code uses each value and from numbers written in the code.", "guess.py"],
-      ["Search", "Inputs that reach new lines are kept and changed a little to make the next ones.", "explore.py"],
-      ["Compare", "Return values, errors, printed text and changed arguments all count. Every difference is run again.", "runner.py"],
-      ["Boil down", "Each difference is shrunk to the simplest input that still shows it.", "guess.py"],
-      ["Name the edit", "Each edit is undone on its own. If the old result comes back, that edit is the reason.", "blame.py"],
-    ],
-    links: [{ label: "Source code", href: "https://github.com/plompee/usedto" }],
   },
   {
     id: "glassbox", name: "Glassbox Transformer", kind: "Inside a language model",
