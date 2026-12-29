@@ -1,15 +1,13 @@
-import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=25";
-import { startSilk } from "./silk.js?v=25";
-import { openWindow } from "./windows.js?v=25";
-import { ask, highlight } from "./ask.js?v=25";
-import { matchAdvert, summary } from "./match.js?v=25";
-import { setupJack } from "./jack.js?v=25";
+import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=26";
+import { call, agents, arcs, graph, maze, learner, run as runScenes } from "./scenes.js?v=26";
+import { still, el, clamp } from "./common.js?v=26";
+import { openWindow } from "./windows.js?v=26";
+import { ask, highlight } from "./ask.js?v=26";
+import { matchAdvert, summary } from "./match.js?v=26";
+import { setupJack } from "./jack.js?v=26";
 
 const $ = (id) => document.getElementById(id);
 const all = (s, r = document) => [...r.querySelectorAll(s)];
-const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const root = document.documentElement;
 const phone = () => innerWidth <= 760;
 const outside = (href) => (href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {});
@@ -26,7 +24,7 @@ const picture = (m) => {
   return box;
 };
 const details = (p) => {
-  const steps = p.how && el("ol", { className: "steps" }, ...p.how.map(([title, text, file], i) => {
+  const steps = p.how && el("ol", { className: "how" }, ...p.how.map(([title, text, file], i) => {
     const li = el("li", {}, el("h4", { textContent: title }), el("p", { textContent: text }), ...(file ? [el("code", { textContent: file })] : []));
     li.style.setProperty("--i", i);
     return li;
@@ -75,31 +73,48 @@ for (const d of demos) apps[d.id] = () => openWindow({ id: d.id, title: d.name, 
 for (const p of projects) if (p.demo) apps[p.id] = () => openWindow({ id: p.id, title: p.name, src: p.demo, width: 1100, height: 760 });
 document.addEventListener("click", (e) => { const o = e.target.closest("[data-open]"); if (o) apps[o.dataset.open]?.(); });
 
+/* ---------- The living wall ---------- */
+call();
+const learning = el("small", { textContent: "Learning" }), web = graph(), view = web.firstChild;
+view.setAttribute("viewBox", "0 48 560 282"); view.setAttribute("preserveAspectRatio", "xMidYMid slice");
+const tile = (scene, title, note, open) => { const b = el("button", { type: "button" }, el("b", { textContent: title })); b.dataset.open = open; return el("div", { className: "tile live" }, scene, el("div", { className: "cap-in" }, b, note)); };
+const jack = el("button", { type: "button", className: "tile jack" }, el("span", { className: "eq", ariaHidden: "true" }, ...[...Array(9)].map((_, i) => el("i", { style: `animation-delay:${-(i * 37 % 11) / 10}s;animation-duration:${.7 + (i * 5 % 7) / 10}s` }))), "Talk to Jack, my AI receptionist");
+jack.dataset.open = "jack";
+$("top").append(tile(maze(), "Pathfinding", el("small", { textContent: "Draw walls on it" }), "paths"), tile(learner(learning), "Neural network", learning, "neural"), tile(web, "Vector search", el("small", { textContent: "Written from scratch" }), "smallworld"), jack);
+const names = skills.map((s) => s.name), half = Math.ceil(names.length / 2);
+const rows = [names.slice(0, half), names.slice(half)].map((l) => { const u = el("ul", {}, ...[...l, ...l].map((t) => el("li", { textContent: t }))); $("band").append(u); return u; });
+
 /* ---------- Content ---------- */
-projects.forEach((p, i) => {
-  const pic = picture(p);
-  pic.append(el("span", { textContent: p.caption }));
+const art = { "london-ops": agents, glassbox: arcs, smallworld: graph };
+const tone = [["#1c1a26", "#fff"], ["#9d7bff", "#0a0a0c"], ["#f1eeff", "#0a0a0c"], ["#2f1f6b", "#fff"]];
+const cards = projects.map((p, i) => {
   const acts = el("div", { className: "acts" });
   if (p.call) acts.append(el("button", { type: "button", className: "btn main", textContent: "Call him", onclick: apps.jack }));
   if (p.demo) acts.append(el("button", { type: "button", className: "btn main", textContent: p.demoLabel || "Try it", onclick: apps[p.id] }));
   acts.append(el("button", { type: "button", className: acts.children.length ? "btn" : "btn main", textContent: "Look inside", onclick: () => details(p) }));
   const code = p.links.find((l) => l.label === "Source code");
   if (code && !p.call) acts.append(el("a", { className: "btn", href: code.href, textContent: "Code", ...outside(code.href) }));
-  const card = el("article", { className: "proj " + (i < 3 ? "spread" : "row rise"), id: p.id },
-    el("div", { className: "txt" }, el("p", { className: "kind", textContent: p.kind }), el("h3", { textContent: p.name }), el("p", { className: "sum", textContent: p.summary }), el("p", { className: "tech", textContent: p.tech.join(", ") }), acts), pic);
+  const card = el("article", { className: "card" + (i % 4 === 1 || i % 4 === 2 ? " dark" : ""), id: p.id },
+    el("div", { className: "txt" }, el("p", { className: "kind", textContent: p.kind }), el("h3", { textContent: p.name }), el("p", { className: "sum", textContent: p.summary }), el("p", { className: "point", textContent: p.points[0] }), el("p", { className: "tech", textContent: p.tech.join(", ") }), acts), (art[p.id] || picture)(p));
+  card.style.setProperty("--b", tone[i % 4][0]); card.style.setProperty("--c", tone[i % 4][1]);
   $("project-list").append(card);
+  return card;
 });
 for (const d of demos) {
-  const b = el("button", { type: "button", className: "demo" }, picture(d), el("b", { textContent: d.name }), el("small", { textContent: d.text }));
+  const b = el("button", { type: "button", className: "demo rise" }, picture(d), el("b", { textContent: d.name }), el("small", { textContent: d.text }));
   b.dataset.open = d.id;
   $("demo-list").append(b);
 }
-for (const h of history) {
-  const li = el("li", {}, el("div", {}, el("time", { textContent: h.when }), el("h3", { textContent: h.what }), el("p", { textContent: h.where }), el("p", { textContent: h.text })));
-  li.dataset.year = h.when.slice(3, 7); $("history-list").append(li);
-}
+/* Every job and course sits on one time axis, so overlaps are visible. */
+const year = (s) => { const [mm, yy] = s.split("/").map(Number); return yy + (mm - 1) / 12; }, first = 2016, last = 2027;
+const bars = history.map((h) => {
+  const [from, to] = h.when.split(" to "), at = (v) => (v - first) / (last - first) * 100, l = at(year(from)), e = at(to === "now" ? last : year(to) + 1 / 12);
+  const li = el("li", { className: "step" + (/Computer|AI|Digital/.test(h.what) ? " ai" : "") }, el("div", {}, el("time", { textContent: h.when }), el("h3", { textContent: h.what })), el("div", {}, el("p", { className: "where", textContent: h.where }), el("p", { textContent: h.text })), el("em", { ariaHidden: "true" }));
+  li.style.setProperty("--l", l + "%"); li.style.setProperty("--w", e - l + "%");
+  $("history-list").append(li); return li;
+});
 const showSkill = (s, b) => { all("button", $("skill-list")).forEach((x) => x.setAttribute("aria-pressed", x === b)); $("skill-proof").textContent = s.proof; };
-for (const s of skills) { const b = el("button", { type: "button", textContent: s.name, onclick: () => showSkill(s, b) }); $("skill-list").append(b, " "); }
+for (const s of skills) { const b = el("button", { type: "button", textContent: s.name, onclick: () => showSkill(s, b) }); $("skill-list").append(b); }
 showSkill(skills[0], $("skill-list").firstChild);
 setupJack($("talk-jack"), $("talk-jack-status"));
 
@@ -131,61 +146,32 @@ tick(); setInterval(tick, 5000);
 $("lit").replaceChildren(...$("lit").textContent.split(" ").flatMap((w) => [el("span", { textContent: w }), " "]));
 const litWords = all("span", $("lit"));
 
-/* ---------- Scroll motion ---------- */
-let count = 0;
-const split = (node) => [...node.childNodes].flatMap((c) => {
-  if (c.nodeType !== 3) { c.replaceChildren(...split(c)); return [c]; }
-  return c.textContent.split(/(\s+)/).filter(Boolean).map((w) => { if (!w.trim()) return " "; const inner = el("i", { textContent: w }); inner.style.setProperty("--d", count++); return el("span", { className: "w" }, inner); });
-});
-for (const h of all("[data-split]")) { count = 0; h.replaceChildren(...split(h)); }
-const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -12%" });
-if (!still) { root.classList.add("anim"); all("[data-split], .rise").forEach((h) => seen.observe(h)); }
-
-const scenes = all(".scene"), pics = all(".spread .pic"), years = all("li", $("history-list")), bar = document.querySelector(".bar"), after = document.querySelector(".after"), end = $("contact");
-let lastY = scrollY, queued = false;
-const onScroll = () => {
-  queued = false;
-  const y = scrollY, vh = innerHeight;
-  if (Math.abs(y - lastY) > 6) { bar.classList.toggle("up", y > lastY && y > 200); lastY = y; }
-  if (still) return;
-  if (y < vh) { $("name").style.transform = `translate3d(0,${(y * .28).toFixed(1)}px,0) scale(${(1 + y / vh * .22).toFixed(4)})`; $("name").style.opacity = clamp(1.15 - y / vh * 1.3); }
-  const lit = $("lit").getBoundingClientRect(), glow = clamp((vh * .85 - lit.top) / (lit.height + vh * .3)) * litWords.length;
-  litWords.forEach((w, i) => w.classList.toggle("on", i < glow));
-  scenes.forEach((s, i) => {
-    const r = s.getBoundingClientRect();
-    if (r.bottom < -vh || r.top > vh * 1.5) return;
-    const enter = clamp((vh * .75 - r.top) / (vh * .5)), leave = clamp((r.bottom - vh * .55) / (vh * .35)), box = s.firstElementChild;
-    box.style.setProperty("--show", Math.min(enter, leave).toFixed(3));
-    box.style.setProperty("--shift", ((1 - enter) * (i % 2 ? 1 : -1) * 16).toFixed(2) + "vw");
+/* ---------- Motion ---------- */
+const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -8%" });
+const steps = all(".scene-step"), story = $("story-line"), pinned = matchMedia("(min-height: 620px)");
+if (!still) {
+  root.classList.add("anim"); all(".rise").forEach((h) => seen.observe(h)); runScenes();
+  requestAnimationFrame(function frame(t) {
+    requestAnimationFrame(frame);
+    const vh = innerHeight, box = (n) => n.getBoundingClientRect(), near = (r) => r.bottom > 0 && r.top < vh;
+    // Read every position first, then write, so the browser lays the page out once.
+    const band = box($("band")), line = box(story), lit = box($("lit")), work = box($("project-list")), path = box($("history-list"));
+    const tops = near(work) && pinned.matches ? cards.map((c) => box(c).top) : null, marks = near(line) ? steps.map((s) => box(s).top) : null, lines = near(path) ? bars.map((b) => box(b).top) : null, wide = near(band) ? rows.map((u) => u.scrollWidth / 2) : null;
+    wide?.forEach((w, i) => { const x = ((t * .035 + scrollY * .5) % w + w) % w; rows[i].style.transform = `translateX(${i ? x - w : -x}px)`; });
+    tops?.forEach((_, i) => { if (i === cards.length - 1) return; const k = clamp(1 - (tops[i + 1] - 66) / (vh - 90)); cards[i].style.transform = k ? `scale(${1 - k * .07})` : ""; cards[i].style.filter = k > .01 ? `brightness(${1 - k * .55})` : ""; });
+    if (marks) { story.style.setProperty("--p", clamp((vh * .62 - line.top) / line.height)); steps.forEach((s, i) => s.classList.toggle("on", marks[i] < vh * .62)); }
+    lines?.forEach((y, i) => bars[i].style.setProperty("--k", clamp((vh * .98 - y) / (vh * .4))));
+    if (near(lit)) { const glow = clamp((vh * .92 - lit.top) / (lit.height + vh * .25)) * litWords.length; litWords.forEach((w, i) => w.classList.toggle("on", i < glow)); }
   });
-  for (const p of pics) { const r = p.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) p.style.setProperty("--y", (((r.top + r.height / 2) / vh - .5) * -9).toFixed(2) + "%"); }
-  for (const li of years) { const r = li.getBoundingClientRect(); if (r.bottom > -50 && r.top < vh + 50) li.style.setProperty("--heat", clamp(1.25 - Math.abs((r.top + r.height / 2) / vh - .5) * 2.6).toFixed(3)); }
-};
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } };
-addEventListener("scroll", queue, { passive: true }); addEventListener("resize", queue); onScroll();
-
-if (matchMedia("(hover: hover) and (pointer: fine)").matches && !still) {
-  const reel = $("demo-list"); let from = null, moved = false;
-  reel.addEventListener("pointerdown", (e) => { if (e.button === 0) { from = [e.clientX, reel.scrollLeft]; moved = false; } });
-  addEventListener("pointermove", (e) => { if (!from) return; const d = e.clientX - from[0]; if (Math.abs(d) > 6) { moved = true; reel.classList.add("drag"); } if (moved) reel.scrollLeft = from[1] - d; });
-  addEventListener("pointerup", () => { if (from) { from = null; setTimeout(() => reel.classList.remove("drag")); } });
-  reel.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-}
-// Bright on the cover and at the end, dimmer behind the story, off under the dark sections.
-const light = () => {
-  const vh = innerHeight, a = after.getBoundingClientRect().top, e = end.getBoundingClientRect().top;
-  if (e < vh * 1.6) return clamp((vh * 1.5 - e) / vh);
-  return a < 0 ? 0 : Math.min(1 - clamp(scrollY / vh) * .55, clamp(a / vh + .1));
-};
-if (!startSilk($("silk"), light)) root.classList.add("flat");
+} else { steps.forEach((s) => s.classList.add("on")); }
 
 const spy = new IntersectionObserver((list) => list.forEach((e) => document.querySelector(`.bar nav a[href="#${e.target.id}"]`)?.classList.toggle("on", e.isIntersecting)), { rootMargin: "-45% 0px -50%" });
-["story", "about", "projects", "path", "contact"].forEach((id) => spy.observe($(id)));
+["projects", "about", "path", "contact"].forEach((id) => spy.observe($(id)));
 
 /* ---------- Ask ---------- */
 const doAsk = (q) => {
   q = q.trim(); if (!q) return;
-  const { hits, query } = ask(q), out = $("ask-out"), mine = el("p", { className: "me", textContent: q });
+  const { hits, query } = ask(q), out = $("ask-out"), mine = el("p", { className: "me-q", textContent: q });
   out.append(mine);
   if (!hits.length) out.append(el("div", { className: "hit" }, "That isn't on my CV or this page, so I won't guess. ", el("a", { href: `mailto:${EMAIL}?subject=${encodeURIComponent(q)}`, textContent: "Email me the question" }), "."));
   hits.forEach((h, i) => { const d = el("div", { className: "hit" }, highlight(h.text, query), el("footer", { textContent: "From: " + h.src })); d.style.animationDelay = i * .12 + .15 + "s"; out.append(d); });
@@ -202,7 +188,7 @@ const commands = [
   ...demos.map((d) => [d.name, "Opens a window", apps[d.id], "demo play " + d.text]),
   ["Call Jack", "Live voice demo", apps.jack, "phone voice receptionist"],
   ["Open my CV", "PDF", apps.cv, "resume curriculum"],
-  ["My story", "Section", () => goTo("story"), "about ukraine"],
+  ["My story", "Section", () => goTo("about"), "about ukraine"],
   ["About me", "Section", () => goTo("about"), "languages five guys who"],
   ["My path", "Section", () => goTo("path"), "work history university experience education"],
   ["Skills", "Section", () => goTo("skills"), "tools"],

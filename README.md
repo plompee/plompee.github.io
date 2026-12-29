@@ -2,10 +2,11 @@
 
 The site behind [plompee.github.io](https://plompee.github.io/). Plain HTML, CSS and JavaScript, with no frameworks and no build step.
 
-It is one long page about me, set like a magazine: a cover, a story, "about me", projects, path, skills and contact.
+It is one long page: a wall of running projects, one call drawn as a diagram, project cards that stack as you scroll, "about me", path, skills, a question box and contact.
 
-- **Silk**: the moving cloth is one WebGL2 fragment shader in `js/silk.js`. It leans towards the pointer, dims behind text and stops drawing when it is out of sight. With reduced motion turned on it holds still. Its colours are in `COLOURS`.
-- **Type**: Bodoni Moda and Hanken Grotesk, with Playfair Display for Cyrillic. All fonts are served from `assets/fonts/`.
+- **The wall**: `js/scenes.js` runs a pathfinding search, a small neural network learning from scratch, a vector search and a sample phone call. Each one stops drawing when it is out of sight. The call is made up and labelled as such.
+- **The diagram**: `js/scheme.js` draws how Plomp Agent handles one call as you scroll.
+- **Type and colour**: Geist, served from `assets/fonts/`. The palette is at the top of `site.css`. With reduced motion turned on, everything holds still.
 - **Ask about Dima**: BM25 search over the CV and the page, in `js/ask.js`. No model, server or API key. It quotes passages and says so when nothing matches.
 - **Job match**: compares a pasted advert with the CV, in `js/match.js`. Keyword matching that also lists what is missing. The advert never leaves the browser.
 - **Talk to Jack**: a live voice call to the AI receptionist through Vapi, using a browser-safe public key restricted to this site.
@@ -19,11 +20,11 @@ It is one long page about me, set like a magazine: a cover, a story, "about me",
 
 The page, the search, "Ask" and the job match read from that file.
 
-After changing any CSS or JavaScript, replace `v=25` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v25` in `sw.js`, so browsers never mix old and new files.
+After changing any CSS or JavaScript, replace `v=26` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v26` in `sw.js`, so browsers never mix old and new files.
 
 ## Go back to a previous design
 
-Older designs from December 2026 are kept as branches: `particles` (coloured dots), `wheat` (wheat field and desktop) and `classic` (dark and lime). To restore one: `git checkout wheat -- . && git commit -m "Restore the wheat design"`.
+Older designs from December 2026 are kept as branches: `silk-purple` and `silk` (moving silk), `particles` (coloured dots), `wheat` (wheat field and desktop) and `classic` (dark and lime). To restore one: `git checkout wheat -- . && git commit -m "Restore the wheat design"`.
 
 ## Live demos
 

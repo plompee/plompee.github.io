@@ -1,4 +1,4 @@
-import { el, clamp, still } from "./common.js";
+import { el, clamp, still } from "./common.js?v=26";
 const $ = (i) => document.getElementById(i);
 export const call = () => {
 /* The call: every fact the caller says lands in the job card. */

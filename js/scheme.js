@@ -1,4 +1,4 @@
-import { el, clamp, still } from "./common.js";
+import { el, clamp, still } from "./common.js?v=26";
 const $ = (i) => document.getElementById(i);
 const steps = [["One of my projects, drawn as it runs", "Plomp Agent answers the phone for tradespeople. It's an early version with no customers yet. Scroll to follow one call."], ["A call comes in", "The tradesperson is up a ladder, so the call moves to the agent."], ["The agent asks", "What's wrong, where, how urgent and when. It says it's an AI and never gives a price."], ["Code checks the rules", "Working hours and clashes are checked in code, so the model can't promise a time that isn't free."], ["A person confirms", "The visit is only pencilled in. The tradesperson has the last word."]];
 $("steps").append(...steps.map(([h, p]) => el("div", {}, el("h2", { textContent: h }), el("p", { textContent: p })))); $("dots").append(...steps.map(() => el("i")));

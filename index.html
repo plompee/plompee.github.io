@@ -5,110 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dima Livak</title>
 <meta name="description" content="The personal site of Dima Livak, a Computer Science and AI student at the University of Kent, originally from Ukraine. Projects, story, CV and contact.">
-<meta name="theme-color" content="#060309">
+<meta name="theme-color" content="#0a0a0c">
 <meta property="og:title" content="Dima Livak">
 <meta property="og:description" content="Computer Science and AI student at Kent, originally from Ukraine. My projects, my story and how to reach me.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://plompee.github.io/">
-<meta property="og:image" content="https://plompee.github.io/assets/og.jpg?v=25">
+<meta property="og:image" content="https://plompee.github.io/assets/og.jpg?v=26">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://plompee.github.io/">
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=25">
-<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=25">
-<link rel="manifest" href="manifest.webmanifest?v=25">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=26">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=26">
+<link rel="manifest" href="manifest.webmanifest?v=26">
 <meta name="apple-mobile-web-app-title" content="Dima Livak">
-<link rel="preload" href="assets/fonts/bodoni-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=25">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=26">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
-<canvas id="silk" aria-hidden="true"></canvas>
-
 <header class="bar">
-  <a class="bar-name" href="#top">Dima</a>
-  <nav aria-label="Main">
-    <a href="#story">Story</a>
-    <a href="#about">About me</a>
-    <a href="#projects">Projects</a>
-    <a href="#path">Path</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <a class="bar-name" href="#top">Dima Livak</a>
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#about">About me</a><a href="#path">Path</a><a href="#contact">Contact</a></nav>
   <button type="button" id="open-search" title="Search this site"><span class="sr">Search</span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><kbd id="search-key">⌘K</kbd></button>
-  <a class="bar-cv" href="Dima_Livak_CV.pdf" target="_blank" rel="noopener">CV</a>
+  <a class="btn" href="Dima_Livak_CV.pdf" target="_blank" rel="noopener">CV</a>
 </header>
 
 <main>
-  <section class="cover" id="top">
-    <h1 class="sr">Dima Livak</h1>
-    <p class="cover-name" aria-hidden="true"><span id="name"><i style="--d:0">D</i><i style="--d:1">i</i><i style="--d:2">m</i><i style="--d:3">a</i></span></p>
-    <div class="cover-sub">
-      <p>I study Computer Science and AI at Kent, and I love building things that move, talk and think.</p>
-      <p>Looking for a 2027/28 placement.</p>
+  <section class="wall" id="top">
+    <div class="tile me"><h1>Dima Livak</h1><p>I build with AI and code. Computer Science and AI student at the University of Kent, originally from Ukraine.</p><p class="want">Looking for a 12-month placement in 2027/28</p><div class="acts"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a></div></div>
+    <div class="tile phone"><div class="call-top"><b id="state">Incoming call</b><div class="wave" id="wave" aria-hidden="true"></div><span id="time">0:00</span></div><div class="in"><div class="talk" id="talk"></div><div class="job" id="job"></div></div></div>
+  </section>
+  <p class="cap">The call is a made-up example of Plomp Agent, a phone agent I'm building. The search and the network run live in your browser.</p>
+  <div class="band" id="band" aria-hidden="true"></div>
+
+  <section class="build" id="build" aria-label="How Plomp Agent handles a call"><div class="pin"><div class="steps" id="steps"></div><div id="art"></div><div class="dots" id="dots" aria-hidden="true"></div></div></section>
+
+  <section class="sec" id="projects"><h2>Projects</h2><div id="project-list"></div><noscript><p>My code is at <a href="https://github.com/plompee">github.com/plompee</a>.</p></noscript></section>
+  <section class="sec" id="play"><h2>Small demos</h2><p class="big-lead">They all run right here. Tap one to open it.</p><div class="more" id="demo-list"></div></section>
+
+  <section class="sec" id="about"><h2>About me</h2>
+    <div class="story" id="story-line">
+      <div class="scene-step"><h3>I grew up in Ukraine</h3><p>I finished school there with 11 out of 12 in maths. In 2022 I volunteered in medical supply, organising and handing out medicines for the front line.</p></div>
+      <div class="scene-step"><h3>Then I moved to Britain</h3><p>I spent a year learning English, then took a T Level in digital development and got a Merit. I also worked at Five Guys for almost three years.</p></div>
+      <div class="scene-step"><h3>Now I study AI at Kent</h3><p>I'm in my second year in Canterbury. I wanted to see how a neural network really learns, so I built a small one with no libraries.</p><button type="button" class="btn" data-open="neural">Play with it</button></div>
+      <div class="scene-step"><h3>I like things that talk back</h3><p>This is Jack, an AI I built that answers the phone. He speaks English, Ukrainian and Polish, and he will happily book you a haircut.</p><button type="button" class="btn main" id="talk-jack">Talk to Jack</button><p class="note" id="talk-jack-status" role="status">Uses your microphone. Calls last up to 3 minutes.</p></div>
+    </div>
+    <div class="about">
+      <div class="lit rise"><p id="lit" style="line-height:inherit">When something looks like magic, I build a small version by hand to see how it works. So far that's a neural network, a search engine and a flock of birds.</p></div>
+      <div class="hello rise"><p class="word" id="hello-word" aria-live="off"></p><div class="langs" id="hello-langs"></div></div>
+      <div class="time rise"><p>In Canterbury it's now</p><p class="clock" id="clock"></p></div>
+      <div class="rules rise"><h3>How I like to build</h3><ol><li><b>Rules live in code.</b> Nobody can talk my receptionist into a booking outside opening hours.</li><li><b>A person has the last word.</b> My inbox assistant drafts replies but never sends them.</li><li><b>"I don't know" is a good answer.</b> My document search says so instead of guessing.</li></ol></div>
+      <div class="food rise"><h3>Not only code</h3><p>I spent almost three years at Five Guys, on the grill, the till and prep, through the busiest hours, while I was studying.</p></div>
     </div>
   </section>
 
-  <div id="story">
-    <section class="scene"><div><h2>I grew up in <em>Ukraine</em></h2><div class="cap"><p>I finished school there with 11 out of 12 in maths. In 2022 I volunteered in medical supply, organising and handing out medicines for the front line.</p></div></div></section>
-    <section class="scene"><div><h2>Then I moved to <em>Britain</em></h2><div class="cap"><p>I spent a year learning English, then took a T Level in digital development and got a Merit. I also worked at Five Guys for almost three years.</p></div></div></section>
-    <section class="scene"><div><h2>Now I study AI at <em>Kent</em></h2><div class="cap"><p>I'm in my second year in Canterbury. I wanted to see how a neural network really learns, so I built a small one with no libraries.</p><button type="button" class="btn" data-open="neural">Play with it</button></div></div></section>
-    <section class="scene"><div><h2>I like things that <em>talk back</em></h2><div class="cap"><p>This is Jack, an AI I built that answers the phone. He speaks English, Ukrainian and Polish, and he will happily book you a haircut.</p><button type="button" class="btn main tj-btn" id="talk-jack">Talk to Jack</button><p class="note" id="talk-jack-status" role="status">Uses your microphone. Calls last up to 3 minutes.</p></div></div></section>
-  </div>
+  <section class="sec" id="path"><h2>So far</h2><ol class="bars" id="history-list"></ol></section>
+  <section class="sec" id="skills"><h2>What I work with</h2><p class="big-lead">Tap one to see where I used it.</p><div class="cloud" id="skill-list"></div><p class="proof" id="skill-proof" aria-live="polite"></p></section>
 
-  <div class="after">
-    <section class="wrap" id="about">
-      <h2 class="sr">About me</h2>
-      <p class="lit" id="lit">When something looks like magic, I build a small version by hand to see how it works. So far that's a neural network, a search engine and a flock of birds.</p>
-      <div class="hello">
-        <p class="word" id="hello-word" aria-live="off"></p>
-        <div class="langs" id="hello-langs"></div>
-      </div>
-      <div class="facts">
-        <div class="rise">
-          <p>In Canterbury it's now</p>
-          <p class="clock" id="clock"></p>
-          <p>I'm in my second year at Kent, and looking for a placement for 2027/28.</p>
-        </div>
-        <div class="rise">
-          <h3>How I like to build</h3>
-          <ol>
-            <li><b>Rules live in code.</b> Nobody can talk my receptionist into a booking outside opening hours.</li>
-            <li><b>A person has the last word.</b> My inbox assistant drafts replies but never sends them.</li>
-            <li><b>"I don't know" is a good answer.</b> My document search says so instead of guessing.</li>
-          </ol>
-        </div>
-        <div class="rise">
-          <h3>Not only code</h3>
-          <p>I spent almost three years at Five Guys, on the grill, the till and prep, through the busiest hours, while I was studying.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap" id="projects">
-      <h2 class="big" data-split>Things <em>I've made</em></h2>
-      <div id="project-list"></div>
-      <noscript><p>My code is at <a href="https://github.com/plompee">github.com/plompee</a>.</p></noscript>
-    </section>
-
-    <section id="play">
-      <div class="wrap"><h2 class="big" data-split>Come and <em>play</em></h2><p class="lead">Small things that run right here. Swipe or drag, then tap one to open it.</p></div>
-      <div class="reel" id="demo-list" tabindex="0" aria-label="Small demos"></div>
-    </section>
-
-    <section class="wrap" id="path">
-      <h2 class="big" data-split>My path <em>so far</em></h2>
-      <ol class="history" id="history-list"></ol>
-    </section>
-
-    <section class="wrap" id="skills">
-      <h2 class="big" data-split>What I <em>work with</em></h2>
-      <p class="lead">Tap a word to see where I used it.</p>
-      <div class="cloud" id="skill-list"></div>
-      <p class="proof" id="skill-proof" aria-live="polite"></p>
-    </section>
-
-    <section class="wrap" id="ask"><div class="ask-panel">
-      <div><h2 class="big" data-split>Ask me <em>something</em></h2><p class="lead">This is a real search running in your browser, not a chatbot. It only quotes my CV and this page.</p></div>
+  <section class="sec" id="ask"><div class="ask-panel">
+      <div><h2>Ask me something</h2><p class="big-lead">This is a real search running in your browser, not a chatbot. It only quotes my CV and this page.</p></div>
       <div class="ask">
         <div class="ask-out" id="ask-out" aria-live="polite" tabindex="0" role="region" aria-label="Answers"></div>
         <div class="ask-q" id="ask-q"></div>
@@ -117,23 +71,17 @@
           <button type="submit" aria-label="Ask"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button>
         </form>
       </div>
-    </div></section>
-  </div>
+  </div></section>
 
-  <div class="fade" aria-hidden="true"></div>
   <section class="contact" id="contact">
-    <h2>Say <br>hello</h2>
-    <div class="cols">
-      <div>
-        <p>Write to me in English, Ukrainian, Russian or Polish. I'm looking for a 2027/28 placement or online work in AI and software, and I'm happy to just talk about projects.</p>
-        <div class="acts">
-          <a class="btn main" href="mailto:dimalivakd@gmail.com">dimalivakd@gmail.com</a>
-          <button class="btn" type="button" id="copy-email">Copy email</button>
-          <a class="btn" href="tel:+447493798613">07493 798613</a>
-        </div>
-      </div>
-      <p class="links"><a href="https://www.linkedin.com/in/dmytro-livak-307b40287" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/plompee" target="_blank" rel="noopener">GitHub</a><a href="Dima_Livak_CV.pdf" target="_blank" rel="noopener">CV</a><button type="button" data-open="match">Check a job advert</button><button type="button" id="install">Install as an app</button></p>
+    <h2>Let's talk</h2>
+    <p>Write to me in English, Ukrainian, Russian or Polish. I'm looking for a 2027/28 placement or online work in AI and software, and I'm happy to just talk about projects.</p>
+    <div class="acts">
+      <a class="btn main" href="mailto:dimalivakd@gmail.com">dimalivakd@gmail.com</a>
+      <button class="btn" type="button" id="copy-email">Copy email</button>
+      <a class="btn" href="tel:+447493798613">07493 798613</a>
     </div>
+    <div class="links"><a href="https://www.linkedin.com/in/dmytro-livak-307b40287" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/plompee" target="_blank" rel="noopener">GitHub</a><a href="Dima_Livak_CV.pdf" target="_blank" rel="noopener">CV</a><button type="button" data-open="match">Check a job advert</button><button type="button" id="install">Install as an app</button></div>
   </section>
 </main>
 
@@ -155,6 +103,7 @@
     <div id="match-out" aria-live="polite"></div>
   </div>
 </template>
-<script type="module" src="js/main.js?v=25"></script>
+<script type="module" src="js/main.js?v=26"></script>
+<script type="module" src="js/scheme.js?v=26"></script>
 </body>
 </html>
