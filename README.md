@@ -19,10 +19,11 @@ The page is two motherboards. On the first, ten parts are wired together through
 2. Put an 800x500 picture at `assets/video/<media>.webp`, and optionally a video at `assets/video/<media>.mp4`. With a picture only, set `still: true`.
 3. In `run`, list the parts of the board it uses, in order: part, what happens, the data that leaves it. The part names are in `js/diagram.js`.
 4. If it runs in the browser, put it in `projects/<name>/` and set `demo` to its page. It then opens in a window.
+5. If it has a website of its own, set `site` to its folder. usedto has one in `usedto/`; its live comparison shares the script in `projects/usedto/`, and `usedto/data.js` holds recorded results.
 
 The page, the search, "Ask" and the job match read from that file.
 
-After changing any CSS or JavaScript, replace `v=37` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v37` in `sw.js`, so browsers never mix old and new files.
+After changing any CSS or JavaScript, replace `v=38` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v38` in `sw.js`, so browsers never mix old and new files.
 
 ## Go back to a previous design
 

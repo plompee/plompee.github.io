@@ -17,7 +17,7 @@ export const projects = [
     ],
     tech: ["Python", "Fuzzing", "Pyodide", "GitHub Actions"],
     run: [["files", "It takes the old and new code", "Old and new"], ["search", "It tries thousands of inputs", "price(0.1, 10)"], ["rules", "It compares both results", "0.09 or 0.1?"], ["person", "You see which edit did it", "What broke"]],
-    media: "usedto", still: true, caption: "Screenshot of the live demo",
+    media: "usedto", caption: "An assistant rewrites a refund function. usedto shows that a refund on day 30 is gone.",
     demo: "projects/usedto/index.html",
     how: [
       ["Find the changes", "Both versions are parsed. Comments, layout and docstrings do not count.", "source.py"],
@@ -27,8 +27,8 @@ export const projects = [
       ["Boil down", "Each difference is shrunk to the simplest input that still shows it.", "guess.py"],
       ["Name the edit", "Each edit is undone on its own. If the old result comes back, that edit is the reason.", "blame.py"],
     ],
-    install: "pip install usedto",
-    links: [{ label: "Source code", href: "https://github.com/plompee/usedto" }, { label: "Python package on PyPI", href: "https://pypi.org/project/usedto/" }],
+    install: "pip install usedto", site: "usedto/",
+    links: [{ label: "Its own website", href: "usedto/" }, { label: "Source code", href: "https://github.com/plompee/usedto" }, { label: "Python package on PyPI", href: "https://pypi.org/project/usedto/" }],
   },
   {
     id: "plomp-agent", name: "Plomp Agent", kind: "Phone agent for tradespeople",

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>usedto: see what your code used to do</title>
+<meta name="description" content="usedto runs the old and the new version of your Python code on the same inputs and shows where they stop agreeing. Made for reviewing code you didn't write yourself.">
+<meta name="theme-color" content="#0b1016">
+<meta property="og:title" content="usedto: see what your code used to do">
+<meta property="og:description" content="A git diff for behaviour. It runs the old and the new version of your Python code on the same inputs and shows where they stop agreeing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://plompee.github.io/usedto/">
+<meta property="og:image" content="https://plompee.github.io/usedto/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://plompee.github.io/usedto/">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="logo" href="#main" aria-label="usedto, to the top"><img src="mark.svg" alt="" width="30" height="30">usedto</a>
+  <nav aria-label="Main"><a href="#try">Try it</a><a href="#how">How it works</a><a href="#results-measured">Results</a><a href="#use">Use it</a></nav>
+  <a class="gh" href="https://github.com/plompee/usedto" target="_blank" rel="noopener">GitHub</a>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <h1>See what your code <em>used to</em> do.</h1>
+      <p class="lead">A git diff shows which lines changed. usedto runs the old and the new version of your Python code on the same inputs, and shows you where they stop agreeing.</p>
+      <div class="acts"><button class="cmd" type="button" data-copy="pip install usedto">pip install usedto</button><a class="btn" href="#try">Try it in the browser</a></div>
+    </div>
+    <div class="tape">
+      <canvas id="tape" role="img" aria-label="Two lines, one for each version of a function. They run together while the results agree and split where they differ."></canvas>
+      <div class="wrap read" aria-hidden="true"><code id="r-call">price(1.0)</code><span id="r-old"></span><span id="r-new"></span></div>
+      <div class="wrap cap"><p>Part of a real run, replayed. Each step is one input that usedto tried on two versions of <code>price()</code>. Where the lines split, the results differ.</p><button id="hold" type="button">Pause</button></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="same-change">
+    <h2>The same change, seen twice</h2>
+    <p class="sub">Say an AI tidied up your price function. The diff looks fine, and it is easy to approve.</p>
+    <div class="pair">
+      <figure><figcaption>git diff</figcaption><pre class="diff" tabindex="0" role="region" aria-label="git diff of the price function"><i>  def price(total: float, code: str = "", quantity: int = 1):</i><i>      """What the customer pays."""</i><i class="d">-     if quantity >= 10:</i><i class="d">-         total = total * 0.9</i><i class="d">-     if code == "SAVE10":</i><i class="a">+     discount = 0.1 if quantity > 10 else 0</i><i class="a">+     if code.upper() == "SAVE10":</i><i>          total -= 10</i><i class="d">-     return round(max(total, 0), 2)</i><i class="a">+     return round(total * (1 - discount), 2)</i></pre></figure>
+      <figure><figcaption>usedto</figcaption><pre class="term" id="term" tabindex="0" role="region" aria-label="Output of usedto"></pre></figure>
+    </div>
+    <p class="after">The bulk discount no longer starts at 10 items, and a SAVE10 order under 10 now goes below zero. That is easy to miss in the diff. This run took about a second.</p>
+  </section>
+
+  <section class="wrap" id="try">
+    <h2>Try to slip a change past it</h2>
+    <p class="sub">Pick an example, or paste two versions of your own function. It runs here in your browser, and your code is not sent anywhere.</p>
+    <div id="presets" role="group" aria-label="Example changes"></div>
+    <div class="editors">
+      <div class="editor"><h3>Before</h3><div class="code"><pre id="old-marks" aria-hidden="true"></pre><textarea id="old" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code before the change"></textarea></div></div>
+      <div class="editor"><h3>After</h3><div class="code"><pre id="new-marks" aria-hidden="true"></pre><textarea id="new" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code after the change"></textarea></div></div>
+    </div>
+    <div class="go"><button id="run" class="btn main" type="button">Compare behaviour</button><p id="status" role="status"></p></div>
+    <div id="results" aria-live="polite"></div>
+  </section>
+
+  <section class="wrap" id="how">
+    <h2>How it gets there</h2>
+    <p class="sub">You write no tests for it. These are the real steps for the price function above.</p>
+    <ol class="steps">
+      <li><div><h3>Find what changed</h3><p>Both versions are parsed. Comments, layout and docstrings don't count, so only functions that could behave differently are left.</p></div>
+        <div class="art list"><p><b class="now">≠</b> <code>price</code> its code changed</p><p><b class="now">≠</b> <code>initials</code> its code changed</p><p class="off"><b>=</b> everything else is skipped</p></div></li>
+      <li><div><h3>Make inputs</h3><p>They come from type hints, from how the code uses each value, and from numbers and text written in the code. That's where limits and special cases hide.</p></div>
+        <div class="art chips" id="chips"></div></li>
+      <li><div><h3>Search</h3><p>An input that reaches new lines is kept and changed a little to make the next ones. Every dot here is one input.</p></div>
+        <div class="art"><canvas id="dots" role="img" aria-label="2,195 dots, one for each input. 918 are lit because the results differed."></canvas><p class="note">2,195 inputs tried. The <b class="now">918 lit ones</b> gave a different result.</p></div></li>
+      <li><div><h3>Boil it down</h3><p>Nobody wants to read 918 examples. Differences of the same kind are grouped, and each one is shrunk to the simplest input that still shows it.</p></div>
+        <div class="art shrink"><code>price(1.5, 'SAVE10', 0)</code><code>price(1.5, 'SAVE10')</code><code>price(0.0, 'SAVE10')</code></div></li>
+      <li><div><h3>Name the edit</h3><p>Each edit is undone on its own. If the old result comes back and the other results stay as they were, that edit is the reason.</p></div>
+        <div class="art undo"><p><code><s>code.upper()</s> <u>code</u></code> put back</p><p><code>price(0.0, 'save10')</code> <span class="flip"><b class="new">-10.0</b><b class="was">0.0</b></span></p></div></li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="results-measured">
+    <h2>335 planted mistakes, and how many it caught</h2>
+    <p class="sub">I put one mistake each into 335 functions of Python's standard library: a forgotten line, a missing <code>else</code>, swapped arguments. Every square is one of them.</p>
+    <div class="legend" id="legend" role="group" aria-label="Show one group"></div>
+    <div class="field"><canvas id="field" tabindex="0" role="img" aria-label="335 squares: 213 shown with an example, 88 it said it could not test, 34 missed. Use the arrow keys to look at each one."></canvas><div class="card" id="cell" aria-live="polite"></div></div>
+    <p class="after">To check for false alarms, I also renamed variables in 95 functions, which changes nothing. It reported 0 differences: 84 came back as the same, and it said it couldn't test 11.</p>
+    <p class="after">The numbers aren't fully blind, because I looked at the misses and then improved the search in general ways. On <a href="https://github.com/plompee/hijack-bench" target="_blank" rel="noopener">Hijack Bench</a>, a small project of mine, it showed 27 of 60 mistakes on its own and 34 with help from the project's tests. <a href="https://github.com/plompee/usedto/tree/main/results" target="_blank" rel="noopener">Every case is public</a>.</p>
+  </section>
+
+  <section class="wrap" id="use">
+    <h2>Put it where you review code</h2>
+    <p class="sub">You need Python 3.11 or newer and git. There is nothing else to install and nothing to set up.</p>
+    <div class="tabs" role="tablist" aria-label="Ways to use it"></div>
+    <div class="tab-body" id="tab-body" role="tabpanel" tabindex="0"></div>
+  </section>
+
+  <section class="wrap limits">
+    <h2>What it can't do</h2>
+    <ul>
+      <li><b>It isn't a proof.</b> "No difference found" means it looked hard and found none.</li>
+      <li><b>It doesn't replace your tests.</b> It missed or couldn't test about a third of the planted mistakes.</li>
+      <li><b>It can't reach everything.</b> Code that needs a database, a network or a fixed place to write to is reported as not testable.</li>
+      <li><b>It isn't a sandbox.</b> Writing to your files, starting programs and opening connections are refused, but only to prevent accidents. Don't run it on code you wouldn't run yourself.</li>
+    </ul>
+  </section>
+
+  <section class="wrap end">
+    <h2>Run it on your last change</h2>
+    <div class="acts"><button class="cmd" type="button" data-copy="pip install usedto">pip install usedto</button><a class="btn" href="https://github.com/plompee/usedto" target="_blank" rel="noopener">Code on GitHub</a><a class="btn" href="https://pypi.org/project/usedto/" target="_blank" rel="noopener">PyPI</a></div>
+  </section>
+</main>
+<footer class="wrap"><p>Made by <a href="https://plompee.github.io/" target="_top">Dima Livak</a>, a Computer Science and AI student at the University of Kent. MIT licence.</p></footer>
+<div id="toast" role="status"></div>
+<script src="../projects/usedto/bundle.js?v=4" defer></script>
+<script src="../projects/usedto/app.js?v=4" defer></script>
+<script type="module" src="site.js?v=1"></script>
+</body>
+</html>

@@ -1,11 +1,11 @@
-import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=37";
-import { maze, learner, sorter, source, run as runLive } from "./live.js?v=37";
-import { startBoard } from "./board.js?v=37";
-import { still, el, clamp } from "./common.js?v=37";
-import { openWindow } from "./windows.js?v=37";
-import { ask, highlight } from "./ask.js?v=37";
-import { matchAdvert, summary } from "./match.js?v=37";
-import { setupJack } from "./jack.js?v=37";
+import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=38";
+import { maze, learner, sorter, source, run as runLive } from "./live.js?v=38";
+import { startBoard } from "./board.js?v=38";
+import { still, el, clamp } from "./common.js?v=38";
+import { openWindow } from "./windows.js?v=38";
+import { ask, highlight } from "./ask.js?v=38";
+import { matchAdvert, summary } from "./match.js?v=38";
+import { setupJack } from "./jack.js?v=38";
 
 const $ = (id) => document.getElementById(id);
 const all = (s, r = document) => [...r.querySelectorAll(s)];
@@ -25,6 +25,7 @@ const picture = (m) => {
   if (!m.still && !still) { const v = el("video", { muted: true, loop: true, playsInline: true, preload: "none" }); v.dataset.src = `assets/video/${m.media}.mp4`; box.append(v); }
   return box;
 };
+const film = (p) => { const box = picture(p), v = box.querySelector("video"); if (v) { v.src = v.dataset.src; delete v.dataset.src; v.autoplay = true; } return box; };
 const details = (p) => {
   const steps = p.how && el("ol", { className: "how" }, ...p.how.map(([title, text, file], i) => {
     const li = el("li", {}, el("h4", { textContent: title }), el("p", { textContent: text }), ...(file ? [el("code", { textContent: file })] : []));
@@ -33,6 +34,7 @@ const details = (p) => {
   }));
   const links = p.links.filter((l) => !l.href.startsWith("#"));
   openWindow({ id: "about-" + p.id, title: p.name, width: 600, height: 740, content: el("div", { className: "help" },
+    ...(p.site ? [film(p)] : []),
     el("h3", { textContent: p.name }), el("p", { textContent: p.summary }), el("p", { className: "note", textContent: "Built with " + p.tech.join(", ") }),
     el("ul", { className: "pts" }, ...p.points.map((t) => el("li", { textContent: t }))),
     ...(steps ? [el("h3", { textContent: "How it works" }), steps] : []),
@@ -80,7 +82,8 @@ document.addEventListener("click", (e) => { const o = e.target.closest("[data-op
 projects.forEach((p, i) => {
   const acts = el("div", { className: "acts" });
   if (p.call) acts.append(el("button", { type: "button", className: "btn main", textContent: "Call him", onclick: apps.jack }));
-  if (p.demo) acts.append(el("button", { type: "button", className: "btn main", textContent: p.demoLabel || "Try it", onclick: apps[p.id] }));
+  if (p.site) acts.append(el("a", { className: "btn main", href: p.site, textContent: "Visit its site" }));
+  else if (p.demo) acts.append(el("button", { type: "button", className: "btn main", textContent: p.demoLabel || "Try it", onclick: apps[p.id] }));
   acts.append(el("button", { type: "button", className: acts.children.length ? "btn" : "btn main", textContent: "Look inside", onclick: () => details(p) }));
   const code = p.links.find((l) => l.label === "Source code");
   if (code && !p.call) acts.append(el("a", { className: "btn", href: code.href, textContent: "Code", ...outside(code.href) }));
@@ -92,6 +95,9 @@ for (const d of demos) {
   const b = el("button", { type: "button", className: "demo rise" }, picture(d), el("b", { textContent: d.name }), el("small", { textContent: d.text }));
   b.dataset.open = d.id; $("demo-list").append(b);
 }
+
+$("newest-film").append(picture(projects[0]));
+$("newest-acts").append(...installer(projects[0]));
 
 /* ---------- Path: every entry is a part on the second board ---------- */
 [...history].reverse().forEach((h, i) => {
