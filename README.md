@@ -2,11 +2,12 @@
 
 The site behind [plompee.github.io](https://plompee.github.io/). Plain HTML, CSS and JavaScript, with no frameworks and no build step.
 
-It is one long page: a wall of running projects, one call drawn as a diagram, project cards that stack as you scroll, "about me", path, skills, a question box and contact.
+The page is a motherboard. A processor with my name on it opens as you scroll, and the camera flies along the copper to a small screen for every project.
 
-- **The wall**: `js/scenes.js` runs a pathfinding search, a small neural network learning from scratch, a vector search and a sample phone call. Each one stops drawing when it is out of sight. The call is made up and labelled as such.
-- **The diagram**: `js/scheme.js` draws how Plomp Agent handles one call as you scroll.
-- **Type and colour**: Geist, served from `assets/fonts/`. The palette is at the top of `site.css`. With reduced motion turned on, everything holds still.
+- **The board**: `js/board.js`, built in code with Three.js (a trimmed copy in `js/vendor/three.js`, MIT licence next to it). Copper routes, chips and labels are generated, so there are no 3D model files. Tap the board to send a signal through it. It stops drawing when it is out of sight and lowers its resolution if a phone can't keep up. Without WebGL the page still works.
+- **Terminal**: commands and questions, in `js/main.js`. `help` lists them.
+- **Running code**: `js/live.js` has a quicksort that marks its own source as it runs, an A* search on a map you can edit, and a small network learning from scratch.
+- **Type**: IBM Plex, served from `assets/fonts/`. The palette is at the top of `site.css`. With reduced motion turned on, everything holds still.
 - **Ask about Dima**: BM25 search over the CV and the page, in `js/ask.js`. No model, server or API key. It quotes passages and says so when nothing matches.
 - **Job match**: compares a pasted advert with the CV, in `js/match.js`. Keyword matching that also lists what is missing. The advert never leaves the browser.
 - **Talk to Jack**: a live voice call to the AI receptionist through Vapi, using a browser-safe public key restricted to this site.
@@ -20,11 +21,11 @@ It is one long page: a wall of running projects, one call drawn as a diagram, pr
 
 The page, the search, "Ask" and the job match read from that file.
 
-After changing any CSS or JavaScript, replace `v=26` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v26` in `sw.js`, so browsers never mix old and new files.
+After changing any CSS or JavaScript, replace `v=27` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v27` in `sw.js`, so browsers never mix old and new files.
 
 ## Go back to a previous design
 
-Older designs from December 2026 are kept as branches: `silk-purple` and `silk` (moving silk), `particles` (coloured dots), `wheat` (wheat field and desktop) and `classic` (dark and lime). To restore one: `git checkout wheat -- . && git commit -m "Restore the wheat design"`.
+Older designs from December 2026 are kept as branches: `living` (a wall of running projects), `silk-purple` and `silk` (moving silk), `particles` (coloured dots), `wheat` (wheat field and desktop) and `classic` (dark and lime). To restore one: `git checkout wheat -- . && git commit -m "Restore the wheat design"`.
 
 ## Live demos
 

@@ -1,10 +1,11 @@
-import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=26";
-import { call, agents, arcs, graph, maze, learner, run as runScenes } from "./scenes.js?v=26";
-import { still, el, clamp } from "./common.js?v=26";
-import { openWindow } from "./windows.js?v=26";
-import { ask, highlight } from "./ask.js?v=26";
-import { matchAdvert, summary } from "./match.js?v=26";
-import { setupJack } from "./jack.js?v=26";
+import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=27";
+import { maze, learner, sorter, source, run as runLive } from "./live.js?v=27";
+import { startBoard } from "./board.js?v=27";
+import { still, el, clamp } from "./common.js?v=27";
+import { openWindow } from "./windows.js?v=27";
+import { ask, highlight } from "./ask.js?v=27";
+import { matchAdvert, summary } from "./match.js?v=27";
+import { setupJack } from "./jack.js?v=27";
 
 const $ = (id) => document.getElementById(id);
 const all = (s, r = document) => [...r.querySelectorAll(s)];
@@ -73,113 +74,90 @@ for (const d of demos) apps[d.id] = () => openWindow({ id: d.id, title: d.name, 
 for (const p of projects) if (p.demo) apps[p.id] = () => openWindow({ id: p.id, title: p.name, src: p.demo, width: 1100, height: 760 });
 document.addEventListener("click", (e) => { const o = e.target.closest("[data-open]"); if (o) apps[o.dataset.open]?.(); });
 
-/* ---------- The living wall ---------- */
-call();
-const learning = el("small", { textContent: "Learning" }), web = graph(), view = web.firstChild;
-view.setAttribute("viewBox", "0 48 560 282"); view.setAttribute("preserveAspectRatio", "xMidYMid slice");
-const tile = (scene, title, note, open) => { const b = el("button", { type: "button" }, el("b", { textContent: title })); b.dataset.open = open; return el("div", { className: "tile live" }, scene, el("div", { className: "cap-in" }, b, note)); };
-const jack = el("button", { type: "button", className: "tile jack" }, el("span", { className: "eq", ariaHidden: "true" }, ...[...Array(9)].map((_, i) => el("i", { style: `animation-delay:${-(i * 37 % 11) / 10}s;animation-duration:${.7 + (i * 5 % 7) / 10}s` }))), "Talk to Jack, my AI receptionist");
-jack.dataset.open = "jack";
-$("top").append(tile(maze(), "Pathfinding", el("small", { textContent: "Draw walls on it" }), "paths"), tile(learner(learning), "Neural network", learning, "neural"), tile(web, "Vector search", el("small", { textContent: "Written from scratch" }), "smallworld"), jack);
-const names = skills.map((s) => s.name), half = Math.ceil(names.length / 2);
-const rows = [names.slice(0, half), names.slice(half)].map((l) => { const u = el("ul", {}, ...[...l, ...l].map((t) => el("li", { textContent: t }))); $("band").append(u); return u; });
-
-/* ---------- Content ---------- */
-const art = { "london-ops": agents, glassbox: arcs, smallworld: graph };
-const tone = [["#1c1a26", "#fff"], ["#9d7bff", "#0a0a0c"], ["#f1eeff", "#0a0a0c"], ["#2f1f6b", "#fff"]];
-const cards = projects.map((p, i) => {
+/* ---------- Projects: one stop on the board each ---------- */
+projects.forEach((p, i) => {
   const acts = el("div", { className: "acts" });
   if (p.call) acts.append(el("button", { type: "button", className: "btn main", textContent: "Call him", onclick: apps.jack }));
   if (p.demo) acts.append(el("button", { type: "button", className: "btn main", textContent: p.demoLabel || "Try it", onclick: apps[p.id] }));
   acts.append(el("button", { type: "button", className: acts.children.length ? "btn" : "btn main", textContent: "Look inside", onclick: () => details(p) }));
   const code = p.links.find((l) => l.label === "Source code");
   if (code && !p.call) acts.append(el("a", { className: "btn", href: code.href, textContent: "Code", ...outside(code.href) }));
-  const card = el("article", { className: "card" + (i % 4 === 1 || i % 4 === 2 ? " dark" : ""), id: p.id },
-    el("div", { className: "txt" }, el("p", { className: "kind", textContent: p.kind }), el("h3", { textContent: p.name }), el("p", { className: "sum", textContent: p.summary }), el("p", { className: "point", textContent: p.points[0] }), el("p", { className: "tech", textContent: p.tech.join(", ") }), acts), (art[p.id] || picture)(p));
-  card.style.setProperty("--b", tone[i % 4][0]); card.style.setProperty("--c", tone[i % 4][1]);
-  $("project-list").append(card);
-  return card;
+  const card = el("article", { className: "stop", id: p.id }, el("div", { className: "panel" }, el("p", { className: "kind", textContent: p.kind }), el("h3", { textContent: p.name }), el("p", { textContent: p.summary }), el("p", { className: "tech", textContent: p.tech.join(", ") }), acts));
+  card.dataset.stop = "p" + i; $("project-list").append(card);
 });
 for (const d of demos) {
   const b = el("button", { type: "button", className: "demo rise" }, picture(d), el("b", { textContent: d.name }), el("small", { textContent: d.text }));
-  b.dataset.open = d.id;
-  $("demo-list").append(b);
+  b.dataset.open = d.id; $("demo-list").append(b);
 }
-/* Every job and course sits on one time axis, so overlaps are visible. */
-const year = (s) => { const [mm, yy] = s.split("/").map(Number); return yy + (mm - 1) / 12; }, first = 2016, last = 2027;
-const bars = history.map((h) => {
-  const [from, to] = h.when.split(" to "), at = (v) => (v - first) / (last - first) * 100, l = at(year(from)), e = at(to === "now" ? last : year(to) + 1 / 12);
-  const li = el("li", { className: "step" + (/Computer|AI|Digital/.test(h.what) ? " ai" : "") }, el("div", {}, el("time", { textContent: h.when }), el("h3", { textContent: h.what })), el("div", {}, el("p", { className: "where", textContent: h.where }), el("p", { textContent: h.text })), el("em", { ariaHidden: "true" }));
-  li.style.setProperty("--l", l + "%"); li.style.setProperty("--w", e - l + "%");
-  $("history-list").append(li); return li;
-});
+
+/* ---------- Path, drawn like a git graph: study on the trunk, work on branches ---------- */
+for (const h of history) {
+  const work = /part-time|Volunteer/.test(h.what), li = el("li", { className: "commit rise" + (work ? " work" : "") });
+  li.innerHTML = `<svg viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true"><path d="M16 0V100"/>${work ? '<path class="b" d="M16 100C16 78 42 84 42 60V40C42 16 16 22 16 0"/>' : ""}</svg><i aria-hidden="true"></i>`;
+  li.append(el("div", {}, el("time", { textContent: h.when }), el("h3", { textContent: h.what }), el("p", { className: "where", textContent: h.where }), el("p", { textContent: h.text })));
+  $("history-list").append(li);
+}
 const showSkill = (s, b) => { all("button", $("skill-list")).forEach((x) => x.setAttribute("aria-pressed", x === b)); $("skill-proof").textContent = s.proof; };
-for (const s of skills) { const b = el("button", { type: "button", textContent: s.name, onclick: () => showSkill(s, b) }); $("skill-list").append(b); }
+for (const s of skills) $("skill-list").append(el("button", { type: "button", textContent: s.name, onclick: (e) => showSkill(s, e.currentTarget) }));
 showSkill(skills[0], $("skill-list").firstChild);
 setupJack($("talk-jack"), $("talk-jack-status"));
+
+/* ---------- Code running live ---------- */
+const lines = source.map((t) => el("span", { textContent: t + "\n" })); $("sort-code").append(...lines);
+const note = (id) => $(id);
+$("sort-view").append(sorter(lines, note("sort-note"))); $("maze-view").append(maze()); $("net-view").append(learner(note("net-note"))); runLive();
+const tick = () => { $("clock").textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Europe/London" }); }; tick(); setInterval(tick, 1000);
 
 const watch = new IntersectionObserver((list) => { for (const { target: v, isIntersecting } of list) {
   if (isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
 } }, { rootMargin: "80px" });
 all("video[data-src]").forEach((v) => watch.observe(v));
+const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -6%" });
+if (!still) { root.classList.add("anim"); all(".rise").forEach((h) => seen.observe(h)); }
 
-/* ---------- About me ---------- */
-const greetings = [["Привіт", "Ukrainian, native", "uk"], ["Hello", "English, fluent", "en"], ["Cześć", "Polish, conversational", "pl"], ["Привет", "Russian, fluent", "ru"]];
-const greet = (i) => {
-  const [word, , lang] = greetings[i], out = $("hello-word");
-  out.lang = lang;
-  out.replaceChildren(el("span", { className: "sr", textContent: word }), ...[...word].map((c, d) => { const n = el("i", { textContent: c, ariaHidden: "true" }); n.style.setProperty("--d", d); return n; }));
-  all("button", $("hello-langs")).forEach((b, n) => b.setAttribute("aria-pressed", n === i));
-};
-let tour;
-greetings.forEach(([, label], i) => $("hello-langs").append(el("button", { type: "button", textContent: label, onclick: () => { clearInterval(tour); greet(i); } })));
-greet(0);
-// Says hello once in every language when it scrolls into view, then rests.
-if (!still) new IntersectionObserver(([e], o) => {
-  if (!e.isIntersecting) return;
-  o.disconnect();
-  let n = 0;
-  tour = setInterval(() => { greet(++n % 4); if (n === 4) clearInterval(tour); }, 1700);
-}, { threshold: .6 }).observe($("hello-word"));
-const tick = () => { $("clock").textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" }); };
-tick(); setInterval(tick, 5000);
-$("lit").replaceChildren(...$("lit").textContent.split(" ").flatMap((w) => [el("span", { textContent: w }), " "]));
-const litWords = all("span", $("lit"));
-
-/* ---------- Motion ---------- */
-const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -8%" });
-const steps = all(".scene-step"), story = $("story-line"), pinned = matchMedia("(min-height: 620px)");
-if (!still) {
-  root.classList.add("anim"); all(".rise").forEach((h) => seen.observe(h)); runScenes();
-  requestAnimationFrame(function frame(t) {
-    requestAnimationFrame(frame);
-    const vh = innerHeight, box = (n) => n.getBoundingClientRect(), near = (r) => r.bottom > 0 && r.top < vh;
-    // Read every position first, then write, so the browser lays the page out once.
-    const band = box($("band")), line = box(story), lit = box($("lit")), work = box($("project-list")), path = box($("history-list"));
-    const tops = near(work) && pinned.matches ? cards.map((c) => box(c).top) : null, marks = near(line) ? steps.map((s) => box(s).top) : null, lines = near(path) ? bars.map((b) => box(b).top) : null, wide = near(band) ? rows.map((u) => u.scrollWidth / 2) : null;
-    wide?.forEach((w, i) => { const x = ((t * .035 + scrollY * .5) % w + w) % w; rows[i].style.transform = `translateX(${i ? x - w : -x}px)`; });
-    tops?.forEach((_, i) => { if (i === cards.length - 1) return; const k = clamp(1 - (tops[i + 1] - 66) / (vh - 90)); cards[i].style.transform = k ? `scale(${1 - k * .07})` : ""; cards[i].style.filter = k > .01 ? `brightness(${1 - k * .55})` : ""; });
-    if (marks) { story.style.setProperty("--p", clamp((vh * .62 - line.top) / line.height)); steps.forEach((s, i) => s.classList.toggle("on", marks[i] < vh * .62)); }
-    lines?.forEach((y, i) => bars[i].style.setProperty("--k", clamp((vh * .98 - y) / (vh * .4))));
-    if (near(lit)) { const glow = clamp((vh * .92 - lit.top) / (lit.height + vh * .25)) * litWords.length; litWords.forEach((w, i) => w.classList.toggle("on", i < glow)); }
-  });
-} else { steps.forEach((s) => s.classList.add("on")); }
+/* ---------- The board ---------- */
+let board = null;
+startBoard($("board"), { projects, chips: skills.map((s) => s.name).filter((n) => n.length < 14), stops: all("[data-stop]"), open: (id) => (apps[id] ? apps[id]() : details(projects.find((p) => p.id === id))) })
+  .then((b) => { board = b; if (!b) root.classList.add("flat"); }).catch((e) => { console.error(e); root.classList.add("flat"); });
 
 const spy = new IntersectionObserver((list) => list.forEach((e) => document.querySelector(`.bar nav a[href="#${e.target.id}"]`)?.classList.toggle("on", e.isIntersecting)), { rootMargin: "-45% 0px -50%" });
-["projects", "about", "path", "contact"].forEach((id) => spy.observe($(id)));
+["projects", "ask", "about", "path", "contact"].forEach((id) => spy.observe($(id)));
 
-/* ---------- Ask ---------- */
+/* ---------- Terminal ---------- */
+const term = $("ask-out"), put = (...kids) => { const n = el("div", { className: "line" }, ...kids); term.append(n); return n; };
+const openable = [...projects, ...demos], find = (q) => openable.find((p) => p.id === q || p.name.toLowerCase() === q) || openable.find((p) => (p.id + " " + p.name).toLowerCase().includes(q));
+const link = (text, run) => el("button", { type: "button", className: "run", textContent: text, onclick: run });
+const answer = (q) => {
+  const { hits, query } = ask(q);
+  if (!hits.length) return put("That isn't on my CV or this page, so I won't guess. ", el("a", { href: `mailto:${EMAIL}?subject=${encodeURIComponent(q)}`, textContent: "Email me the question" }), ".");
+  hits.forEach((h) => put(highlight(h.text, query), el("small", { textContent: "From: " + h.src })));
+};
+const tools = {
+  help: ["what you can type", () => Object.entries(tools).forEach(([k, [t]]) => t && put(el("b", { textContent: k.padEnd(9) }), t))],
+  whoami: ["who I am", () => { put("Dima Livak. Second-year Computer Science and AI student at the University of Kent."); put("From Ukraine, living in Canterbury. Looking for a 12-month placement in 2027/28."); }],
+  ls: ["my projects and demos", () => { const n = put(); n.classList.add("list"); n.append(...openable.map((p) => link(p.id, () => type("open " + p.id)))); }],
+  open: ["open one, like: open glassbox", (q) => { const p = q && find(q); if (!p) return put(q ? `There is no project called ${q}. Try ls.` : "Open what? Try ls to see the names."); put(`Opening ${p.name}`); (apps[p.id] || (() => details(p)))(); }],
+  skills: ["what I work with", () => put(skills.map((s) => s.name).join(", "))],
+  hello: ["in the languages I speak", () => [["Привіт", "Ukrainian, native", "uk"], ["Hello", "English, fluent", "en"], ["Cześć", "Polish, conversational", "pl"], ["Привет", "Russian, fluent", "ru"]].forEach(([w, t, lang]) => put(el("b", { textContent: w.padEnd(9), lang }), t))],
+  cv: ["open my CV", () => { put("Opening my CV"); apps.cv(); }],
+  match: ["check a job advert against my CV", () => { put("Opening the advert check"); match(); }],
+  email: ["copy my address", () => { put(EMAIL); copy(EMAIL, "Email copied"); }],
+  signal: ["light up the board", () => { put("Sent. Look at the top of the page."); goTo("top"); setTimeout(() => board?.signal(0, 0), 900); }],
+  clear: ["empty the screen", () => term.replaceChildren()],
+  sudo: ["", (q) => (/hire/.test(q) ? put("Permission granted. ", el("a", { href: `mailto:${EMAIL}?subject=${encodeURIComponent("A role for you")}`, textContent: "Write to me" }), ".") : put("Nice try."))],
+};
 const doAsk = (q) => {
   q = q.trim(); if (!q) return;
-  const { hits, query } = ask(q), out = $("ask-out"), mine = el("p", { className: "me-q", textContent: q });
-  out.append(mine);
-  if (!hits.length) out.append(el("div", { className: "hit" }, "That isn't on my CV or this page, so I won't guess. ", el("a", { href: `mailto:${EMAIL}?subject=${encodeURIComponent(q)}`, textContent: "Email me the question" }), "."));
-  hits.forEach((h, i) => { const d = el("div", { className: "hit" }, highlight(h.text, query), el("footer", { textContent: "From: " + h.src })); d.style.animationDelay = i * .12 + .15 + "s"; out.append(d); });
-  out.scrollTop = mine.offsetTop - out.offsetTop;
+  const mine = put(q); mine.classList.add("mine");
+  const [, word, rest] = q.match(/^(\S+)\s*(.*)$/), t = Object.hasOwn(tools, word.toLowerCase()) && (word === "open" || word === "sudo" || !rest) ? tools[word.toLowerCase()] : null;
+  if (t) t[1](rest.toLowerCase()); else answer(q);
+  if (mine.isConnected) term.scrollTop = mine.offsetTop - term.offsetTop - 14;
 };
-$("ask-form").onsubmit = (e) => { e.preventDefault(); doAsk($("ask-in").value); $("ask-in").value = ""; };
-questions.slice(1).forEach((q) => $("ask-q").append(el("button", { type: "button", textContent: q, onclick: () => doAsk(q) })));
-doAsk(questions[0]);
+// Types a command by itself, the way a person would, then runs it.
+let typing; const type = (q) => { clearInterval(typing); const f = $("ask-in"); if (still) return doAsk(q); let i = 0; typing = setInterval(() => { f.value = q.slice(0, ++i); if (i >= q.length) { clearInterval(typing); setTimeout(() => { f.value = ""; doAsk(q); }, 160); } }, 38); };
+$("ask-form").onsubmit = (e) => { e.preventDefault(); clearInterval(typing); doAsk($("ask-in").value); $("ask-in").value = ""; };
+["help", "ls", "hello", "open neural", questions[2], questions[3]].forEach((q) => $("ask-q").append(el("button", { type: "button", textContent: q, onclick: () => type(q) })));
+if (still) doAsk("whoami"); else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); type("whoami"); } }, { threshold: .4 }).observe(term);
 
 /* ---------- Search, ⌘K ---------- */
 const commands = [
@@ -189,8 +167,9 @@ const commands = [
   ["Call Jack", "Live voice demo", apps.jack, "phone voice receptionist"],
   ["Open my CV", "PDF", apps.cv, "resume curriculum"],
   ["My story", "Section", () => goTo("about"), "about ukraine"],
-  ["About me", "Section", () => goTo("about"), "languages five guys who"],
+  ["About me", "Section", () => goTo("about"), "five guys who"],
   ["My path", "Section", () => goTo("path"), "work history university experience education"],
+  ["Terminal", "Section", () => goTo("ask"), "command line shell ask"],
   ["Skills", "Section", () => goTo("skills"), "tools"],
   ["Copy email address", "Contact", () => copy(EMAIL, "Email copied"), "mail hire"],
   ["Check a job advert", "Opens a window", match, "match role fit"],

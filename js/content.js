@@ -2,7 +2,7 @@
 // To add a project: copy one entry in `projects`, change the text, and put the
 // picture (800x500) and optional video in assets/video/. The page, the ⌘K search,
 // "Ask" and the job match all read from this file.
-// The first three projects are shown large. `demo` is a page on this site that opens in a window. `links` go to other places.
+// Projects appear on the board in this order. `demo` is a page on this site that opens in a window. `links` go to other places.
 
 export const EMAIL = "dimalivakd@gmail.com";
 
