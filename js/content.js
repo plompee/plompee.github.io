@@ -68,6 +68,27 @@ export const projects = [
     links: [{ label: "Ask me for a demo", href: "#contact" }],
   },
   {
+    id: "usedto", name: "usedto", kind: "Developer tool",
+    summary: "A git diff that shows what your Python code used to do, and what it does now. Made for reviewing code you didn't write yourself, like code from an AI.",
+    points: [
+      "It runs the old and the new version on the same inputs and shows the simplest one where they disagree.",
+      "Measured on Python's standard library: of 163 small breaks it showed 80 with an example, said it couldn't test 72 and missed 11. No false alarms in 38 harmless renames.",
+      "Runs on the command line, on pull requests and in the browser, with no dependencies.",
+    ],
+    tech: ["Python", "Fuzzing", "Pyodide", "GitHub Actions"],
+    run: [["files", "It takes the old and new code", "Old and new"], ["search", "It tries thousands of inputs", "price(0.1, 10)"], ["rules", "It compares both results", "0.09 or 0.1?"], ["person", "You see what changed", "What broke"]],
+    media: "usedto", still: true, caption: "Screenshot of the live demo",
+    demo: "projects/usedto/index.html",
+    how: [
+      ["Find the changes", "Both versions are parsed. Comments, layout and docstrings do not count.", "source.py"],
+      ["Make inputs", "They come from type hints, from how the code uses each value and from numbers written in the code.", "guess.py"],
+      ["Search", "Inputs that reach new lines are kept and changed a little to make the next ones.", "explore.py"],
+      ["Compare", "Return values, errors, printed text and changed arguments all count. Every difference is run again.", "runner.py"],
+      ["Boil down", "Each difference is shrunk to the simplest input that still shows it.", "guess.py"],
+    ],
+    links: [{ label: "Source code", href: "https://github.com/plompee/usedto" }],
+  },
+  {
     id: "glassbox", name: "Glassbox Transformer", kind: "Inside a language model",
     summary: "A tiny trained transformer you can take apart. See where attention looks, switch heads off and drag back through training.",
     points: [
@@ -188,7 +209,7 @@ export const history = [
 
 // `re` finds the skill in a job advert. `proof` says where Dima used it.
 export const skills = [
-  { group: "Languages", name: "Python", re: /\bpython\b/i, proof: "Ask the Handbook, AI Inbox Assistant, JobScout AI" },
+  { group: "Languages", name: "Python", re: /\bpython\b/i, proof: "usedto, Ask the Handbook, AI Inbox Assistant, JobScout AI" },
   { group: "Languages", name: "JavaScript", re: /\bjava\s?script\b|\bES6\b/i, proof: "Plomp Agent, AI Receptionist, London Ops, Neural Net Playground" },
   { group: "Languages", name: "SQL", re: /\bsql\b|\bsqlite\b|\brelational databases?\b/i, proof: "SQLite in Plomp Agent, Ask the Handbook and AI Inbox Assistant" },
   { group: "Languages", name: "HTML and CSS", re: /\bhtml5?\b|\bcss3?\b/i, proof: "This website and the estate agency site" },

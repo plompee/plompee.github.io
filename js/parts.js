@@ -1,6 +1,6 @@
 // The parts both boards are made of: materials, chips, copper, labels, the processor.
-import * as T from "./vendor/three.js?v=32";
-import { clamp } from "./common.js?v=32";
+import * as T from "./vendor/three.js?v=33";
+import { clamp } from "./common.js?v=33";
 export { T };
 export const ease = (k) => { k = clamp(k); return k * k * (3 - 2 * k); };
 export const V = (x, y, z) => new T.Vector3(x, y, z);

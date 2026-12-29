@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>usedto: see what a code change really does</title>
+<meta name="description" content="Paste the old and the new version of a Python function. Both run on the same inputs, and you see where they stop agreeing.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>This change looks fine.<br><span>What does it break?</span></h1>
+  <p>usedto runs the old and the new version of your Python code on the same inputs and shows where they stop agreeing. Pick a change below or paste your own. Everything runs in your browser.</p>
+</header>
+<nav id="presets" aria-label="Example changes"></nav>
+<main>
+  <section class="editors">
+    <div class="editor"><h2>Before</h2><div class="code"><pre id="old-marks" aria-hidden="true"></pre><textarea id="old" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code before the change"></textarea></div></div>
+    <div class="editor"><h2>After</h2><div class="code"><pre id="new-marks" aria-hidden="true"></pre><textarea id="new" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code after the change"></textarea></div></div>
+  </section>
+  <section class="go">
+    <button id="run" type="button">Compare behaviour</button>
+    <p id="status" role="status"></p>
+  </section>
+  <section id="results" aria-live="polite"></section>
+</main>
+<footer>
+  <h2>Use it on your own project</h2>
+  <pre class="install">pip install git+https://github.com/plompee/usedto
+usedto main</pre>
+  <p>By Dima Livak. <a href="https://github.com/plompee/usedto" target="_blank" rel="noopener">Code, measurements and limits</a></p>
+</footer>
+<script src="bundle.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

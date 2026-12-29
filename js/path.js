@@ -1,9 +1,9 @@
 // Dima's path as a board: scrolling carries the current from the start to an empty socket.
 // Each stage is a part, in the order of `stages` in content.js.
-import { T, V, M, add, flat, slab, print, lay, chip, processor, board, copper, bundle, screen, paint, pane, rubik, glow, mat, many, cube, ease } from "./parts.js?v=32";
-import { clamp, still } from "./common.js?v=32";
+import { T, V, M, add, flat, slab, print, lay, chip, processor, board, copper, bundle, screen, paint, pane, rubik, glow, mat, many, cube, ease } from "./parts.js?v=33";
+import { clamp, still } from "./common.js?v=33";
 const NAMES = ["POWER INPUT", "BATTERY", "RIBBON CABLE", "MEMORY STICKS", "COOLER", "SIGNAL CHIP", "PROCESSOR", "SCREENS"];
-const PICS = ["plomp-agent", "receptionist", "london-ops", "glassbox", "smallworld", "hijack", "handbook", "inbox", "jobscout"];
+const PICS = ["plomp-agent", "receptionist", "london-ops", "usedto", "glassbox", "smallworld", "hijack", "handbook", "inbox", "jobscout"];
 
 export const pathBoard = (scene) => {
   const G = 17, Z = (i) => -i * G, X = (i) => [0, -3, 0, 3, -3, 3, 0, 0, 0][i], n = 9;
@@ -39,7 +39,7 @@ export const pathBoard = (scene) => {
   { const { c } = processor(scene, ["CS + AI  UNIV. OF KENT", "YEAR 2 OF THE DEGREE", "MADE IN UKRAINE"]); c.position.set(0, 0, Z(6)); c.scale.setScalar(.86);
     // The four years of the degree: one done, one running, the placement still open.
     live.years = ["YEAR 1", "YEAR 2", "PLACEMENT", "FINAL"].map((t, i) => { const m = glow(0x18241d), x = 6.4; add(scene, flat(1.5, .55, .2, .12), m, x, .12, Z(6) - 3.4 + i * 1.75); lay(scene, print(t, .5, "#c9d0ca", { font: rubik }), x, .03, Z(6) - 2.75 + i * 1.75); return m; }); }
-  const tv = PICS.map((p, i) => { const s = screen(scene, 4.3, (i % 3 - 1) * 5.2, .1, Z(7) - 4 + Math.floor(i / 3) * 4.1, -.75); return s; });
+  const tv = PICS.map((p, i) => { const row = i < 3 ? 0 : i < 7 ? 1 : 2, at = i - [0, 3, 7][row]; return screen(scene, 4, (at - (row === 1 ? 1.5 : 1)) * 4.8, .1, Z(7) - 4 + row * 4, -.75); });
   { // 8 the empty socket
     const g = box(8); add(g, flat(11, 11, .7, .8), M.dark, 0, .35, 0); add(g, flat(8.4, 8.4, .16, .3), mat(0x23211b, .6), 0, .76, 0); const pins = []; for (let x = -13; x <= 13; x++) for (let z = -13; z <= 13; z++) if (Math.abs(x) > 4 || Math.abs(z) > 4) pins.push([x * .29, .89, z * .29, .13, .12, .13]); live.pins = mat(0xe0aa4a, .3, 1, { emissive: 0xffa82e, emissiveIntensity: 0 }); g.add(many(cube, live.pins, pins)); add(g, new T.CylinderGeometry(.16, .16, 9.6, 12), M.steel, 5.9, 1.1, 0).rotation.x = Math.PI / 2 - .12;
     const w = live.ghost = new T.Group(); w.position.y = 1.2; g.add(w); const edge = glow(0xffbe55); for (const [x, z, a, b] of [[0, 3.75, 6.6, .09], [0, -3.75, 6.6, .09], [3.75, 0, .09, 6.6], [-3.75, 0, .09, 6.6]]) for (let i = 0; i < 9; i++) { const t = (i - 4) / 9; add(w, cube, edge, x + (a > 1 ? t * a : 0), 0, z + (b > 1 ? t * b : 0)).scale.set(a > 1 ? .42 : .09, .06, b > 1 ? .42 : .09); }
@@ -57,7 +57,7 @@ export const pathBoard = (scene) => {
       live.ram.forEach((m, i) => { const k = clamp(on(3) * 4 - i); m.color.setRGB(.2 + k * .8, .24 + k * .5, .2 + k * .1); });
       live.fan.rotation.y -= dt * on(4) * 13; if (p > 4 && p < 6.4) { const o = new T.Object3D(); for (let i = 0; i < 16; i++) { const k = (time * .35 + i * .618) % 1; o.position.set(Math.sin(i * 2.4) * 3.1, 2.8 + k * 3.4, Math.cos(i * 3.7) * 3); o.scale.setScalar(.17 * Math.sin(k * Math.PI) * on(4)); o.rotation.set(k * 4, k * 3, 0); o.updateMatrix(); live.heat.setMatrixAt(i, o.matrix); } live.heat.instanceMatrix.needsUpdate = true; }
       live.rings.forEach((r, i) => { const k = (time * .35 + i / 3) % 1; r.scale.setScalar(4 + k * 4.5); r.material.opacity = (1 - k) * on(5); });
-      if (p > 5.6) tv.forEach((s, i) => s.show(PICS[i])); tv.forEach((s, i) => { const k = clamp(on(7) * 9 - i * .9); s.m.material.map && s.m.material.color.setScalar(.12 + k * .88); });
+      if (p > 5.6) tv.forEach((s, i) => s.show(PICS[i])); tv.forEach((s, i) => { const k = clamp(on(7) * 10 - i * .9); s.m.material.map && s.m.material.color.setScalar(.12 + k * .88); });
       // In: 0 to 1.4 s, seated until 4.6, then out again.
       const w = ease((p - 8.3) / .6), s = still ? 2 : time % 7, down = ease(s / 1.4) - ease((s - 4.6) / 1.2), seated = w * ease((down - .97) / .03);
       live.guest.position.y = 1.06 + (1 - down) * 3.4; live.guest.rotation.y = (1 - down) * .12 * Math.sin(time * 1.2); live.ghost.visible = down < .9;
