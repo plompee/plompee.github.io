@@ -3,11 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Murmuration — Demo | Dima Livak</title>
+<title>Murmuration, a demo by Dima Livak</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root { --bg: #060a14; --fg: #f3f1ec; --mute: #8b8a96; --line: rgba(255,255,255,.12); --a1: #4f8cff; --a2: #7dd3fc; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,6 +36,7 @@
     .hint { bottom: 250px; }
   }
 </style>
+<link rel="stylesheet" href="demo.css?v=40">
 </head>
 <body>
 <canvas id="sky"></canvas>
@@ -46,12 +44,12 @@
 <header class="ui top">
   <div>
     <h1>Murmuration</h1>
-    <p class="sub">Every bird follows just three local rules — keep space, match heading, stay close. The flock you see is emergent: nobody is in charge.</p>
+    <p class="sub">Every bird follows just three local rules: keep space, match heading, stay close. Nobody is in charge.</p>
   </div>
-  <a class="back" href="../index.html#projects">← Portfolio</a>
+  <a class="back" href="../index.html#projects">Back to the portfolio</a>
 </header>
 
-<p class="hint" id="hint">move your mouse — you're the falcon</p>
+<p class="hint" id="hint">Move your mouse. You're the falcon.</p>
 
 <div class="ui panel">
   <label>Separation <b id="v-sep"></b><input type="range" id="sep" min="0" max="3" step=".05" value="1.4"></label>
@@ -148,12 +146,12 @@
   }
 
   function draw() {
-    ctx.fillStyle = "rgba(6,10,20,0.22)"; // translucent wipe leaves motion trails
+    ctx.fillStyle = "rgba(11,18,48,0.22)"; // translucent wipe leaves motion trails
     ctx.fillRect(0, 0, W, H);
     ctx.lineWidth = 1.6; ctx.lineCap = "round";
     // Colour by heading; one path per hue bucket keeps draw calls low.
     for (let b = 0; b < BUCKETS; b++) {
-      ctx.strokeStyle = `hsl(${195 + (b / BUCKETS) * 45}, 95%, ${62 + (b / BUCKETS) * 16}%)`;
+      ctx.strokeStyle = `hsl(${44 + (b / BUCKETS) * 4}, 100%, ${56 + (b / BUCKETS) * 32}%)`;
       ctx.beginPath();
       for (let i = 0; i < n; i++) {
         const a = Math.atan2(vy[i], vx[i]);
@@ -164,7 +162,7 @@
     }
     if (falcon.active) {
       const g = ctx.createRadialGradient(falcon.x, falcon.y, 0, falcon.x, falcon.y, 40);
-      g.addColorStop(0, "rgba(220,235,255,.9)"); g.addColorStop(1, "rgba(79,140,255,0)");
+      g.addColorStop(0, "rgba(255,255,255,.9)"); g.addColorStop(1, "rgba(143,176,255,0)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(falcon.x, falcon.y, 40, 0, Math.PI * 2); ctx.fill();
     }
   }

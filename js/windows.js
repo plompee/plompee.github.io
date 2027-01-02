@@ -41,7 +41,9 @@ export function openWindow({ id, title, src, content, width = 980, height = 660,
   if (src) {
     const f = document.createElement("iframe");
     f.src = src; f.title = title; f.allow = "microphone; autoplay; fullscreen";
+    const wait = document.createElement("div"); wait.className = "wait"; wait.innerHTML = "<i></i><i></i><i></i><i></i>"; wait.setAttribute("role", "status"); wait.setAttribute("aria-label", "Loading " + title);
     f.addEventListener("load", () => {
+      wait.remove();
       // Same-site pages have a "back to portfolio" link. Inside a window it closes the window.
       try {
         const doc = f.contentDocument;
@@ -52,7 +54,7 @@ export function openWindow({ id, title, src, content, width = 980, height = 660,
         doc.addEventListener("keydown", (e) => { if (e.key === "Escape") closeWindow(id); });
       } catch { /* a PDF viewer has no document to reach */ }
     });
-    grip.before(f);
+    grip.before(f, wait);
   } else grip.before(content);
 
   const W = Math.min(width, innerWidth - 48), H = Math.min(height, innerHeight - 150), step = (placed++ % 5) * 28;

@@ -1,0 +1,25 @@
+/* The look of the four small demos: same type and colours as the portfolio.
+   It loads after each page's own styles and only changes the skin. */
+@font-face{font-family:"Sofia Sans";font-weight:100 1000;font-display:swap;src:url(../assets/fonts/sofia.woff2) format("woff2")}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:100 1000;font-display:swap;src:url(../assets/fonts/sofiaxc.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400 700;font-display:swap;src:url(../assets/fonts/jetbrains.woff2) format("woff2")}
+:root{--bg:#0b1230;--bg2:#121b44;--bg3:#0a36bd;--panel:#121b44;--panel-2:#0a36bd;--fg:#fff;--text:#fff;--mute:#b9c4e8;--muted:#b9c4e8;--line:#3a4b8f;--green:#ffc52e;--cyan:#8fb0ff;--amber:#ffc52e;--red:#ff8a66;--a1:#ffc52e;--a2:#ffc52e;--sans:"Sofia Sans",system-ui,sans-serif}
+*,*::before,*::after{border-radius:0!important}
+body{font-family:var(--sans);font-size:17px}button,input,label{font-family:var(--sans)!important}
+h1{font:900 clamp(56px,8vw,104px)/.84 "Sofia Sans Extra Condensed",sans-serif!important;letter-spacing:0!important;text-transform:uppercase;text-wrap:balance}
+h1 .grn{color:inherit!important}h3,.bhead b{font:900 30px/1 "Sofia Sans Extra Condensed",sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#fff!important}
+header.nav{background:#0a36bd;backdrop-filter:none;border:0}.nav-mark{font:900 26px/1 "Sofia Sans Extra Condensed",sans-serif;text-transform:uppercase}.nav-back,.back{font:600 16px/1.2 "Sofia Sans",sans-serif!important;color:#fff!important;text-decoration:underline;text-underline-offset:5px}
+.back{background:none!important;border:0!important;padding:8px 0!important;backdrop-filter:none!important}
+.hero p,.sub,header p{font-size:18px!important;line-height:1.4}
+.dot{display:none}.card-title,.canvas-title{margin-left:0!important;font:700 17px "Sofia Sans",sans-serif!important;color:#fff!important}
+.call-status,.hint,.note,.canvas-foot,.stats,.score-row,.bubble.system,.bubble.caller .who,.verdict,footer p,.place,.verdict .conf,.legend{font-family:"Sofia Sans",sans-serif!important;font-size:15px!important;opacity:1}
+.ring-dot{animation:none}.bubble.caller{background:#0a36bd}.bubble.system{background:none;border:2px solid #ffc52e;color:#ffc52e}.bubble{font-size:16px}
+.card,.panel,.canvas-card,.board,.bar{box-shadow:none}.panel{backdrop-filter:none!important}
+.btn,button.go{background:#ffc52e!important;color:#0b1230!important;border-color:#ffc52e!important;font-weight:700!important}.btn{font-size:17px;box-shadow:none!important}
+.preset,.ctl,button{font-size:16px!important;font-weight:600;transform:none!important}.ctl{background:none}
+.ctl.mode-active,.ctl.train-on,button.on{background:#0a36bd!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important}
+.board.win{border-color:#ffc52e;box-shadow:none}.board.win .place{background:#ffc52e;color:#0b1230}
+footer p{font-size:15px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffc52e;outline-offset:2px}
+.score-row .bar{background:#0b1230;height:12px}.score-row .bar i{background:#ffc52e}
+.ui.panel{background:#121b44!important}
+@media(max-width:700px){.ui.top{left:16px;right:16px;flex-direction:column-reverse;gap:4px}}

@@ -1,8 +1,8 @@
 // The board as a working diagram: ten parts, wired together through the processor.
 // Every project lights the parts it uses, in order. The steps are `run` in content.js.
-import { T, V, add, chip, processor, board, copper, bundle, screen, paint, pane, rubik, glow, ease } from "./parts.js?v=39";
-import { packets, job, along } from "./packets.js?v=39";
-import { clamp, still } from "./common.js?v=39";
+import { T, V, add, chip, processor, board, copper, bundle, screen, paint, pane, face, glow, ease } from "./parts.js?v=40";
+import { packets, job, along } from "./packets.js?v=40";
+import { clamp, still } from "./common.js?v=40";
 const P = [
   { id: "voice", n: "VOICE", s: "phone calls", x: -7.5, z: -7.4, i: "M6 3h3l2 5-2.5 1.500a11 11 0 0 0 5 5L15 12l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3" },
   { id: "claude", n: "CLAUDE", s: "language model", x: 0, z: -7.4, i: "M12 3v18M3 12h18M5.600 5.600l12.800 12.800M18.400 5.600L5.600 18.400" },
@@ -18,15 +18,15 @@ const P = [
 const STEP = 4, TRAVEL = 1.35; // seconds a part works, and how much of that its data spends on the way
 
 export const diagram = (scene, { projects, onStep, open, say }) => {
-  const face = (p, mode) => paint(600, 390, (q, W, H) => {
-    const ink = mode === 2 ? "#120c02" : mode ? "#f4efe2" : "#8d958d"; if (mode === 2) { q.fillStyle = "#ffbe55"; q.fillRect(0, 0, W, H); } else { q.fillStyle = mode ? "#171b18" : "#0a0d0c"; q.fillRect(0, 0, W, H); }
-    q.save(); q.translate(38, 42); q.scale(6.4, 6.4); q.lineWidth = 1.9; q.lineCap = q.lineJoin = "round"; q.strokeStyle = mode === 1 ? "#ffbe55" : ink; q.stroke(new Path2D(p.i)); q.restore();
-    q.fillStyle = ink; q.font = rubik(98); q.fillText(p.n, 38, 298, W - 70); q.font = rubik(46, 500); q.fillText(p.s, 40, 356, W - 70);
+  const plate = (p, mode) => paint(600, 390, (q, W, H) => {
+    const ink = mode === 2 ? "#0b1230" : mode ? "#ffffff" : "#8f9cc4"; if (mode === 2) { q.fillStyle = "#ffc52e"; q.fillRect(0, 0, W, H); } else { q.fillStyle = mode ? "#131b38" : "#0a0f20"; q.fillRect(0, 0, W, H); }
+    q.save(); q.translate(38, 42); q.scale(6.4, 6.4); q.lineWidth = 1.9; q.lineCap = q.lineJoin = "round"; q.strokeStyle = mode === 1 ? "#ffc52e" : ink; q.stroke(new Path2D(p.i)); q.restore();
+    q.fillStyle = ink; q.font = face(112); q.fillText(p.n, 38, 298, W - 70); q.font = face(46, 500); q.fillText(p.s, 40, 356, W - 70);
   });
   board(scene, 60, -44, 34, [[0, 0, 5, 7], [0, -13, 6, 2], ...P.map((p) => [p.x, p.z, 3, 2.1])]);
   const cpu = processor(scene); cpu.c.scale.setScalar(.56);
   const parts = P.map((p) => {
-    const g = chip(scene, p.x, p.z, 5, 3.3), maps = [0, 1, 2].map((m) => face(p, m)), top = add(g, pane(4.7, 3.05, .24), glow(0xffffff, { map: maps[0] }), 0, .575, 0); top.rotation.x = -Math.PI / 2; top.userData.part = p.id;
+    const g = chip(scene, p.x, p.z, 5, 3.3), maps = [0, 1, 2].map((m) => plate(p, m)), top = add(g, pane(4.7, 3.05, .24), glow(0xffffff, { map: maps[0] }), 0, .575, 0); top.rotation.x = -Math.PI / 2; top.userData.part = p.id;
     const s = Math.sign(p.x), t = Math.sign(p.z), far = Math.abs(p.z) > 5;
     const line = !s ? [[0, t * 5.75], [0, t * 2.7]] : far ? [[s * 5, t * 6.7], [s * 4.1, t * 6.7], [s * 2.05, t * 4.6], [s * 2.05, t * 2.7]] : [[s * 5, t * 2.45], [s * 4.1, t * 2.45], [s * 3.2, t * 1.55], [s * 2.7, t * 1.55]];
     const w = copper(bundle(line, 5, .2), .1); scene.add(w); return { p, g, top, maps, w, line, work: job(p.id, g), mode: -1, lift: 0 };

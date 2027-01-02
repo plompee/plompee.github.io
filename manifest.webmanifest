@@ -6,12 +6,12 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#020303",
-  "theme_color": "#020303",
+  "background_color": "#0a36bd",
+  "theme_color": "#0a36bd",
   "icons": [
-    { "src": "assets/icons/icon-192.png?v=39", "sizes": "192x192", "type": "image/png" },
-    { "src": "assets/icons/icon-512.png?v=39", "sizes": "512x512", "type": "image/png" },
-    { "src": "assets/icons/icon-mask.png?v=39", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "assets/icons/icon-192.png?v=40", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png?v=40", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/icon-mask.png?v=40", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
     { "name": "Projects", "url": "/#projects" },

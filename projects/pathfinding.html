@@ -3,11 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pathfinding Race — Demo | Dima Livak</title>
+<title>Pathfinding Race, a demo by Dima Livak</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root { --bg: #060a14; --bg2: #0c1322; --bg3: #111a2e; --fg: #eef3ff; --text: #c3cde3; --mute: #8391ad; --line: rgba(120, 160, 255, .14); --a1: #4f8cff; --a2: #7dd3fc; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -44,19 +41,20 @@
   .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
   @media (max-width: 760px) { .boards { grid-template-columns: 1fr; } label { margin-left: 0; } header { flex-direction: column-reverse; } }
 </style>
+<link rel="stylesheet" href="demo.css?v=40">
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
       <h1>Pathfinding race</h1>
-      <p>Four search algorithms, one map. Each explores one cell per tick — watch who reaches the goal first, and whose route is actually cheapest. Draw walls, paint mud (costs 5 to cross), or drag the start and goal.</p>
+      <p>Four search algorithms, one map. Each explores one cell per tick. Watch who reaches the goal first, and whose route is actually cheapest. Draw walls, paint mud (costs 5 to cross), or drag the start and goal.</p>
     </div>
-    <a class="back" href="../index.html#projects">← Portfolio</a>
+    <a class="back" href="../index.html#projects">Back to the portfolio</a>
   </header>
 
   <div class="bar">
-    <button class="go" id="race" type="button">▶ Race</button>
+    <button class="go" id="race" type="button">Race</button>
     <span class="sep"></span>
     <button class="on" data-tool="wall" type="button">Wall</button>
     <button data-tool="mud" type="button">Mud</button>
@@ -72,10 +70,10 @@
   <div class="boards" id="boards"></div>
 
   <div class="legend">
-    <span><i style="background:#3ddc84"></i>Start</span><span><i style="background:#ff5c8a"></i>Goal</span>
-    <span><i style="background:#9aa8c7"></i>Wall</span><span><i style="background:#5a4320"></i>Mud (cost 5)</span>
-    <span><i style="background:#7dd3fc"></i>Frontier</span><span><i style="background:rgba(79,140,255,.3)"></i>Explored</span>
-    <span><i style="background:#fbbf24"></i>Path found</span>
+    <span><i style="background:#ffffff"></i>Start</span><span><i style="background:#ff6a3d"></i>Goal</span>
+    <span><i style="background:#4a6fe0"></i>Wall</span><span><i style="background:#5a4320"></i>Mud (cost 5)</span>
+    <span><i style="background:#b9c8ff"></i>Frontier</span><span><i style="background:#1d3a9c"></i>Explored</span>
+    <span><i style="background:#ffc52e"></i>Path found</span>
   </div>
 </div>
 
@@ -147,7 +145,7 @@
     const el = document.createElement("div");
     el.className = "board";
     el.innerHTML = `<div class="bhead"><b></b><span class="place">ready</span></div><p class="bdesc"></p><canvas></canvas>
-      <div class="stats"><span>explored <b class="ex">0</b></span><span>path cost <b class="co">–</b></span><span>steps <b class="st">–</b></span></div>`;
+      <div class="stats"><span>explored <b class="ex">0</b></span><span>path cost <b class="co">0</b></span><span>steps <b class="st">0</b></span></div>`;
     el.querySelector("b").textContent = algo.name;
     el.querySelector(".bdesc").textContent = algo.desc;
     boardsEl.appendChild(el);
@@ -172,23 +170,23 @@
 
   function draw(b) {
     const { ctx, s } = b, c = cell;
-    ctx.fillStyle = "#070c18"; ctx.fillRect(0, 0, COLS * c, ROWS * c);
+    ctx.fillStyle = "#0b1230"; ctx.fillRect(0, 0, COLS * c, ROWS * c);
     for (let i = 0; i < grid.length; i++) {
       const x = (i % COLS) * c, y = ((i / COLS) | 0) * c;
       let col = null;
-      if (grid[i] === WALL) col = "#9aa8c7";
-      else if (s.state[i] === 2) col = grid[i] === MUD ? "#7a5f30" : "rgba(79,140,255,.3)";
-      else if (s.state[i] === 1) col = "#7dd3fc";
+      if (grid[i] === WALL) col = "#4a6fe0";
+      else if (s.state[i] === 2) col = grid[i] === MUD ? "#7a5f30" : "#1d3a9c";
+      else if (s.state[i] === 1) col = "#b9c8ff";
       else if (grid[i] === MUD) col = "#5a4320";
       if (col) { ctx.fillStyle = col; ctx.fillRect(x + .5, y + .5, c - 1, c - 1); }
     }
     if (s.path.length) {
-      ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = Math.max(2, c * .35); ctx.lineJoin = ctx.lineCap = "round";
+      ctx.strokeStyle = "#ffc52e"; ctx.lineWidth = Math.max(2, c * .35); ctx.lineJoin = ctx.lineCap = "round";
       ctx.beginPath();
       s.path.forEach((i, k) => { const x = (i % COLS + .5) * c, y = (((i / COLS) | 0) + .5) * c; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
       ctx.stroke();
     }
-    for (const [i, col] of [[start, "#3ddc84"], [goal, "#ff5c8a"]]) {
+    for (const [i, col] of [[start, "#ffffff"], [goal, "#ff6a3d"]]) {
       ctx.fillStyle = col; ctx.beginPath();
       ctx.arc((i % COLS + .5) * c, (((i / COLS) | 0) + .5) * c, c * .42, 0, Math.PI * 2); ctx.fill();
     }
@@ -197,8 +195,8 @@
 
   function updateStats(b) {
     b.el.querySelector(".ex").textContent = b.s.explored;
-    b.el.querySelector(".co").textContent = b.s.cost == null ? (b.done ? "no path" : "–") : b.s.cost;
-    b.el.querySelector(".st").textContent = b.s.path.length ? b.s.path.length - 1 : "–";
+    b.el.querySelector(".co").textContent = b.s.cost == null ? (b.done ? "no path" : "0") : b.s.cost;
+    b.el.querySelector(".st").textContent = b.s.path.length ? b.s.path.length - 1 : "0";
   }
 
   // ---------- Race loop ----------

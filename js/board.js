@@ -1,20 +1,20 @@
 // Draws the two boards behind the page and flies the camera over them as you scroll.
 // The first one (diagram.js) shows how the projects work, the second (path.js) how Dima got here.
-import { T, V, ease } from "./parts.js?v=39";
-import { diagram } from "./diagram.js?v=39";
-import { pathBoard } from "./path.js?v=39";
-import { clamp, still } from "./common.js?v=39";
-const BG = 0x020303;
+import { T, V, ease } from "./parts.js?v=40";
+import { diagram } from "./diagram.js?v=40";
+import { pathBoard } from "./path.js?v=40";
+import { clamp, still } from "./common.js?v=40";
+const BG = 0x0a36bd;
 
 export async function startBoard(canvas, { stops, ...rest }) {
   let gl; try { gl = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); } catch { return null; }
-  await Promise.all(["600 40px 'JetBrains Mono'", "700 40px Rubik", "500 40px Rubik"].map((f) => document.fonts.load(f, "A\u0411\u0107"))).catch(() => {});
+  await Promise.all(["600 40px 'JetBrains Mono'", "900 40px 'Sofia Sans Extra Condensed'", "500 40px 'Sofia Sans'"].map((f) => document.fonts.load(f, "A\u0411\u0107"))).catch(() => {});
   let ratio = Math.min(2, devicePixelRatio); gl.toneMapping = T.ACESFilmicToneMapping; gl.toneMappingExposure = 1.15;
   const env = new T.PMREMGenerator(gl).fromScene(new T.RoomEnvironment(), .04).texture, cam = new T.PerspectiveCamera(34, 1, .5, 200);
   const stage = (names, build) => {
     let made = null; const list = stops.filter((s) => names(s.dataset.stop));
     return { list, get made() { return made; }, make() {
-      if (made) return made; const scene = new T.Scene(), sun = new T.DirectionalLight(0xfff1d6, 1.35), lamp = new T.PointLight(0xffc27a, 110, 22); scene.background = new T.Color(BG); scene.fog = new T.Fog(BG, 26, 74); scene.environment = env; scene.environmentIntensity = .24; scene.add(sun, sun.target, lamp);
+      if (made) return made; const scene = new T.Scene(), sun = new T.DirectionalLight(0xfff6e4, 1.6), lamp = new T.PointLight(0xf2f6ff, 80, 22); scene.background = new T.Color(BG); scene.fog = new T.Fog(BG, 26, 74); scene.environment = env; scene.environmentIntensity = .24; scene.add(sun, sun.target, lamp);
       made = { scene, sun, lamp, ...build(scene) }; if (Array.isArray(made.views)) made.views = Object.fromEntries(list.map((s, i) => [s.dataset.stop, made.views[i]])); return made;
     } };
   };

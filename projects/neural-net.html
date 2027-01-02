@@ -3,12 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Neural Net Playground — Demo | Dima Livak</title>
+<title>Neural Net Playground, a demo by Dima Livak</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="description" content="Watch a real neural network learn in your browser: place points, run training, see the decision boundary and weights update live.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0a0e14;--panel:#101623;--panel-2:#151d2e;
@@ -65,7 +62,7 @@ header.nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);backgroun
   padding:9px 10px;border-radius:7px;transition:transform .12s, border-color .12s;
 }
 .ctl:hover{transform:translateY(-1px);border-color:var(--cyan);}
-.ctl.mode-active[data-mode="a"]{border-color:var(--green);color:var(--green);box-shadow:0 0 0 1px rgba(74,222,128,0.3) inset;}
+.ctl.mode-active[data-mode="a"]{border-color:var(--green);color:var(--green);box-shadow:0 0 0 1px rgba(255,197,46,0.3) inset;}
 .ctl.mode-active[data-mode="b"]{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 0 1px rgba(56,189,248,0.3) inset;}
 .ctl.mode-active[data-mode="erase"]{border-color:var(--red);color:var(--red);}
 .ctl.train-on{border-color:var(--green);color:var(--green);font-weight:700;}
@@ -75,61 +72,62 @@ footer p{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:
 @media (max-width:880px){.layout{grid-template-columns:1fr;}}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
 </style>
+<link rel="stylesheet" href="demo.css?v=40">
 </head>
 <body>
 
 <header class="nav">
   <div class="nav-inner">
-    <a class="nav-mark" href="../"><span class="c1">~/</span>dima<span class="c2">.livak</span></a>
-    <a class="nav-back" href="../">&larr; back to portfolio</a>
+    <a class="nav-mark" href="../">Dima Livak</a>
+    <a class="nav-back" href="../">Back to portfolio</a>
   </div>
 </header>
 
 <div class="wrap">
   <section class="hero">
     <h1>neural net <span class="grn">playground</span></h1>
-    <p>A real <code>2 → 4 → 1</code> network (tanh hidden, sigmoid output) trained live in your browser with online backpropagation. Click the field to place data points, then watch the decision boundary, weights and loss update as it learns. No libraries — just <code>canvas</code> and calculus.</p>
+    <p>A real <code>2 → 4 → 1</code> network (tanh hidden, sigmoid output) trained live in your browser with online backpropagation. Click the field to place data points, then watch the decision boundary, weights and loss update as it learns. No libraries, only <code>canvas</code> and calculus.</p>
   </section>
 
   <div class="layout">
     <div class="canvas-card">
       <div class="canvas-head">
         <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-        <span class="canvas-title">decision_boundary — click to add points</span>
+        <span class="canvas-title">Click to add points</span>
       </div>
       <canvas id="field" width="640" height="480"></canvas>
       <div class="canvas-foot">
         <span class="legend">
           <span><span class="swatch" style="background:var(--green)"></span>class A</span>
-          <span><span class="swatch" style="background:var(--cyan)"></span>class B</span>
+          <span><span class="swatch" style="background:#fff"></span>class B</span>
         </span>
-        <span>step <b id="stat-step">0</b> · acc <b id="stat-acc">—</b> · points <b id="stat-pts">0</b></span>
+        <span>step <b id="stat-step">0</b> · acc <b id="stat-acc">0%</b> · points <b id="stat-pts">0</b></span>
       </div>
     </div>
 
     <div class="side">
       <div class="panel">
-        <h3>controls</h3>
+        <h3>Controls</h3>
         <div class="controls">
-          <button class="ctl mode-active" data-mode="a">● place A</button>
-          <button class="ctl" data-mode="b">● place B</button>
-          <button class="ctl" data-mode="erase">✕ erase</button>
-          <button class="ctl" id="btn-spawn">+ spawn 40 pts</button>
-          <button class="ctl train-on" id="btn-train">❚❚ pause training</button>
-          <button class="ctl" id="btn-reset">↺ reset weights</button>
-          <button class="ctl" id="btn-clear">⌫ clear points</button>
-          <button class="ctl" id="btn-steps">▶ train 100 steps</button>
+          <button class="ctl mode-active" data-mode="a">Place A</button>
+          <button class="ctl" data-mode="b">Place B</button>
+          <button class="ctl" data-mode="erase">Erase</button>
+          <button class="ctl" id="btn-spawn">Add 40 points</button>
+          <button class="ctl train-on" id="btn-train">Pause training</button>
+          <button class="ctl" id="btn-reset">Reset weights</button>
+          <button class="ctl" id="btn-clear">Clear points</button>
+          <button class="ctl" id="btn-steps">Train 100 steps</button>
         </div>
-        <p class="hint">// click: add point of active class<br>// the network learns 4 random samples per frame (sgd, lr 0.06)</p>
+        <p class="hint">Click the field to add a point.<br>The network learns from 4 random points per frame.</p>
       </div>
 
       <div class="panel">
-        <h3>weights — live</h3>
+        <h3>Weights</h3>
         <canvas id="weights" width="280" height="150"></canvas>
       </div>
 
       <div class="panel">
-        <h3>loss — last 240 steps</h3>
+        <h3>Error over the last 240 steps</h3>
         <canvas id="loss" width="280" height="70"></canvas>
       </div>
     </div>
@@ -225,8 +223,8 @@ footer p{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:
   var mode = "a";
 
   /* ---------- drawing ---------- */
-  var CA = { r: 74, g: 222, b: 128 };   // green = class A
-  var CB = { r: 56, g: 189, b: 248 };   // cyan  = class B
+  var CA = { r: 255, g: 197, b: 46 };   // gold = class A
+  var CB = { r: 60, g: 110, b: 255 };   // blue  = class B
 
   function drawBoundary() {
     var d = img.data, idx = 0, gy, gx;
@@ -248,7 +246,7 @@ footer p{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:
   }
 
   function drawField() {
-    fctx.fillStyle = "#0d1320";
+    fctx.fillStyle = "#0b1230";
     fctx.fillRect(0, 0, CW, CH);
     fctx.imageSmoothingEnabled = true;
     fctx.drawImage(off, 0, 0, CW, CH);
@@ -258,7 +256,7 @@ footer p{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:
       p = points[i];
       fctx.beginPath();
       fctx.arc(p.x * CW, p.y * CH, 6, 0, Math.PI * 2);
-      fctx.fillStyle = p.label === 1 ? "#4ade80" : "#38bdf8";
+      fctx.fillStyle = p.label === 1 ? "#ffc52e" : "#ffffff";
       fctx.fill();
       fctx.lineWidth = 2;
       fctx.strokeStyle = "rgba(10,14,20,0.9)";
@@ -277,7 +275,7 @@ footer p{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:
     for (j = 0; j < H; j++) {
       for (i2 = 0; i2 < 2; i2++) {
         var wv = W1[j][i2];
-        wctx.strokeStyle = wv >= 0 ? "rgba(74,222,128," + Math.min(0.9, 0.12 + Math.abs(wv) * 0.4) + ")" : "rgba(248,113,113," + Math.min(0.9, 0.12 + Math.abs(wv) * 0.4) + ")";
+        wctx.strokeStyle = wv >= 0 ? "rgba(255,197,46," + Math.min(0.9, 0.12 + Math.abs(wv) * 0.4) + ")" : "rgba(143,176,255," + Math.min(0.9, 0.12 + Math.abs(wv) * 0.4) + ")";
         wctx.lineWidth = Math.min(6, 0.8 + Math.abs(wv) * 1.8);
         wctx.beginPath();
         wctx.moveTo(inX, inY[i2]);
@@ -285,7 +283,7 @@ footer p{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:
         wctx.stroke();
       }
       var w3 = W2[j];
-      wctx.strokeStyle = w3 >= 0 ? "rgba(74,222,128," + Math.min(0.9, 0.12 + Math.abs(w3) * 0.4) + ")" : "rgba(248,113,113," + Math.min(0.9, 0.12 + Math.abs(w3) * 0.4) + ")";
+      wctx.strokeStyle = w3 >= 0 ? "rgba(255,197,46," + Math.min(0.9, 0.12 + Math.abs(w3) * 0.4) + ")" : "rgba(143,176,255," + Math.min(0.9, 0.12 + Math.abs(w3) * 0.4) + ")";
       wctx.lineWidth = Math.min(6, 0.8 + Math.abs(w3) * 1.8);
       wctx.beginPath();
       wctx.moveTo(hidX, hidY[j]);
@@ -299,11 +297,11 @@ footer p{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:
       wctx.fillStyle = c;
       wctx.fill();
       wctx.lineWidth = 2;
-      wctx.strokeStyle = "#0d1320";
+      wctx.strokeStyle = "#0b1230";
       wctx.stroke();
     }
     for (i2 = 0; i2 < 2; i2++) node(inX, inY[i2], "#7f8ba0");
-    for (j = 0; j < H; j++) node(hidX, hidY[j], "#fbbf24");
+    for (j = 0; j < H; j++) node(hidX, hidY[j], "#ffc52e");
     node(outX, outY[0], "#dce3ee");
 
     wctx.font = "10px 'JetBrains Mono', monospace";
@@ -316,7 +314,7 @@ footer p{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:
   function drawLoss() {
     var w = 280, h = 70;
     lctx.clearRect(0, 0, w, h);
-    lctx.strokeStyle = "#1f2a3d";
+    lctx.strokeStyle = "#3a4b8f";
     lctx.lineWidth = 1;
     lctx.strokeRect(0.5, 0.5, w - 1, h - 1);
     if (lossHist.length < 2) return;
@@ -329,7 +327,7 @@ footer p{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:
       var y = h - 6 - (lossHist[i] / max) * (h - 14);
       if (i === 0) lctx.moveTo(x, y); else lctx.lineTo(x, y);
     }
-    lctx.strokeStyle = "#4ade80";
+    lctx.strokeStyle = "#ffc52e";
     lctx.lineWidth = 1.6;
     lctx.stroke();
     lctx.font = "9px 'JetBrains Mono', monospace";
@@ -352,7 +350,7 @@ footer p{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:
     document.getElementById("stat-step").textContent = stepCount;
     document.getElementById("stat-pts").textContent = points.length;
     var acc = accuracy();
-    document.getElementById("stat-acc").textContent = acc === null ? "—" : acc + "%";
+    document.getElementById("stat-acc").textContent = acc === null ? "0%" : acc + "%";
   }
 
   /* ---------- training loop ---------- */
@@ -429,9 +427,9 @@ footer p{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:
 
   document.getElementById("btn-train").addEventListener("click", function () {
     training = !training;
-    this.textContent = training ? "❚❚ pause training" : "▶ resume training";
+    this.textContent = training ? "Pause training" : "Resume training";
     this.classList.toggle("train-on", training);
-    if (reduced && training) { training = false; this.textContent = "▶ resume training"; }
+    if (reduced && training) { training = false; this.textContent = "Resume training"; }
   });
   document.getElementById("btn-reset").addEventListener("click", function () {
     initNet(); stepCount = 0; lossHist = [];
@@ -454,7 +452,7 @@ footer p{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:
   spawnClusters();
   if (reduced) {
     training = false;
-    document.getElementById("btn-train").textContent = "▶ resume training";
+    document.getElementById("btn-train").textContent = "Resume training";
     document.getElementById("btn-train").classList.remove("train-on");
     runSteps(300);
   } else {
