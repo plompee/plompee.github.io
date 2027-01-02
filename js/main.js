@@ -1,11 +1,11 @@
-import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=39";
-import { maze, learner, sorter, source, run as runLive } from "./live.js?v=39";
-import { startBoard } from "./board.js?v=39";
-import { still, el, clamp } from "./common.js?v=39";
-import { openWindow } from "./windows.js?v=39";
-import { ask, highlight } from "./ask.js?v=39";
-import { matchAdvert, summary } from "./match.js?v=39";
-import { setupJack } from "./jack.js?v=39";
+import { projects, demos, history, skills, questions, sampleAd, EMAIL } from "./content.js?v=40";
+import { maze, learner, sorter, source, run as runLive } from "./live.js?v=40";
+import { startBoard } from "./board.js?v=40";
+import { still, el, clamp } from "./common.js?v=40";
+import { openWindow } from "./windows.js?v=40";
+import { ask, highlight } from "./ask.js?v=40";
+import { matchAdvert, summary } from "./match.js?v=40";
+import { setupJack } from "./jack.js?v=40";
 
 const $ = (id) => document.getElementById(id);
 const all = (s, r = document) => [...r.querySelectorAll(s)];
@@ -92,7 +92,7 @@ projects.forEach((p, i) => {
   card.dataset.stop = "p" + i; $("project-list").append(card);
 });
 for (const d of demos) {
-  const b = el("button", { type: "button", className: "demo rise" }, picture(d), el("b", { textContent: d.name }), el("small", { textContent: d.text }));
+  const b = el("button", { type: "button", className: "demo" }, picture(d), el("span", {}, el("b", { textContent: d.name }), el("small", { textContent: d.text })));
   b.dataset.open = d.id; $("demo-list").append(b);
 }
 
@@ -119,13 +119,6 @@ const watch = new IntersectionObserver((list) => { for (const { target: v, isInt
   if (isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
 } }, { rootMargin: "80px" });
 all("video[data-src]").forEach((v) => watch.observe(v));
-const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -6%" });
-if (!still) { root.classList.add("anim"); all(".rise").forEach((h) => seen.observe(h)); }
-
-/* ---------- The current between the boards ---------- */
-const solid = document.querySelector(".solid"), secs = all(".sec", solid), wire = solid.querySelector(".wire i");
-let queued = false; const run = () => { queued = false; const top = solid.getBoundingClientRect().top, head = innerHeight * .62; if (top > innerHeight) return; wire.style.setProperty("--run", clamp((head - top) / solid.offsetHeight)); secs.forEach((s) => s.classList.toggle("powered", s.getBoundingClientRect().top + 90 < head)); };
-addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true }); run();
 
 /* ---------- The board ---------- */
 let board = null;
@@ -136,7 +129,7 @@ startBoard($("board"), { projects, onStep, say: toast, stops: all("[data-stop]")
 const spy = new IntersectionObserver((list) => list.forEach((e) => document.querySelector(`.bar nav a[href="#${e.target.id}"]`)?.classList.toggle("on", e.isIntersecting)), { rootMargin: "-45% 0px -50%" });
 ["projects", "ask", "about", "path", "contact"].forEach((id) => spy.observe($(id)));
 
-/* ---------- Terminal ---------- */
+/* ---------- Ask: questions, and a few commands for the curious ---------- */
 const term = $("ask-out"), put = (...kids) => { const n = el("div", { className: "line" }, ...kids); term.append(n); return n; };
 const openable = [...projects, ...demos], find = (q) => openable.find((p) => p.id === q || p.name.toLowerCase() === q) || openable.find((p) => (p.id + " " + p.name).toLowerCase().includes(q));
 const link = (text, run) => el("button", { type: "button", className: "run", textContent: text, onclick: run });
@@ -169,8 +162,8 @@ const doAsk = (q) => {
 // Types a command by itself, the way a person would, then runs it.
 let typing; const type = (q) => { clearInterval(typing); const f = $("ask-in"); if (still) return doAsk(q); let i = 0; typing = setInterval(() => { f.value = q.slice(0, ++i); if (i >= q.length) { clearInterval(typing); setTimeout(() => { f.value = ""; doAsk(q); }, 160); } }, 38); };
 $("ask-form").onsubmit = (e) => { e.preventDefault(); clearInterval(typing); doAsk($("ask-in").value); $("ask-in").value = ""; };
-["help", "ls", "hello", "open neural", questions[2], questions[3]].forEach((q) => $("ask-q").append(el("button", { type: "button", textContent: q, onclick: () => type(q) })));
-if (still) doAsk("whoami"); else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); type("whoami"); } }, { threshold: .4 }).observe(term);
+[...questions, "hello", "help"].forEach((q) => $("ask-q").append(el("button", { type: "button", textContent: q, onclick: () => type(q) })));
+if (still) doAsk(questions[0]); else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); type(questions[0]); } }, { threshold: .6 }).observe($("ask-form"));
 
 /* ---------- Search, ⌘K ---------- */
 const commands = [
@@ -182,7 +175,7 @@ const commands = [
   ["My story", "Section", () => goTo("about"), "about ukraine"],
   ["About me", "Section", () => goTo("about"), "five guys who"],
   ["My path", "Section", () => goTo("path"), "work history university experience education"],
-  ["Terminal", "Section", () => goTo("ask"), "command line shell ask"],
+  ["Ask me something", "Section", () => goTo("ask"), "question terminal command"],
   ["Skills", "Section", () => goTo("skills"), "tools"],
   ["Copy email address", "Contact", () => copy(EMAIL, "Email copied"), "mail hire"],
   ["Check a job advert", "Opens a window", match, "match role fit"],

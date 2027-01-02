@@ -1,14 +1,14 @@
 // What makes the project board readable: the data that travels between the parts,
 // and a small mechanism on every part that shows its job.
-import { T, V, add, slab, flat, print, rubik, mat, glow, many, put, cube, ease } from "./parts.js?v=39";
-import { clamp } from "./common.js?v=39";
+import { T, V, add, slab, flat, print, face, mat, glow, many, put, cube, ease } from "./parts.js?v=40";
+import { clamp } from "./common.js?v=40";
 
 // A label that rides the copper. One mesh per text, made when it is first needed.
 export const packets = (scene) => {
   const made = {}; let now = null;
   return {
     show(text, at, size, { held = 0 } = {}) {
-      const key = text + held, m = (made[key] ||= (() => { const l = print(text, 1.12, held ? "#f4efe2" : "#120c02", { back: held ? "#5b6059" : "#ffd27a", font: rubik, up: true }); l.rotation.x = -.72; l.renderOrder = 9; l.material.depthTest = false; scene.add(l); return l; })());
+      const key = text + held, m = (made[key] ||= (() => { const l = print(text, 1.12, held ? "#ffffff" : "#0b1230", { back: held ? "#c22a1e" : "#ffffff", font: face, up: true }); l.rotation.x = -.72; l.renderOrder = 9; l.material.depthTest = false; scene.add(l); return l; })());
       if (now !== m) { if (now) now.visible = false; now = m; } const half = m.userData.w / 2, room = 10.6 - half; m.visible = size > .02; m.position.set(clamp(at.x, -room, room), at.y, at.z); m.scale.setScalar(Math.max(.02, size)); m.material.opacity = clamp(size * 1.6);
     },
     hide() { if (now) now.visible = false; now = null; },
@@ -16,7 +16,7 @@ export const packets = (scene) => {
 };
 
 // Each returns a function that is given the part's working time in seconds.
-const paper = mat(0xf6f1e4, .55), ink = mat(0x17130c, .5), mint = glow(0x5dffa0);
+const paper = mat(0xf4f5f8, .55), ink = mat(0x0b1230, .5), mint = glow(0xffffff);
 const jobs = {
   // The caller's voice.
   voice: (g) => { const b = many(cube, ink, Array.from({ length: 13 }, () => [0, 0, 0])); g.add(b); return (t) => { for (let i = 0; i < 13; i++) put(b, i, (i - 6) * .32, .75, .1, .17, .12 + Math.abs(Math.sin(t * 7 + i * .9) * Math.sin(t * 2.3 + i * .4)) * 1.7, .17); b.instanceMatrix.needsUpdate = true; }; },
@@ -31,7 +31,7 @@ const jobs = {
   // The lens walks towards the best match.
   search: (g) => { const d = many(new T.CylinderGeometry(.11, .11, .1, 12), ink, Array.from({ length: 28 }, (_, i) => [(i % 7 - 3) * .62, .08, (Math.floor(i / 7) - 1.5) * .68])), l = new T.Group(); g.add(d, l); const r = add(l, new T.TorusGeometry(.55, .1, 10, 36), paper); r.rotation.x = Math.PI / 2; const h = add(l, cube, paper, .72, 0, .72); h.scale.set(.75, .16, .16); h.rotation.y = -Math.PI / 4; const at = [[-1.86, 1.02], [-.62, .34], [.62, -.34], [1.24, -1.02]]; return (t) => { const n = Math.min(2.999, t * 1.5), i = Math.floor(n), k = ease((n - i) * 1.5); l.position.set(at[i][0] + (at[i + 1][0] - at[i][0]) * k, .45, at[i][1] + (at[i + 1][1] - at[i][1]) * k); }; },
   // Pages turn.
-  files: (g) => { const l = [0, 1, 2, 3].map((i) => { const h = new T.Group(); h.position.set(0, .16 + i * .05, 0); g.add(h); add(h, cube, i % 2 ? paper : mat(0xe4ddca, .6), .85, 0, 0).scale.set(1.6, .05, 2.1); return h; }); return (t) => l.forEach((h, i) => { h.rotation.z = ease(t * 1.3 - (3 - i) * .5) * Math.PI * (i ? 1 : 0); }); },
+  files: (g) => { const l = [0, 1, 2, 3].map((i) => { const h = new T.Group(); h.position.set(0, .16 + i * .05, 0); g.add(h); add(h, cube, i % 2 ? paper : mat(0xd5daea, .6), .85, 0, 0).scale.set(1.6, .05, 2.1); return h; }); return (t) => l.forEach((h, i) => { h.rotation.z = ease(t * 1.3 - (3 - i) * .5) * Math.PI * (i ? 1 : 0); }); },
   // An envelope opens and the letter comes out.
   mail: (g) => { add(g, cube, paper, 0, .2, .1).scale.set(2.9, .2, 1.9); const f = new T.Group(); f.position.set(0, .32, -.85); g.add(f); add(f, cube, ink, 0, 0, .55).scale.set(2.9, .06, 1.1); const l = add(g, cube, mat(0xffffff, .6), 0, .2, 0); l.scale.set(2.4, .06, 1.5); return (t) => { f.rotation.x = -ease(t * 1.4) * 2.3; const k = ease(t * 1.2 - .5); l.position.set(0, .34 + k * .7, .1 - k * 1.1); l.rotation.x = k * .7; }; },
   // Someone stands up and nods.

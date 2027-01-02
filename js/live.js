@@ -1,6 +1,6 @@
 // The live panels: a sort whose source code lights up as it runs, a route
 // search on a map you can edit, and a small network learning from scratch.
-import { el, clamp, still } from "./common.js?v=39";
+import { el, clamp, still } from "./common.js?v=40";
 const loops = [];
 const loop = (box, draw) => { let on = false; new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(box); loops.push((t) => on && draw(t)); draw(0); };
 export const run = () => { if (!still) requestAnimationFrame(function f(t) { loops.forEach((x) => x(t)); requestAnimationFrame(f); }); };
@@ -41,7 +41,7 @@ export const sorter = (lines, out) => {
   fresh();
   const box = canvas("Bars being sorted by quicksort", {
     step() { if (rest) { if (!still && --rest === 0) fresh(); return; } const r = it.next(); if (r.done) { now = [-1, -1, -1]; rest = 70; out.textContent = `Sorted 44 numbers in ${n} steps`; } else { now = r.value; n++; out.textContent = `Step ${n}`; } lines.forEach((l, i) => l.classList.toggle("on", i === now[0])); },
-    draw(g, w, h) { g.clearRect(0, 0, w, h); const s = w / a.length; a.forEach((v, i) => { g.fillStyle = i === now[2] ? "#fff" : i === now[1] ? "#5dffa0" : done.has(i) ? "#e9b04a" : "#4b5650"; const t = v / 44 * (h - 6); g.fillRect(i * s + 1, h - t, s - 2, t); }); },
+    draw(g, w, h) { g.clearRect(0, 0, w, h); const s = w / a.length; a.forEach((v, i) => { g.fillStyle = i === now[2] ? "#fff" : i === now[1] ? "#ff6a3d" : done.has(i) ? "#ffc52e" : "#3c5fd0"; const t = v / 44 * (h - 6); g.fillRect(i * s + 1, h - t, s - 2, t); }); },
   });
   box.addEventListener("click", fresh); return box;
 };
@@ -59,7 +59,7 @@ export const maze = () => {
       for (let k = 0; k < 2; k++) { if (!open.length) { hold = 20; return; } open.sort((a, b) => cost.get(a) + guess(a) - cost.get(b) - guess(b)); const c = open.shift(); done.add(c); if (c === goal) { path = [goal]; return; }
         for (const n of near(c)) if (!wall.has(n) && !cost.has(n)) { cost.set(n, cost.get(c) + 1); from.set(n, c); open.push(n); } } },
     draw(g, w, h) { g.clearRect(0, 0, w, h); const a = w / cols, b = h / rows, put = (i, col, m = 1) => { g.fillStyle = col; g.fillRect((i % S) * a + m, Math.floor(i / S) * b + m, a - 2 * m, b - 2 * m); };
-      for (let i = 0; i < cols * rows; i++) put(i, wall.has(i) ? "#46504b" : "#141a18"); done.forEach((i) => put(i, "#5b431a")); open.forEach((i) => put(i, "#e9b04a")); path.forEach((i) => put(i, "#fff")); put(begin, "#fff", 0); put(goal, "#fff", 0); },
+      for (let i = 0; i < cols * rows; i++) put(i, wall.has(i) ? "#3c5fd0" : "#0c1a4a"); done.forEach((i) => put(i, "#7a5f1c")); open.forEach((i) => put(i, "#ffc52e")); path.forEach((i) => put(i, "#fff")); put(begin, "#fff", 0); put(goal, "#fff", 0); },
   };
   const box = canvas("A pathfinding search exploring a map until it finds the shortest way", f);
   const paint = (e) => { const r = box.getBoundingClientRect(), i = Math.floor((e.clientY - r.top) / r.height * rows) * S + Math.floor((e.clientX - r.left) / r.width * cols); if (i !== begin && i !== goal && i >= 0 && i < cols * rows && !wall.has(i)) { wall.add(i); clear(); } };
@@ -78,7 +78,7 @@ export const learner = (out) => {
         for (const [x, y, t] of pts) { const h = hid(x, y), p = say(h), e = p - t; L -= Math.log(Math.max(1e-6, t ? p : 1 - p)); dC += e; h.forEach((v, i) => { dV[i] += e * v; const q = e * V[i] * (1 - v * v); dW[i][0] += q * x; dW[i][1] += q * y; dB[i] += q; }); }
         const r = 1.2 / N; c -= r * dC; V.forEach((_, i) => { V[i] -= r * dV[i]; W[i][0] -= r * dW[i][0]; W[i][1] -= r * dW[i][1]; b[i] -= r * dB[i]; }); loss = L / N; }
       out.textContent = `Step ${n}, error ${loss.toFixed(2)}`; },
-    draw(g, w, h) { const s = Math.max(w, h) / 22, m = Math.min(w, h) / 2; for (let x = 0; x < w; x += s) for (let y = 0; y < h; y += s) { const p = say(hid((x + s / 2 - w / 2) / m, (y + s / 2 - h / 2) / m)); g.fillStyle = `rgb(${17 + 195 * p} ${24 + 132 * p} ${21 + 36 * p})`; g.fillRect(x, y, s + 1, s + 1); }
-      for (const [x, y, t] of pts) { g.beginPath(); g.arc(w / 2 + x * m, h / 2 + y * m, 3, 0, 7); g.fillStyle = t ? "#fff" : "#0a0d0c"; g.fill(); g.strokeStyle = t ? "#0a0d0c" : "#9fb0a7"; g.stroke(); } },
+    draw(g, w, h) { const s = Math.max(w, h) / 22, m = Math.min(w, h) / 2; for (let x = 0; x < w; x += s) for (let y = 0; y < h; y += s) { const p = say(hid((x + s / 2 - w / 2) / m, (y + s / 2 - h / 2) / m)); g.fillStyle = `rgb(${20 + 235 * p} ${62 + 135 * p} ${190 - 144 * p})`; g.fillRect(x, y, s + 1, s + 1); }
+      for (const [x, y, t] of pts) { g.beginPath(); g.arc(w / 2 + x * m, h / 2 + y * m, 3, 0, 7); g.fillStyle = t ? "#fff" : "#0a0d0c"; g.fill(); g.strokeStyle = t ? "#0a0d0c" : "#fff"; g.stroke(); } },
   });
 };

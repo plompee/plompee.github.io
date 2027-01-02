@@ -2,15 +2,15 @@
 
 The site behind [plompee.github.io](https://plompee.github.io/). Plain HTML, CSS and JavaScript, with no frameworks and no build step.
 
-The page is two motherboards. On the first, ten parts are wired together through a processor with my name on it, and every project lights up the parts it uses, step by step. The second is my path: scrolling carries the current from Ukraine to a socket that is still empty.
+The page is two blue circuit boards with gold contacts, which are also the colours of Ukraine. On the first, ten parts are wired together through a processor with my name on it, and every project lights up the parts it uses, step by step. The second is my path: scrolling carries the current from Ukraine to a socket that is still empty.
 
 - **The boards**: built in code with Three.js (a trimmed copy in `js/vendor/three.js`, MIT licence next to it), so there are no 3D model files. `js/board.js` moves the camera, `js/diagram.js` is the project board, `js/path.js` is the path and `js/parts.js` holds the chips, copper and screens both use. `js/packets.js` moves the data between the parts and gives each part its own mechanism. Tap a chip to see which projects use it. Drawing stops when a board is out of sight, and the resolution drops if a phone can't keep up. Without WebGL the page still works.
-- **Terminal**: commands and questions, in `js/main.js`. `help` lists them.
 - **Running code**: `js/live.js` has a quicksort that marks its own source as it runs, an A* search on a map you can edit, and a small network learning from scratch.
-- **Type**: Rubik for text and JetBrains Mono for code, served from `assets/fonts/`. The palette is at the top of `site.css`. With reduced motion turned on, everything holds still.
-- **Ask about Dima**: BM25 search over the CV and the page, in `js/ask.js`. No model, server or API key. It quotes passages and says so when nothing matches.
+- **Type**: Sofia Sans and Sofia Sans Extra Condensed (OFL), with JetBrains Mono for code, served from `assets/fonts/`. The page's palette is at the top of `site.css`; the board's colours are in `js/parts.js`. With reduced motion turned on, everything holds still.
+- **Ask about Dima**: BM25 search over the CV and the page, in `js/ask.js`. No model, server or API key. It quotes passages and says so when nothing matches. It also takes a few commands, in `js/main.js`: `help` lists them.
 - **Job match**: compares a pasted advert with the CV, in `js/match.js`. Keyword matching that also lists what is missing. The advert never leaves the browser.
 - **Talk to Jack**: a live voice call to the AI receptionist through Vapi, using a browser-safe public key restricted to this site.
+- **Privacy**: `privacy.html` says what the site does with visitors' data. Update it when a service is added.
 - **Installable**: `manifest.webmanifest` and `sw.js` let it run as an app on a Mac, Windows PC or phone, and open offline.
 
 ## Add a project
@@ -23,11 +23,11 @@ The page is two motherboards. On the first, ten parts are wired together through
 
 The page, the search, "Ask" and the job match read from that file.
 
-After changing any CSS or JavaScript, replace `v=39` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v39` in `sw.js`, so browsers never mix old and new files.
+After changing any CSS or JavaScript, replace `v=40` with the next number everywhere (`index.html`, `js/`, `sw.js`), including `dima-v40` in `sw.js`, so browsers never mix old and new files.
 
 ## Go back to a previous design
 
-Older designs from December 2026 are kept as branches: `motherboard` (the first board, a screen per project), `living` (a wall of running projects), `silk-purple` and `silk` (moving silk), `particles` (coloured dots), `wheat` (wheat field and desktop) and `classic` (dark and lime). To restore one: `git checkout wheat -- . && git commit -m "Restore the wheat design"`.
+Older designs from December 2026 are kept as branches: `black-board` (black board, silver chip, Rubik), `motherboard` (the first board, a screen per project), `living` (a wall of running projects), `silk-purple` and `silk` (moving silk), `particles` (coloured dots), `wheat` (wheat field and desktop) and `classic` (dark and lime). To restore one: `git checkout wheat -- . && git commit -m "Restore the wheat design"`.
 
 ## Live demos
 
